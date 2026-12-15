@@ -170,6 +170,8 @@ window.SonicSandbox = {
   // The Edge Function verifies the JWT, checks score ranges, enforces rate limits,
   // and inserts using the service role key (so client INSERT is blocked by RLS).
   async saveScore({ game, correct, roundScore = null, rawScore = null }) {
+    // Let page features (e.g. share cards) count rounds, signed in or not.
+    try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore } })); } catch {}
     if (!_currentUser) return; // not logged in — skip silently
 
     const { data: { session } } = await _sb.auth.getSession();

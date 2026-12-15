@@ -407,6 +407,7 @@ body {
     </div>
     <div class="room-code-display" id="roomCodeDisplay" title="Click to copy">––––––</div>
     <div class="copy-hint">Click the code to copy it</div>
+    <div id="inviteShare"></div>
     <div class="vs-row">
       <div class="player-slot filled" id="hostSlot">
         <div class="slot-name" id="hostName">—</div>
@@ -671,6 +672,7 @@ body {
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="/supabase-client.js"></script>
+<script src="/share.js" defer></script>
 <script src="/multiplayer.js"></script>
 <script src="/chat.js"></script>
 <script>
@@ -805,6 +807,7 @@ body {
     document.getElementById('roomCodeDisplay').textContent = code;
     document.getElementById('hostName').textContent = _displayName;
     document.getElementById('waitingPanel').classList.add('visible');
+    if (window.SonicShare) SonicShare.renderInviteRow(document.getElementById('inviteShare'), { code, game: selectedGame });
   });
 
   document.getElementById('cancelRoomBtn').addEventListener('click', async () => {
@@ -878,8 +881,24 @@ body {
   });
 
   // Pre-fill join code from URL param ?code=XXXXXX
-  const urlCode = new URLSearchParams(location.search).get('code');
-  if (urlCode) document.getElementById('joinCode').value = urlCode.toUpperCase();
+  const urlParams = new URLSearchParams(location.search);
+  const urlCode = urlParams.get('code');
+  if (urlCode) {
+    const input = document.getElementById('joinCode');
+    input.value = urlCode.toUpperCase();
+    setTimeout(() => {
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.getElementById('joinBtn').focus({ preventScroll: true });
+      showToast("You've been challenged. Tap Join to play.", 4000);
+    }, 400);
+  }
+
+  // Pre-select a game from ?game=slug (used by shared battle results)
+  const urlGame = urlParams.get('game');
+  if (urlGame) {
+    const chip = document.querySelector(`#createGameGrid .game-chip[data-game="${CSS.escape(urlGame)}"]:not([data-disabled])`);
+    if (chip) chip.click();
+  }
 </script>
 
 <!-- ── Community: Battle Board + Direct Messages ── -->
