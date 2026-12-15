@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Read notes and chords on the grand staff — treble and bass clef note identification plus major and minor triad recognition.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/staff-specialist/">
@@ -347,10 +347,13 @@
 </style>
 <script src="../scoring.js"></script>
 <meta property="og:type"        content="website">
+<meta property="og:site_name"   content="SonicSandbox">
 <meta property="og:url"         content="https://sonicsandbox.app/staff-specialist/">
 <meta property="og:title"       content="Staff Specialist — Note &amp; Chord Reading | SonicSandbox">
 <meta property="og:description" content="Read notes and chords on the grand staff — treble and bass clef note identification plus major and minor triad recognition.">
 <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Staff Specialist — Note &amp; Chord Reading | SonicSandbox">
 <meta name="twitter:description" content="Read notes and chords on the grand staff — treble and bass clef note identification plus major and minor triad recognition.">
@@ -500,6 +503,12 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <div class="how-about">
+    <h1>Staff Specialist: note and chord reading practice</h1>
+    <p>Notes and triads appear on the treble and bass clef and play out loud. Name the note or chord.</p>
+    <p><strong>Good for:</strong> learning to read music, faster sight-reading, and linking notation to sound and the keyboard.</p>
+  </div>
+
     <div class="how-item" id="howNotes">
       <div class="how-num">1</div>
       <div class="how-text">In <strong>Notes</strong> mode — click Play Note. A single note appears on the grand staff and plays audibly. Read its staff position and click the correct note name.</div>

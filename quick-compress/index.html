@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Two signals play — one compressed, one dry. Identify the compressed audio by ear in quick A/B rounds. Free compression ear training game.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/quick-compress/">
@@ -394,10 +394,13 @@ button.ctrl {
 
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="SonicSandbox">
   <meta property="og:url"         content="https://sonicsandbox.app/quick-compress/">
   <meta property="og:title"       content="Quick Compress — Compression Recognition Game | SonicSandbox">
   <meta property="og:description" content="Two signals play — one compressed, one dry. Identify the compressed audio by ear in quick A/B rounds. Free compression ear training game.">
   <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Quick Compress — Compression Recognition Game | SonicSandbox">
@@ -626,6 +629,14 @@ button.ctrl {
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <div class="help-block help-about">
+    <h1>Quick Compress: hear the compression A/B game</h1>
+    <p>Two versions play: one compressed, one dry. Flip between A and B and pick the compressed one. Each tier makes the compression subtler.</p>
+    <p><strong>Good for:</strong> learning to notice compression at all, hearing over-compression in your own mixes, and building a feel for dynamics.</p>
+  </div>
+
+  <hr class="help-divider">
+
   <div class="help-block">
     <h2>Where to start</h2>
     <p>

@@ -254,3 +254,13 @@ footer {
 }
 .forgot-pw-link:hover { color: var(--text); }
 .banner-dismiss:hover { color: var(--text); }
+
+/* ── Learn page main heading ── */
+.learn-head { margin: 0 0 22px; }
+.learn-h1 { font-size: 30px; line-height: 1.15; color: var(--text); margin: 0 0 8px; }
+.learn-intro { font-size: 14.5px; line-height: 1.6; color: var(--muted); margin: 0; max-width: 680px; }
+@media (max-width: 640px) { .learn-h1 { font-size: 24px; } }
+.learn-summary { width: 100%; max-width: 860px; padding: 0 24px 48px; color: var(--muted); font-size: 13.5px; line-height: 1.65; }
+.learn-summary summary { cursor: pointer; color: var(--muted); font-size: 12.5px; margin-bottom: 10px; }
+.learn-summary summary:hover { color: var(--text); }
+.learn-summary p { margin: 0 0 10px; }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Identify chord types by ear — major, minor, dominant 7th, major 7th, and more. Free music theory ear training game.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/chord-quiz/">
@@ -361,10 +361,13 @@
 </style>
 <script src="../scoring.js"></script>
 <meta property="og:type"        content="website">
+<meta property="og:site_name"   content="SonicSandbox">
 <meta property="og:url"         content="https://sonicsandbox.app/chord-quiz/">
 <meta property="og:title"       content="Chord Quiz — Chord Recognition Ear Training | SonicSandbox">
 <meta property="og:description" content="Identify chord types by ear — major, minor, dominant 7th, major 7th, and more. Free music theory ear training.">
 <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Chord Quiz — Chord Recognition Ear Training | SonicSandbox">
 <meta name="twitter:description" content="Identify chord types by ear — major, minor, dominant 7th, major 7th, and more. Free music theory ear training.">
@@ -511,6 +514,12 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <div class="how-about">
+    <h1>Chord Quiz: chord recognition ear training</h1>
+    <p>A chord plays in a random key. Name the quality: major, minor, dominant 7th, major 7th, diminished, and more. The notation is revealed on the grand staff after each answer.</p>
+    <p><strong>Good for:</strong> hearing chord qualities, transcribing songs, writing richer progressions, and connecting what you hear to what you read.</p>
+  </div>
+
     <div class="how-item">
       <div class="how-num">1</div>
       <div class="how-text">Click <strong>Play Chord</strong> to hear a chord played in a random key.</div>

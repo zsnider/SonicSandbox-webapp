@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Two EQ curves shown — identify which one matches the processed audio by ear. Fast rounds for building EQ recognition. Free online ear training.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/quick-eq/">
@@ -417,10 +417,13 @@ kbd { font-family:'DM Mono', monospace; font-size:10px; background:var(--surface
 
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="SonicSandbox">
   <meta property="og:url"         content="https://sonicsandbox.app/quick-eq/">
   <meta property="og:title"       content="QuickEQ — Fast EQ Ear Training Game | SonicSandbox">
   <meta property="og:description" content="Two EQ curves shown — identify which one matches the processed audio by ear. Fast rounds for building EQ recognition. Free online ear training.">
   <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="QuickEQ — Fast EQ Ear Training Game | SonicSandbox">
@@ -651,6 +654,14 @@ kbd { font-family:'DM Mono', monospace; font-size:10px; background:var(--surface
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <div class="help-block help-about">
+    <h1>QuickEQ: fast EQ curve matching game</h1>
+    <p>Short rounds where you shape an EQ curve to match the target by ear. Add more bands and raise the difficulty as you improve.</p>
+    <p><strong>Good for:</strong> quick daily EQ practice, warming up your ears before a mix session, and connecting EQ curve shapes to how they sound.</p>
+  </div>
+
+  <hr class="help-divider">
+
 
   <div class="help-block">
     <h2>Where to start</h2>

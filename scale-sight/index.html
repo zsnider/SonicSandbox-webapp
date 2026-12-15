@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="A scale appears on the grand staff. Identify the key — major, natural minor, harmonic minor, or melodic minor. Free music theory sight-reading game.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/scale-sight/">
@@ -271,10 +271,13 @@
 </style>
 <script src="../scoring.js"></script>
 <meta property="og:type"        content="website">
+<meta property="og:site_name"   content="SonicSandbox">
 <meta property="og:url"         content="https://sonicsandbox.app/scale-sight/">
 <meta property="og:title"       content="Scale Sight — Key Identification from Staff Notation | SonicSandbox">
 <meta property="og:description" content="A scale appears on the grand staff. Identify the key — major, natural minor, harmonic minor, or melodic minor. Free music theory sight-reading game.">
 <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Scale Sight — Key Identification from Staff Notation | SonicSandbox">
 <meta name="twitter:description" content="A scale appears on the grand staff. Identify the key — major, natural minor, harmonic minor, or melodic minor. Free sight-reading game.">
@@ -403,6 +406,12 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <div class="how-about">
+    <h1>Scale Sight: key identification from staff notation</h1>
+    <p>A scale is shown on the grand staff. Read the accidentals and identify its key.</p>
+    <p><strong>Good for:</strong> learning key signatures, sight-reading, and connecting the circle of fifths to the staff.</p>
+  </div>
+
     <div class="how-item">
       <div class="how-num">1</div>
       <div class="how-text">A scale is shown on the grand staff. The scale type is displayed — you only need to identify the <strong>key</strong> (root note).</div>

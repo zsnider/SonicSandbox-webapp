@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/">
 
-<title>SonicSandbox — Free Ear Training Games for Producers & Engineers</title>
-<meta name="description" content="Free browser-based ear training games — EQ matching, frequency recognition, compression, reverb, delay, and spatial perception. No downloads, no subscription. Built for producers, engineers, and musicians.">
+<title>SonicSandbox — Free Ear Training Games for Producers, Engineers &amp; Musicians</title>
+<meta name="description" content="Free ear training games for mixing and music theory: EQ, frequencies, compression, reverb, intervals, chords, and scales. Plays in your browser. No subscription.">
   <link rel="stylesheet" href="/style.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -204,36 +204,57 @@
 
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="SonicSandbox">
   <meta property="og:url"         content="https://sonicsandbox.app/">
-  <meta property="og:title"       content="SonicSandbox — Free Ear Training Games for Producers & Engineers">
-  <meta property="og:description" content="Free browser-based ear training games — EQ matching, frequency recognition, compression, reverb, delay, and spatial perception. No downloads, no subscription.">
+  <meta property="og:title"       content="SonicSandbox — Free Ear Training Games for Producers, Engineers &amp; Musicians">
+  <meta property="og:description" content="Free ear training games for mixing and music theory: EQ, frequencies, compression, reverb, intervals, chords, and scales. Plays in your browser. No subscription.">
   <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="SonicSandbox — Free Ear Training Games for Producers & Engineers">
-  <meta name="twitter:description" content="Free browser-based ear training games — EQ matching, frequency recognition, compression, reverb, delay, and spatial perception. No downloads, no subscription.">
+  <meta name="twitter:title"       content="SonicSandbox — Free Ear Training Games for Producers, Engineers &amp; Musicians">
+  <meta name="twitter:description" content="Free ear training games for mixing and music theory: EQ, frequencies, compression, reverb, intervals, chords, and scales. Plays in your browser. No subscription.">
   <meta name="twitter:image"       content="https://sonicsandbox.app/og-image.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "SonicSandbox",
-    "url": "https://sonicsandbox.app/",
-    "description": "Free browser-based ear training games for music producers and audio engineers — EQ, compression, reverb, distortion, delay, and spatial perception.",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web Browser",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://sonicsandbox.app/#website",
+      "name": "SonicSandbox",
+      "url": "https://sonicsandbox.app/",
+      "description": "Free ear training games and interactive lessons for music producers, audio engineers, and musicians."
     },
-    "author": {
-      "@type": "Person",
-      "name": "Zach Snider"
-    },
-    "keywords": "ear training, EQ training, frequency training, compression ear training, audio production, music producer tools, free ear training"
-  }
+    {
+      "@type": "WebApplication",
+      "@id": "https://sonicsandbox.app/#app",
+      "name": "SonicSandbox",
+      "url": "https://sonicsandbox.app/",
+      "description": "Free browser-based ear training for producers, audio engineers, and musicians. 18 games and 18 interactive lessons cover mixing skills (EQ and frequency recognition, compression, reverb, delay, saturation, stereo imaging, gain staging, signal chain order) and music theory (intervals, chords, chord progressions, scales, key signatures, staff reading). Every game and lesson is free with no account, download, or subscription required, unlike subscription-based ear training apps.",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Ear training",
+      "operatingSystem": "Web Browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Music producers, mixing and audio engineers, DJs, musicians, and music students"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Zach Snider"
+      },
+      "keywords": "ear training, audio ear training, mix training, EQ ear training, frequency ear training, compression ear training, audio engineering games, music theory games, interval ear training, chord ear training, free ear training"
+    }
+  ]
+}
   </script>
 <style>
 .oauth-divider { display:flex; align-items:center; gap:10px; margin:16px 0 12px; color:var(--muted); font-size:12px; }

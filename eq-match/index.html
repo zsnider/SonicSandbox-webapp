@@ -4,7 +4,7 @@
   <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="description" content="Match a hidden EQ curve by ear — drag parametric bands to match the target. Free online EQ ear training game for producers and audio engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/eq-match/">
@@ -213,10 +213,13 @@
 
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="SonicSandbox">
   <meta property="og:url"         content="https://sonicsandbox.app/eq-match/">
   <meta property="og:title"       content="EQ Match — Free Online EQ Ear Training Game | SonicSandbox">
   <meta property="og:description" content="Match a hidden EQ curve by ear — drag parametric bands to match the target. Free online EQ ear training game for producers and audio engineers.">
   <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="EQ Match — Free Online EQ Ear Training Game | SonicSandbox">
@@ -483,6 +486,14 @@
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <div class="help-block help-about">
+    <h1>EQ Match: EQ ear training game</h1>
+    <p>A hidden EQ curve is applied to the audio. Drag the parametric EQ bands until your curve matches what you hear: frequency, gain, and Q.</p>
+    <p><strong>Good for:</strong> learning to hear where a boost sits in the spectrum, mixing faster, and EQ decisions you trust without staring at an analyzer.</p>
+  </div>
+
+  <hr class="help-divider">
+
 
   <div class="help-block">
     <h2>Where to start</h2>

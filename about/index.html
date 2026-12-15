@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/about/">
 
-<title>About — SonicSandbox</title>
-<meta name="description" content="Learn how ear training works, what each SonicSandbox game trains, and best practices for developing your listening skills as a producer or engineer.">
+<title>About SonicSandbox — Free Ear Training for Producers &amp; Musicians</title>
+<meta name="description" content="Who SonicSandbox is for, what you'll learn (mixing, EQ, compression, and music theory by ear), and how this free ear training site compares to paid apps.">
   <link rel="stylesheet" href="/style.css">
 <style>
   /* ── Critical fallback (duplicates style.css; ensures dark theme
@@ -345,18 +345,23 @@
     font-size: 13px; color: var(--muted); line-height: 1.6; font-weight: 300;
   }
 
+  .section-body a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border2); text-underline-offset: 3px; }
+  .section-body a:hover { text-decoration-color: currentColor; }
 </style>
 
   <!-- Open Graph / Social -->
   <meta property="og:type"        content="website">
+  <meta property="og:site_name"   content="SonicSandbox">
   <meta property="og:url"         content="https://sonicsandbox.app/about/">
-  <meta property="og:title"       content="About — SonicSandbox">
-  <meta property="og:description" content="Learn how ear training works, what each SonicSandbox game trains, and best practices for developing your listening skills as a producer or engineer.">
+  <meta property="og:title"       content="About SonicSandbox — Free Ear Training for Producers &amp; Musicians">
+  <meta property="og:description" content="Who SonicSandbox is for, what you'll learn (mixing, EQ, compression, and music theory by ear), and how this free ear training site compares to paid apps.">
   <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <!-- Twitter Card -->
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="About — SonicSandbox">
-  <meta name="twitter:description" content="Learn how ear training works, what each SonicSandbox game trains, and best practices for developing your listening skills as a producer or engineer.">
+  <meta name="twitter:title"       content="About SonicSandbox — Free Ear Training for Producers &amp; Musicians">
+  <meta name="twitter:description" content="Who SonicSandbox is for, what you'll learn (mixing, EQ, compression, and music theory by ear), and how this free ear training site compares to paid apps.">
   <meta name="twitter:image"       content="https://sonicsandbox.app/og-image.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
 <style>
@@ -369,6 +374,25 @@
 .discord-btn:hover { background:#7289da18; }
 </style>
 <link rel="stylesheet" href="/theme.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "About SonicSandbox",
+  "url": "https://sonicsandbox.app/about/",
+  "description": "Who SonicSandbox is for, what you'll learn (mixing, EQ, compression, and music theory by ear), and how this free ear training site compares to paid apps.",
+  "isPartOf": {
+    "@id": "https://sonicsandbox.app/#website"
+  },
+  "about": {
+    "@id": "https://sonicsandbox.app/#app"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Zach Snider"
+  }
+}
+  </script>
 </head>
 <body>
 
@@ -418,6 +442,73 @@
       <p>
         The core idea is simple: expose yourself to processed audio, make a judgment call, and immediately get feedback on whether you were right. Over time, your brain builds a reference library of sonic signatures. Frequencies start to have colors. Compression starts to have a feel. Space starts to have a shape.
       </p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Who it's for -->
+  <section id="who-its-for">
+    <p class="section-eyebrow">Who It's For</p>
+    <h2 class="section-title">Built for producers, engineers, and musicians</h2>
+    <div class="section-body">
+      <p>
+        <strong>Music producers and beatmakers</strong> who want to mix with confidence instead of guessing.
+        <strong>Mixing and mastering engineers</strong> who want sharper, faster critical listening.
+        <strong>DJs</strong> who want to hear EQ, levels, and stereo image more clearly.
+        <strong>Musicians and music students</strong> learning intervals, chords, scales, and how to read music.
+        And <strong>audio engineering students</strong> who want daily, hands-on practice alongside their coursework.
+      </p>
+      <p>
+        No experience is required. Every game starts at a beginner level and gets harder as your ears improve.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- What you'll learn -->
+  <section id="what-youll-learn">
+    <p class="section-eyebrow">What You'll Learn</p>
+    <h2 class="section-title">Mixing skills and music theory, by ear</h2>
+    <div class="section-body">
+      <p>
+        <strong>Audio engineering:</strong> frequency recognition and EQ, compression (threshold, ratio, attack, release), gain and dB levels,
+        reverb, delay, saturation and distortion, stereo panning and width, and signal chain order.
+        Practice with <a href="/eq-match/">EQ Match</a>, <a href="/freq-quiz/">Freq Quiz</a>, <a href="/freq-hunter/">Freq Hunter</a>,
+        <a href="/quick-eq/">QuickEQ</a>, <a href="/compressor/">Compressor</a>, <a href="/quick-compress/">Quick Compress</a>,
+        <a href="/level-logic/">Level Logic</a>, <a href="/reverb-master/">Reverb Master</a>, <a href="/delay-master/">Delay Master</a>,
+        <a href="/distortion-master/">Distortion Master</a>, <a href="/spatial-specialist/">Spatial Specialist</a>, and
+        <a href="/signal-chain-architect/">Signal Chain Architect</a>.
+      </p>
+      <p>
+        <strong>Music theory:</strong> intervals, chord qualities, chord progressions and Roman numerals, scales and modes,
+        key signatures, and reading notes and chords on the staff. Practice with <a href="/interval-master/">Interval Master</a>,
+        <a href="/chord-quiz/">Chord Quiz</a>, <a href="/progression-detection/">Progression Detection</a>, <a href="/scale-quiz/">Scale Quiz</a>,
+        <a href="/scale-sight/">Scale Sight</a>, and <a href="/staff-specialist/">Staff Specialist</a>.
+      </p>
+      <p>
+        Each topic also has an interactive <a href="/learn/">Learn</a> module that explains the concept with live audio before you practice it.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Compared to paid -->
+  <section id="free-vs-paid">
+    <p class="section-eyebrow">Free vs. Paid</p>
+    <h2 class="section-title">How SonicSandbox compares to paid ear training apps</h2>
+    <div class="section-body">
+      <p>
+        Many popular ear training platforms are freemium: a handful of exercises are free, and the full library sits behind a monthly
+        subscription or a paid course. SonicSandbox takes a different approach.
+      </p>
+      <p><strong>Every game and lesson is free.</strong> There's no paywall, no trial that runs out, and no account needed to play. Sign in only if you want to save your stats or use Battle Mode's online features.</p>
+      <p><strong>Nothing to install.</strong> It runs in any modern browser on desktop or mobile.</p>
+      <p><strong>Mixing and theory in one place.</strong> Train audio engineering skills and music theory side by side.</p>
+      <p><strong>Train on your own music.</strong> Load your own tracks and practice on the material you actually mix.</p>
+      <p><strong>Practice head to head.</strong> Battle Mode lets you play against friends or a bot.</p>
     </div>
   </section>
 

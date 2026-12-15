@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Train your ear to recognize musical intervals — unison, 3rds, 5ths, octaves and more. Free music theory ear training game.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/interval-master/">
@@ -301,13 +301,57 @@
     .right-col .info-card  { flex: 1; min-width: 180px; }
     .right-col .keys-well  { flex: 1; min-width: 200px; }
   }
+
+  /* ── How to Play panel (collapsible) ────────────────────────── */
+  .how-panel {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.35s ease, padding 0.35s ease, border-width 0.35s ease, margin-bottom 0.35s ease;
+    background: linear-gradient(180deg, var(--metal-1), var(--metal-2));
+    border: 0px solid var(--border);
+    border-radius: 14px;
+    padding: 0 18px;
+    margin-bottom: 0;
+  }
+  .how-panel.open {
+    max-height: 220px;
+    padding: 16px 18px;
+    border-width: 1px;
+    margin-bottom: 12px;
+  }
+  .how-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+  .how-item:last-child { margin-bottom: 0; }
+  .how-num {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--accent); background: rgba(224,123,98,0.12);
+    border: 1px solid rgba(224,123,98,0.3); border-radius: 5px;
+    width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .how-text { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* How to play toggle button */
+  .how-toggle-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: transparent; color: var(--muted);
+    border: 1px solid var(--border2); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    padding: 5px 11px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .how-toggle-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .how-toggle-btn.open  { border-color: var(--accent); color: var(--accent2); background: rgba(224,123,98,0.08); }
+  .how-arrow { font-size: 9px; transition: transform 0.25s ease; display: inline-block; }
+  .how-toggle-btn.open .how-arrow { transform: rotate(180deg); }
 </style>
 <script src="../scoring.js"></script>
 <meta property="og:type"        content="website">
+<meta property="og:site_name"   content="SonicSandbox">
 <meta property="og:url"         content="https://sonicsandbox.app/interval-master/">
 <meta property="og:title"       content="Interval Master — Interval Recognition Ear Training | SonicSandbox">
 <meta property="og:description" content="Train your ear to recognize musical intervals by ear. Free music theory ear training game.">
 <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card"        content="summary_large_image">
 <meta name="twitter:title"       content="Interval Master — Interval Recognition Ear Training | SonicSandbox">
 <meta name="twitter:description" content="Train your ear to recognize musical intervals by ear. Free music theory ear training game.">
@@ -421,6 +465,9 @@
           <div class="shortcut-row"><span>Continue</span><div class="shortcut-keys"><kbd>Any key</kbd></div></div>
         </div>
       </div>
+      <button class="how-toggle-btn" id="howToggleBtn" onclick="toggleHow()">
+        How to Play <span class="how-arrow">▾</span>
+      </button>
     </div>
     <div class="settings-row-divider"></div>
     <div class="settings-row">
@@ -433,6 +480,32 @@
         <option value="marimba">Marimba</option>
       </select>
       <span class="load-status loading" id="loadStatus">Loading piano…</span>
+    </div>
+  </div>
+
+  <!-- How to Play (collapsible) -->
+  <div class="how-panel" id="howPanel">
+  <div class="how-about">
+    <h1>Interval Master: interval ear training game</h1>
+    <p>Hear two notes, melodic or harmonic, ascending or descending, and name the interval: unison, 3rds, 5ths, octaves, and more. Choose from piano, guitar, strings, marimba, or synth.</p>
+    <p><strong>Good for:</strong> relative pitch, singing and transcribing melodies, playing by ear, and the foundation for chord and scale recognition.</p>
+  </div>
+
+    <div class="how-item">
+      <div class="how-num">1</div>
+      <div class="how-text">Click <strong>Play Interval</strong> (or press Space) to hear two notes in a random key.</div>
+    </div>
+    <div class="how-item">
+      <div class="how-num">2</div>
+      <div class="how-text">Name the interval between them. Use <strong>Melodic</strong> or <strong>Harmonic</strong> playback and <strong>Ascending</strong> or <strong>Descending</strong> direction to change the challenge.</div>
+    </div>
+    <div class="how-item">
+      <div class="how-num">3</div>
+      <div class="how-text">Answer with the buttons or keys <strong>1–9</strong>. Press any key or click to continue.</div>
+    </div>
+    <div class="how-item">
+      <div class="how-num">4</div>
+      <div class="how-text">Tip: link intervals to songs you know. A perfect 4th opens "Here Comes the Bride," and a perfect 5th opens the Star Wars theme.</div>
     </div>
   </div>
 
@@ -1517,6 +1590,14 @@ function _showBattleResult() {
       document.getElementById('openAuthBtn').addEventListener('click', () => authModal.classList.add('open'));
     }
   });
+
+// ── How to Play toggle ──
+window.toggleHow = function toggleHow() {
+  const panel = document.getElementById('howPanel');
+  const btn   = document.getElementById('howToggleBtn');
+  const isOpen = panel.classList.toggle('open');
+  btn.classList.toggle('open', isOpen);
+}
 </script>
 
 </body>
