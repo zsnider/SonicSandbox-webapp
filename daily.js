@@ -23,14 +23,18 @@
   const TRACK = { id: 'audio', name: 'Audio Processing' };
 
   // ── Games ───────────────────────────────────────────────────────────────
-  // family: today's plan takes 2 'eq' games + 1 'other' game.
-  // rank:   order within a session (easier/quicker first).
+  // family: each day takes one game from each family in FAMILIES.
+  // rank:   order within a session (quick recognition first, matching last).
+  const FAMILIES = ['eq', 'dynamics', 'space'];
   const GAMES = {
-    'freq-quiz':          { name: 'Freq Quiz',          path: '/freq-quiz/',          accent: '#4fa3a5', accent2: '#7fc6c4', family: 'eq',    rank: 1 },
-    'quick-eq':           { name: 'Quick EQ',           path: '/quick-eq/',           accent: '#7c8fb0', accent2: '#a3b3cd', family: 'eq',    rank: 2 },
-    'level-logic':        { name: 'Level Logic',        path: '/level-logic/',        accent: '#d6a232', accent2: '#e9c26b', family: 'other', rank: 3 },
-    'spatial-specialist': { name: 'Spatial Specialist', path: '/spatial-specialist/', accent: '#8f7fc0', accent2: '#b4a8dc', family: 'other', rank: 4 },
-    'eq-match':           { name: 'EQ Match',           path: '/eq-match/',           accent: '#5ea97d', accent2: '#8cc8a2', family: 'eq',    rank: 5 },
+    'freq-quiz':          { name: 'Freq Quiz',          path: '/freq-quiz/',          accent: '#4fa3a5', accent2: '#7fc6c4', family: 'eq',       rank: 1 },
+    'quick-eq':           { name: 'Quick EQ',           path: '/quick-eq/',           accent: '#7c8fb0', accent2: '#a3b3cd', family: 'eq',       rank: 2 },
+    'quick-compress':     { name: 'Quick Compress',     path: '/quick-compress/',     accent: '#7fae7a', accent2: '#a6cb9f', family: 'dynamics', rank: 3 },
+    'level-logic':        { name: 'Level Logic',        path: '/level-logic/',        accent: '#d6a232', accent2: '#e9c26b', family: 'dynamics', rank: 4 },
+    'spatial-specialist': { name: 'Spatial Specialist', path: '/spatial-specialist/', accent: '#8f7fc0', accent2: '#b4a8dc', family: 'space',    rank: 5 },
+    'freq-hunter':        { name: 'Freq Hunter',        path: '/freq-hunter/',        accent: '#5bab94', accent2: '#8acbb5', family: 'space',    rank: 6 },
+    'eq-match':           { name: 'EQ Match',           path: '/eq-match/',           accent: '#5ea97d', accent2: '#8cc8a2', family: 'eq',       rank: 7 },
+    'compressor':         { name: 'Compressor',         path: '/compressor/',         accent: '#e0855a', accent2: '#eca784', family: 'dynamics', rank: 8 },
   };
 
   // ── Drill library ───────────────────────────────────────────────────────
@@ -66,6 +70,23 @@
     { id: 'spatial/width', game: 'spatial-specialist', variant: 'Width', rounds: 5, demo: 'spatial',
       skill: 'Stereo width', settings: 'Width · Loops',
       blurb: 'Judge how wide the stereo image is, from mono to full stereo.', params: { mode: 'width' } },
+
+    { id: 'freq-hunter/freq-pan', game: 'freq-hunter', variant: 'Freq + Pan', rounds: 5, demo: 'freq-hunter',
+      skill: 'Frequency and placement', settings: 'Freq + Pan · Medium width (Q 2) · Loops',
+      blurb: 'One slice of the sound plays somewhere in the stereo field. Click where you hear it.', params: { mode: 'freqpan', q: 2 } },
+
+    { id: 'quick-compress/easy', game: 'quick-compress', variant: 'Easy', rounds: 5, demo: 'quick-compress',
+      skill: 'Hearing compression', settings: 'Easy · 20:1 ratio · −30 dB threshold · Loops',
+      blurb: 'Two versions play at the same loudness. One is compressed. Pick it.', params: { tier: 'easy' } },
+
+    { id: 'compressor/threshold', game: 'compressor', variant: 'Threshold', rounds: 3, demo: 'compressor',
+      skill: 'Compression matching', settings: 'Threshold + makeup · Ratio 4:1 or higher · Loops',
+      blurb: 'Match a hidden compressor by setting its threshold and makeup gain.',
+      params: { difficulty: 'easy', ratioMin: 4, threshold: [-40, -10] } },
+    { id: 'compressor/ratio', game: 'compressor', variant: 'Ratio', rounds: 3, demo: 'compressor',
+      skill: 'Compression matching', settings: 'Ratio only · Loops',
+      blurb: 'Everything else already matches. Find the hidden ratio.',
+      params: { difficulty: 'custom', active: ['ratio'], threshold: [-40, -20] } },
   ];
   LIBRARY.forEach(d => Object.assign(d, { name: GAMES[d.game].name, path: GAMES[d.game].path, accent: GAMES[d.game].accent, accent2: GAMES[d.game].accent2 }));
   const BY_ID = Object.fromEntries(LIBRARY.map(d => [d.id, d]));
@@ -88,8 +109,8 @@
     const rng = mulberry(hashStr(`${TRACK.id}|${date}|${salt || 0}`));
     const pick = arr => arr[Math.floor(rng() * arr.length)];
     const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-    const ids = fam => Object.keys(GAMES).filter(g => GAMES[g].family === fam);
-    const games = [...shuffle(ids('eq')).slice(0, 2), pick(ids('other'))].sort((a, b) => GAMES[a].rank - GAMES[b].rank);
+    const ids = fam => shuffle(Object.keys(GAMES).filter(g => GAMES[g].family === fam));
+    const games = FAMILIES.map(f => pick(ids(f))).sort((a, b) => GAMES[a].rank - GAMES[b].rank);
     return games.map(g => pick(LIBRARY.filter(d => d.game === g)).id);
   }
   function planIdsFor(date) {
@@ -395,7 +416,139 @@
         return () => { clearInterval(iv); try { side.stop(); } catch (e) {} A.bus.disconnect(); [side, mid, sl, sr, merge].forEach(x => x.disconnect()); };
       };
     },
+    // A band-pass slice placed in the stereo field. fn(seconds) -> { freq, pan, q, dry }
+    bandPan(fn) {
+      return A => {
+        const bp = A.ac.createBiquadFilter(), pn = A.ac.createStereoPanner(), g = A.ac.createGain();
+        bp.type = 'bandpass';
+        A.bus.connect(bp); bp.connect(pn); pn.connect(g); g.connect(A.out);
+        const start = performance.now();
+        const tick = () => {
+          const s = fn((performance.now() - start) / 1000), t = A.ac.currentTime;
+          bp.frequency.setTargetAtTime(s.dry ? 1000 : s.freq, t, 0.02); bp.Q.setTargetAtTime(s.dry ? 0.1 : (s.q || 2), t, 0.02);
+          pn.pan.setTargetAtTime(s.dry ? 0 : s.pan, t, 0.02); g.gain.setTargetAtTime(s.dry ? 0.9 : 2.6, t, 0.02); // a slice is much quieter than the full sound
+        };
+        tick(); const iv = setInterval(tick, 30);
+        return () => { clearInterval(iv); A.bus.disconnect(); [bp, pn, g].forEach(x => x.disconnect()); };
+      };
+    },
+    // Rhythmic pink-noise hits through a compressor whose settings follow fn(seconds) -> settings|null (null = dry)
+    comp(fn) {
+      return A => {
+        const env = hitsNode(A), c = compNode(A.ac, fn(0) || DRY_COMP), mk = A.ac.createGain();
+        env.connect(c); c.connect(mk); mk.connect(A.out);
+        const start = performance.now();
+        const tick = () => {
+          const s = fn((performance.now() - start) / 1000) || DRY_COMP, t = A.ac.currentTime;
+          c.threshold.setTargetAtTime(s.threshold, t, 0.03); c.ratio.setTargetAtTime(s.ratio, t, 0.03);
+          mk.gain.setTargetAtTime(Math.pow(10, (s.makeup || 0) / 20), t, 0.03);
+        };
+        tick(); const iv = setInterval(tick, 30);
+        return () => { clearInterval(iv); A.bus.disconnect(); [env, c, mk].forEach(x => x.disconnect()); };
+      };
+    },
+    // Alternate two compressor settings every `period` ms, starting with sA
+    compSwap(sA, sB, period) {
+      return A => {
+        const env = hitsNode(A), nodes = [env], outs = [sA, sB].map(s => {
+          const c = compNode(A.ac, s), mk = A.ac.createGain(), g = A.ac.createGain();
+          mk.gain.value = Math.pow(10, (s.makeup || 0) / 20);
+          env.connect(c); c.connect(mk); mk.connect(g); g.connect(A.out); nodes.push(c, mk, g);
+          return g;
+        });
+        const t0 = A.ac.currentTime, p = period / 1000;
+        for (let k = 0; k < 24; k++) { const on = k % 2 === 0, t = t0 + k * p; outs[0].gain.setTargetAtTime(on ? 1 : 0, t, 0.01); outs[1].gain.setTargetAtTime(on ? 0 : 1, t, 0.01); }
+        return () => { A.bus.disconnect(); nodes.forEach(x => x.disconnect()); };
+      };
+    },
+    // Dry vs compressed hits, loudness-matched by measurement (like Quick Compress).
+    // mode: 'dry' | 'comp' | 'ab' (alternate dry, comp, dry… every `period` ms)
+    matched(s, mode, period) {
+      return A => {
+        const env = hitsNode(A), c = compNode(A.ac, s), mg = A.ac.createGain(), gd = A.ac.createGain(), gc = A.ac.createGain();
+        const key = JSON.stringify(s);
+        mg.gain.value = MATCH[key] || 0.5;
+        env.connect(gd); gd.connect(A.out); env.connect(c); c.connect(mg); mg.connect(gc); gc.connect(A.out);
+        const ad = A.ac.createAnalyser(), an = A.ac.createAnalyser(); ad.fftSize = an.fftSize = 2048;
+        env.connect(ad); c.connect(an);
+        const bd = new Float32Array(2048), bc = new Float32Array(2048);
+        let md = MATCH_MS[key] ? MATCH_MS[key][0] : 0, mc = MATCH_MS[key] ? MATCH_MS[key][1] : 0;
+        const iv = setInterval(() => {
+          ad.getFloatTimeDomainData(bd); an.getFloatTimeDomainData(bc);
+          let a = 0, b = 0; for (let i = 0; i < 2048; i++) { a += bd[i] * bd[i]; b += bc[i] * bc[i]; }
+          md = md ? md * 0.96 + a * 0.04 : a; mc = mc ? mc * 0.96 + b * 0.04 : b;
+          if (md > 1e-9 && mc > 1e-9) { const gain = Math.sqrt(md / mc); MATCH[key] = gain; MATCH_MS[key] = [md, mc]; mg.gain.setTargetAtTime(gain, A.ac.currentTime, 0.4); }
+        }, 45);
+        const t0 = A.ac.currentTime, p = (period || 1000) / 1000;
+        if (mode === 'ab') { for (let k = 0; k < 24; k++) { const comp = k % 2 === 1, t = t0 + k * p; gd.gain.setTargetAtTime(comp ? 0 : 1, t, 0.01); gc.gain.setTargetAtTime(comp ? 1 : 0, t, 0.01); } }
+        else { gd.gain.value = mode === 'dry' ? 1 : 0; gc.gain.value = mode === 'dry' ? 0 : 1; }
+        return () => { clearInterval(iv); A.bus.disconnect(); [env, c, mg, gd, gc, ad, an].forEach(x => x.disconnect()); };
+      };
+    },
   };
+
+  // ── Compression demo helpers ────────────────────────────────────────────
+  // Pink-noise "hits": an 8th-note pattern with accents, fast decay to a quiet floor
+  const HIT = { period: 0.25, accents: [1, 0.3, 0.65, 0.3], tau: 0.07, floor: 0.03 };
+  function hitEnv(t) { const k = Math.floor(t / HIT.period), a = HIT.accents[((k % 4) + 4) % 4]; return Math.max(HIT.floor, a * Math.exp(-(t - k * HIT.period) / HIT.tau)); }
+  function hitsNode(A) {
+    const g = A.ac.createGain(), t0 = A.ac.currentTime + 0.02; g.gain.value = HIT.floor;
+    for (let k = 0; k < 160; k++) { const t = t0 + k * HIT.period; g.gain.setValueAtTime(HIT.accents[k % 4], t); g.gain.setTargetAtTime(HIT.floor, t + 0.001, HIT.tau); }
+    A.bus.connect(g); return g;
+  }
+  const DRY_COMP = { threshold: 0, ratio: 1, knee: 0, makeup: 0 };
+  const MATCH = {}, MATCH_MS = {};   // measured loudness-match gains, kept across demo steps
+  function compNode(ac, s) {
+    const c = ac.createDynamicsCompressor();
+    c.threshold.value = s.threshold; c.ratio.value = s.ratio; c.knee.value = s.knee == null ? 6 : s.knee;
+    c.attack.value = (s.attack == null ? 5 : s.attack) / 1000; c.release.value = (s.release == null ? 80 : s.release) / 1000;
+    return c;
+  }
+  // Same rule of thumb the Compressor game uses for the target's makeup gain
+  const autoMakeup = s => Math.min(24, Math.round(Math.max(0, -s.threshold) * (1 - 1 / s.ratio) * 0.4 * 2) / 2);
+  // Static compressor curve with a soft knee (matches the Compressor game's transfer plot)
+  function transferDb(inDb, s) {
+    const thr = s.threshold, r = s.ratio, k = s.knee == null ? 6 : s.knee, d = inDb - thr;
+    let out;
+    if (2 * d < -k) out = inDb;
+    else if (k > 0 && 2 * Math.abs(d) <= k) out = inDb + (1 / r - 1) * Math.pow(d + k / 2, 2) / (2 * k);
+    else out = thr + d / r;
+    return out + (s.makeup || 0);
+  }
+  // Input/output transfer graph (input -60..0 dB, output -60..+6 dB)
+  function transferPlot(g, W, H, curves, opts) {
+    const x0 = 46, y0 = 12, w = W - 62, h = H - 40;
+    const X = db => x0 + (db + 60) / 60 * w, Y = db => y0 + h - (Math.max(-60, Math.min(6, db)) + 60) / 66 * h;
+    g.strokeStyle = 'rgba(236,230,211,0.07)'; g.lineWidth = 1;
+    [-48, -36, -24, -12, 0].forEach(d => { g.beginPath(); g.moveTo(X(d), y0); g.lineTo(X(d), y0 + h); g.stroke(); g.beginPath(); g.moveTo(x0, Y(d)); g.lineTo(x0 + w, Y(d)); g.stroke(); label(g, String(d), X(d), y0 + h + 10, 'rgba(236,230,211,0.28)', 9, 'center'); label(g, String(d), x0 - 6, Y(d), 'rgba(236,230,211,0.28)', 9, 'right'); });
+    label(g, 'IN (dB)', x0 + w, y0 + h + 22, 'rgba(236,230,211,0.35)', 9, 'right'); label(g, 'OUT', x0 - 6, y0 + 2, 'rgba(236,230,211,0.35)', 9, 'right');
+    g.setLineDash([4, 4]); g.strokeStyle = 'rgba(236,230,211,0.18)'; g.beginPath(); g.moveTo(X(-60), Y(-60)); g.lineTo(X(0), Y(0)); g.stroke(); g.setLineDash([]);
+    curves.forEach(cv => {
+      g.save(); g.globalAlpha = cv.alpha == null ? 1 : cv.alpha;
+      g.beginPath(); for (let i = 0; i <= 120; i++) { const d = -60 + i / 2; const y = Y(transferDb(d, cv.s)); i ? g.lineTo(X(d), y) : g.moveTo(X(d), y); }
+      g.strokeStyle = cv.color; g.lineWidth = 2.4; g.stroke();
+      if (cv.thr) { const tx = X(cv.s.threshold), ty = Y(transferDb(cv.s.threshold, cv.s)); g.setLineDash([3, 4]); g.strokeStyle = rgba(cv.color, 0.6); g.lineWidth = 1; g.beginPath(); g.moveTo(tx, y0); g.lineTo(tx, y0 + h); g.stroke(); g.setLineDash([]); g.fillStyle = cv.color; g.beginPath(); g.arc(tx, ty, 5, 0, Math.PI * 2); g.fill(); label(g, `THR ${Math.round(cv.s.threshold)}`, tx + 6, y0 + 10, cv.color, 10, 'left', '600'); }
+      g.restore();
+    });
+    return { x0, y0, w, h };
+  }
+  // A strip of hits as a mirrored waveform. s = compressor settings or null (dry).
+  // Compressed strips are scaled to the same loudness as the dry one.
+  const visGain = {};
+  function hitsWave(g, x0, y0, w, h, s, color, playT) {
+    const span = 2, inDb = e => 20 * Math.log10(e) - 6;
+    const amp = e => s ? Math.pow(10, (transferDb(inDb(e), { ...s, makeup: 0 }) + 6) / 20) : e;
+    const key = s ? JSON.stringify(s) : 'dry';
+    if (!visGain[key]) { let a = 0, b = 0; for (let i = 0; i < 400; i++) { const e = hitEnv(i / 400 * span); a += e * e; b += amp(e) * amp(e); } visGain[key] = Math.sqrt(a / b); }
+    const k = visGain[key], mid = y0 + h / 2;
+    g.fillStyle = rgba(color, 0.75);
+    for (let i = 0; i < w; i += 2) {
+      const e = hitEnv(i / w * span), jitter = 0.75 + 0.25 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1);
+      const v = Math.min(1, amp(e) * k * jitter) * (h / 2 - 2);
+      g.fillRect(x0 + i, mid - v, 1.6, v * 2);
+    }
+    if (playT != null) { const px = x0 + ((playT % span) / span) * w; g.fillStyle = 'rgba(236,230,211,0.7)'; g.fillRect(px, y0, 1.5, h); }
+  }
 
   // ── Demo scripts (keyed by drill.demo; receive the drill) ───────────────
   // Every drill's demo uses this format: an array of steps
@@ -565,6 +718,100 @@
       ];
     },
   };
+
+  // ── Demos for Freq Hunter, Quick Compress and Compressor ────────────────
+  Object.assign(DEMOS, {
+    'freq-hunter': (G) => {
+      const q = G.params.q || 2, FMIN = 63, FMAX = 16000;
+      const box = (W, H) => ({ x0: 44, y0: 10, w: W - 60, h: H - 34 });
+      const radar = (g, W, H) => {
+        const b = box(W, H);
+        g.fillStyle = 'rgba(91,171,148,0.04)'; roundRect(g, b.x0, b.y0, b.w, b.h, 8); g.fill();
+        g.strokeStyle = 'rgba(91,171,148,0.14)'; g.lineWidth = 1;
+        [125, 500, 2000, 8000].forEach(f => { const y = b.y0 + b.h - (Math.log10(f) - Math.log10(FMIN)) / (Math.log10(FMAX) - Math.log10(FMIN)) * b.h; g.beginPath(); g.moveTo(b.x0, y); g.lineTo(b.x0 + b.w, y); g.stroke(); label(g, f >= 1000 ? f / 1000 + 'k' : String(f), b.x0 - 6, y, 'rgba(236,230,211,0.35)', 9, 'right'); });
+        [0.25, 0.5, 0.75].forEach(p => { g.strokeStyle = p === 0.5 ? 'rgba(91,171,148,0.3)' : 'rgba(91,171,148,0.12)'; g.beginPath(); g.moveTo(b.x0 + b.w * p, b.y0); g.lineTo(b.x0 + b.w * p, b.y0 + b.h); g.stroke(); });
+        ['L', 'C', 'R'].forEach((t, i) => label(g, t, b.x0 + b.w * i / 2, b.y0 + b.h + 13, 'rgba(236,230,211,0.45)', 11, 'center', '600'));
+        return { X: pan => b.x0 + (pan + 1) / 2 * b.w, Y: f => b.y0 + b.h - (Math.log10(f) - Math.log10(FMIN)) / (Math.log10(FMAX) - Math.log10(FMIN)) * b.h, b };
+      };
+      const blob = (g, x, y, color, ms) => {
+        const r = 30 + 4 * Math.sin((ms || 0) / 160), gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, rgba(color, 0.7)); gr.addColorStop(1, rgba(color, 0));
+        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+        g.fillStyle = color; g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill();
+      };
+      const cross = (g, x, y, color) => { g.strokeStyle = color; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.moveTo(x - 15, y); g.lineTo(x + 15, y); g.moveTo(x, y - 15); g.lineTo(x, y + 15); g.stroke(); };
+      const tri = t => 0.5 - 0.5 * Math.cos(t * 1.25);
+      const T = { freq: 500, pan: 0.6 }, GS = { freq: 620, pan: 0.48 };
+      return [
+        { ms: 4000, cap: 'Each round, one <b>slice of the sound</b> (a band-pass filter) plays from somewhere in the stereo field.', audio: Patch.bandPan(() => ({ freq: 2000, pan: -0.5, q })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H); blob(g, R.X(-0.5), R.Y(2000), G.accent2, ms); } },
+        { ms: 5000, cap: '<b>Up and down is pitch</b>: boomy slices sit low on the radar, hissy ones up top.', audio: Patch.bandPan(t => ({ freq: lerpLog(125, 8000, tri(t)), pan: 0, q })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H), f = lerpLog(125, 8000, tri(ms / 1000)); blob(g, R.X(0), R.Y(f), G.accent2, ms); label(g, f >= 1000 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f) + ' Hz', R.X(0) + 40, R.Y(f), G.accent2, 11, 'left', '600'); } },
+        { ms: 4200, cap: '<b>Left and right is pan</b>: where it sits between your speakers.', audio: Patch.bandPan(t => ({ freq: 1000, pan: Math.sin(t * 1.6), q })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H); blob(g, R.X(Math.sin(ms / 1000 * 1.6)), R.Y(1000), G.accent2, ms); } },
+        { ms: 5000, cap: 'Toggle <b>DRY</b> (Space or D) to hear the full, centered sound for comparison.', audio: Patch.bandPan(t => ({ ...T, q, dry: Math.floor(t / 1.25) % 2 === 1 })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H), dry = Math.floor(ms / 1250) % 2 === 1; if (dry) { g.fillStyle = 'rgba(143,153,139,0.16)'; roundRect(g, R.b.x0, R.b.y0, R.b.w, R.b.h, 8); g.fill(); } else blob(g, R.X(T.pan), R.Y(T.freq), G.accent2, ms); const w = tag(g, 'SLICE', R.b.x0 + 8, R.b.y0 + 16, G.accent2, !dry); tag(g, 'DRY', R.b.x0 + 14 + w, R.b.y0 + 16, GREY, dry); } },
+        { ms: 3600, cap: '<b>Click the radar</b> where you hear it: height for pitch, left/right for pan.', audio: Patch.bandPan(() => ({ ...T, q })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H), k = ease(Math.min(1, p * 1.5)); label(g, '?', R.X(0), R.Y(1000), G.accent2, 30, 'center', '600'); cross(g, lerp(R.X(-0.2), R.X(GS.pan), k), lerp(R.Y(4000), R.Y(GS.freq), k), G.accent2); } },
+        { ms: 3800, cap: 'The target appears. <b>The closer you are in pitch and pan, the more points.</b>', audio: Patch.bandPan(() => ({ ...T, q })),
+          draw(g, W, H, p, ms) { const R = radar(g, W, H); blob(g, R.X(T.pan), R.Y(T.freq), TGT, ms); cross(g, R.X(GS.pan), R.Y(GS.freq), G.accent2); if (p > 0.2) tag(g, '+88 pts', R.b.x0 + R.b.w - 80, R.b.y0 + 16, '#8fbf7f', true); } },
+      ];
+    },
+
+    'quick-compress': (G) => {
+      const S = { threshold: -30, ratio: 20, knee: 2, attack: 3, release: 50 };
+      const strip = (g, W, H, s, color, ms) => hitsWave(g, 16, 34, W - 32, H - 50, s, color, ms / 1000);
+      return [
+        { ms: 4200, cap: 'These pink-noise hits are the <b>DRY</b> signal: sharp peaks that die away fast.', audio: Patch.matched(S, 'dry'),
+          draw(g, W, H, p, ms) { strip(g, W, H, null, GREY, ms); tag(g, 'DRY', 16, 18, GREY, true); } },
+        { ms: 4800, cap: '<b>Compressed</b> hard (20:1): the peaks get squashed, so hits sound flatter and their tails hang on longer.', audio: Patch.matched(S, 'comp'),
+          draw(g, W, H, p, ms) { strip(g, W, H, S, G.accent2, ms); tag(g, 'COMPRESSED', 16, 18, G.accent2, true); } },
+        { ms: 6000, cap: 'Each round plays <b>A</b> and <b>B</b> at the same loudness. One is dry, one is compressed. Flip with Space or D.', audio: Patch.matched(S, 'ab', 1500),
+          draw(g, W, H, p, ms) { const b = Math.floor(ms / 1500) % 2 === 1; strip(g, W, H, b ? S : null, b ? G.accent2 : GREY, ms); const w = tag(g, 'A', 16, 18, G.accent2, !b); tag(g, 'B', 22 + w, 18, G.accent2, b); } },
+        { ms: 3800, cap: '<b>B</b> had the flatter, squashed hits, so B is compressed. Click A or B to answer.', audio: Patch.matched(S, 'comp'),
+          draw(g, W, H, p, ms) { const hh = (H - 30) / 2; hitsWave(g, 46, 10, W - 62, hh - 6, null, GREY); hitsWave(g, 46, 18 + hh, W - 62, hh - 6, S, '#8fbf7f', ms / 1000); label(g, 'A', 24, 10 + hh / 2, GREY, 15, 'center', '600'); label(g, 'B', 24, 18 + hh * 1.5, '#8fbf7f', 15, 'center', '600'); if (p > 0.15) check(g, W - 30, 18 + hh * 1.5 - hh / 2 + 14, true); } },
+      ];
+    },
+
+    'compressor': (G) => {
+      const P = G.params, mk = s => ({ ...s, makeup: autoMakeup(s) });
+      const tri = t => 0.5 - 0.5 * Math.cos(t * 1.15);
+      if (P.difficulty === 'custom') { // Ratio only
+        const base = { threshold: -30, knee: 6, attack: 5, release: 80 };
+        const T = mk({ ...base, ratio: 8 }), U = { ...T, ratio: 3 }, UF = { ...T, ratio: 6 };
+        const r2 = mk({ ...base, ratio: 2 }), r20 = mk({ ...base, ratio: 20 });
+        const sweepR = t => lerpLog(1.5, 20, tri(t));
+        return [
+          { ms: 4200, cap: 'The <b>ratio</b> sets how hard the compressor pushes back above the threshold. <b>2:1</b> is gentle…', audio: Patch.comp(() => r2),
+            draw(g, W, H) { transferPlot(g, W, H, [{ s: r2, color: G.accent2, thr: true }]); tag(g, '2:1', W - 60, 22, G.accent2, true); } },
+          { ms: 4200, cap: '…and <b>20:1</b> is close to a brick wall: peaks barely get past the threshold.', audio: Patch.comp(() => r20),
+            draw(g, W, H) { transferPlot(g, W, H, [{ s: r20, color: G.accent2, thr: true }]); tag(g, '20:1', W - 66, 22, G.accent2, true); } },
+          { ms: 5500, cap: 'Listen as the ratio sweeps from <b>1.5:1</b> up to <b>20:1</b> and back.', audio: Patch.comp(t => mk({ ...base, ratio: sweepR(t) })),
+            draw(g, W, H, p, ms) { const r = sweepR(ms / 1000); transferPlot(g, W, H, [{ s: mk({ ...base, ratio: r }), color: G.accent2, thr: true }]); tag(g, r.toFixed(1) + ':1', W - 70, 22, G.accent2, true); } },
+          { ms: 5000, cap: 'Only the ratio is unlocked: threshold and makeup already match. Flip <b>TARGET</b> / <b>MY COMP</b> (Space).', audio: Patch.compSwap(T, U, 1250),
+            draw(g, W, H, p, ms) { const t = Math.floor(ms / 1250) % 2 === 0; transferPlot(g, W, H, [{ s: U, color: G.accent2, alpha: t ? 0.35 : 1, thr: true }]); const w = tag(g, 'TARGET', W - 150, 22, TGT, t); tag(g, 'MY COMP', W - 144 + w, 22, G.accent2, !t); } },
+          { ms: 4200, cap: 'Turn the ratio until they match, then <b>Check Match</b> to see the target curve and press <b>Next round</b>.', audio: Patch.comp(() => UF),
+            draw(g, W, H, p) { transferPlot(g, W, H, [{ s: T, color: TGT }, { s: UF, color: G.accent2 }]); if (p > 0.2) tag(g, 'Score 90', W - 90, 22, '#8fbf7f', true); } },
+        ];
+      }
+      // Threshold + makeup (ratio locked at 4:1 or more)
+      const base = { ratio: 6, knee: 6, attack: 5, release: 80 };
+      const T = mk({ ...base, threshold: -28 }), U = { ...base, threshold: -20, makeup: 0 }, UF = { ...base, threshold: -26, makeup: T.makeup - 0.5 };
+      const sweepT = t => lerp(-10, -40, tri(t));
+      return [
+        { ms: 4500, cap: 'A compressor turns down everything above its <b>threshold</b>. Here the ratio is 6:1.', audio: Patch.comp(() => T),
+          draw(g, W, H) { transferPlot(g, W, H, [{ s: { ...T, makeup: 0 }, color: G.accent2, thr: true }]); } },
+        { ms: 5500, cap: '<b>Lower the threshold</b> and more of the sound gets squashed. Listen as it sweeps from −10 to −40 dB.', audio: Patch.comp(t => mk({ ...base, threshold: sweepT(t) })),
+          draw(g, W, H, p, ms) { transferPlot(g, W, H, [{ s: { ...base, threshold: sweepT(ms / 1000), makeup: 0 }, color: G.accent2, thr: true }]); } },
+        { ms: 4600, cap: '<b>Makeup</b> gain turns the result back up afterwards. Set it so your version is as loud as the target.', audio: Patch.comp(t => ({ ...T, makeup: T.makeup * ease(clamp01(t / 3)) })),
+          draw(g, W, H, p, ms) { const m = T.makeup * ease(clamp01(ms / 3000)); transferPlot(g, W, H, [{ s: { ...T, makeup: m }, color: G.accent2, thr: true }]); tag(g, `MAKEUP +${m.toFixed(1)} dB`, W - 150, 22, G.accent2, true); } },
+        { ms: 5000, cap: 'Flip <b>TARGET</b> / <b>MY COMP</b> (Space) and adjust until they sound the same.', audio: Patch.compSwap(T, U, 1250),
+          draw(g, W, H, p, ms) { const t = Math.floor(ms / 1250) % 2 === 0; transferPlot(g, W, H, [{ s: U, color: G.accent2, alpha: t ? 0.35 : 1, thr: true }]); const w = tag(g, 'TARGET', W - 150, 22, TGT, t); tag(g, 'MY COMP', W - 144 + w, 22, G.accent2, !t); } },
+        { ms: 4400, cap: '<b>Check Match</b> reveals the target curve. The ratio is locked at 4:1 or higher, so the threshold does most of the work.', audio: Patch.comp(() => UF),
+          draw(g, W, H, p) { transferPlot(g, W, H, [{ s: T, color: TGT }, { s: UF, color: G.accent2 }]); if (p > 0.2) tag(g, 'Score 91', W - 90, 22, '#8fbf7f', true); } },
+      ];
+    },
+  });
 
   // ── Demo player ─────────────────────────────────────────────────────────
   function DemoPlayer(G, canvas, captionEl, progressEl) {

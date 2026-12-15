@@ -1879,5 +1879,21 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/daily.js?v=4"></script>
+<script>
+// ── Daily Training mode (/quick-compress/?daily=1) ───────────────────────────
+DailyTraining.attach({
+  gameId: 'quick-compress',
+  roundFn: 'newRound',
+  answerFns: ['selectAnswer'],
+  getScore: () => totalScore, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
+  lock(p) { setSource('loop'); document.getElementById('tierSelect').value = p.tier; setTier(p.tier); },
+  lockSelectors: ['#tierSelect', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+  hideSelectors: ['button[onclick="newRound()"]'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { newRound(); },
+  stop() { clearTimeout(window._nextTimeout); stopAudio(); },
+});
+</script>
 </body>
 </html>

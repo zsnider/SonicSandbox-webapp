@@ -1971,5 +1971,36 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/daily.js?v=4"></script>
+<script>
+// ── Daily Training mode (/compressor/?daily=1) ───────────────────────────────
+(function () {
+  const nextBtn = document.querySelector('button[onclick="newRound()"]');
+  DailyTraining.attach({
+    gameId: 'compressor',
+    roundFn: 'newRound',
+    answerFns: ['checkAnswer'],
+    getScore: () => totalScore, getStreak: () => streak, getRounds: () => round, isAnswered: () => answered,
+    lock(p) {
+      setSource('loop');
+      // Keep targets in a range where loops are clearly compressed
+      paramRanges.threshold.min = p.threshold[0]; paramRanges.threshold.max = p.threshold[1];
+      if (p.ratioMin) paramRanges.ratio.min = p.ratioMin;   // threshold drill: ratio 4:1 or higher
+      fixLockedParams = false;
+      const pill = d => document.querySelector(`#difficultyBar .pill[onclick*="'${d}'"]`);
+      if (p.difficulty === 'custom') { activeParams = p.active.slice(); setDifficulty('custom', pill('custom')); }
+      else setDifficulty(p.difficulty, pill(p.difficulty));
+    },
+    lockSelectors: ['#difficultyBar .pill', '#paramPills', '#fixLockedBtn', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['#rangesToggleBtn', '#rangesPanel', 'button[onclick="newRound()"]'],
+    ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+    // Compressor doesn't auto-advance: show a Next button once each round is checked
+    beforeRound() { nextBtn.classList.add('dt-hidden'); },
+    afterAnswer(i) { nextBtn.textContent = i.last ? 'See results →' : 'Next round →'; nextBtn.classList.remove('dt-hidden'); },
+    start() { newRound(); },
+    stop() { stopAB(); stopAudio(); },
+  });
+})();
+</script>
 </body>
 </html>
