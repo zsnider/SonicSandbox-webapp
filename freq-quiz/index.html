@@ -11,21 +11,18 @@
 
 <title>Frequency Ear Training Game — Free EQ Frequency Recognition | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* ── FreqQuiz identity (cyan analyzer phosphor) ─────────────── */
   body {
-    --accent:  #00d4ff;
-    --accent2: #60e8ff;
-    --boost:   #f0b429;
-    --boost2:  #ffd166;
-    --cut:     #f45b69;
-    --cut2:    #ff8a94;
-    --correct: #3ecf8e;
-    --wrong:   #f45b69;
+    --accent:  #4fa3a5;
+    --accent2: #7fc6c4;
+    --boost:   #d6a232;
+    --boost2:  #e9c26b;
+    --cut:     #e07b62;
+    --cut2:    #eba096;
+    --correct: #8fbf7f;
+    --wrong:   #e07b62;
   }
 
   /* ── Device top: LCD detect readout shares the monitor row ──── */
@@ -34,7 +31,7 @@
     flex: 1 1 360px; min-width: 280px;
     display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
     background:
-      radial-gradient(120% 140% at 14% 0%, rgba(0,212,255,0.06), transparent 60%),
+      radial-gradient(120% 140% at 14% 0%, rgba(79,163,165,0.06), transparent 60%),
       var(--well);
     border: 1px solid var(--well-edge);
     border-radius: 12px; padding: 13px 18px;
@@ -53,29 +50,29 @@
   .readout-left { display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 1; min-width: 0; }
   .direction-badge {
     display: inline-flex; align-items: center; gap: 7px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 700;
     letter-spacing: 0.12em; text-transform: uppercase;
     padding: 5px 12px; border-radius: 7px; width: fit-content;
     white-space: nowrap;
   }
-  .direction-badge.boost { background: rgba(240,180,41,0.14); color: var(--boost2); border: 1px solid rgba(240,180,41,0.4); box-shadow: 0 0 16px -6px var(--boost); }
-  .direction-badge.cut   { background: rgba(244,91,105,0.12); color: var(--cut2);   border: 1px solid rgba(244,91,105,0.35); box-shadow: 0 0 16px -6px var(--cut); }
+  .direction-badge.boost { background: rgba(214,162,50,0.14); color: var(--boost2); border: 1px solid rgba(214,162,50,0.4); box-shadow: 0 0 16px -6px var(--boost); }
+  .direction-badge.cut   { background: rgba(224,123,98,0.12); color: var(--cut2);   border: 1px solid rgba(224,123,98,0.35); box-shadow: 0 0 16px -6px var(--cut); }
 
   .prompt-question {
     font-size: 17px; font-weight: 500; color: var(--text);
     line-height: 1.25; letter-spacing: 0.01em;
   }
-  .prompt-question span { color: var(--accent2); font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+  .prompt-question span { color: var(--accent2); font-family: 'DM Mono', monospace; font-weight: 600; }
 
   .result-msg-inline {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 21px; font-weight: 700;
     margin-left: auto; white-space: nowrap; position: relative; z-index: 1;
     opacity: 0;
   }
-  .result-msg-inline.show-correct { opacity: 1; color: var(--correct); text-shadow: 0 0 18px rgba(62,207,142,0.5); }
-  .result-msg-inline.show-wrong   { opacity: 1; color: var(--wrong);   text-shadow: 0 0 18px rgba(244,91,105,0.45); }
+  .result-msg-inline.show-correct { opacity: 1; color: var(--correct); text-shadow: 0 0 18px rgba(143,191,127,0.5); }
+  .result-msg-inline.show-wrong   { opacity: 1; color: var(--wrong);   text-shadow: 0 0 18px rgba(224,123,98,0.45); }
 
   .next-bar {
     height: 3px; background: rgba(255,255,255,0.07);
@@ -86,7 +83,7 @@
   /* ── Analyzer well ──────────────────────────────────────────── */
   .analyzer-well {
     background:
-      radial-gradient(130% 120% at 50% -10%, rgba(0,212,255,0.045), transparent 55%),
+      radial-gradient(130% 120% at 50% -10%, rgba(79,163,165,0.045), transparent 55%),
       var(--well);
     border: 1px solid var(--well-edge);
     border-radius: 14px; padding: 12px 14px 10px;
@@ -95,12 +92,12 @@
   }
   .analyzer-head { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
   .analyzer-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--muted);
   }
   .analyzer-scale {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9px; letter-spacing: 0.1em; color: var(--muted); opacity: 0.7;
   }
   canvas#eqCanvas {
@@ -127,7 +124,7 @@
     padding: 16px 6px 13px;
     display: flex; flex-direction: column; align-items: center; gap: 3px;
     cursor: pointer;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 -2px 0 rgba(0,0,0,0.45) inset, 0 10px 22px -16px #000;
     transition: transform 0.11s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
@@ -140,16 +137,16 @@
   }
   .freq-btn .pad-index {
     position: absolute; top: 6px; left: 9px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 600;
     color: var(--muted); opacity: 0.55;
   }
   .freq-hz {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 17px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; line-height: 1;
   }
   .freq-sub { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .freq-tag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 8.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     color: hsl(var(--pad-hue) 70% 68%); opacity: 0.85; margin-top: 4px;
   }
@@ -170,19 +167,19 @@
   /* Answer states — subtle, plug-in style glow + soft pulse */
   .freq-btn.correct {
     border-color: var(--correct);
-    background: linear-gradient(180deg, rgba(62,207,142,0.22), rgba(62,207,142,0.06));
+    background: linear-gradient(180deg, rgba(143,191,127,0.22), rgba(143,191,127,0.06));
     animation: padCorrect 1.1s ease-out;
   }
   .freq-btn.correct .pad-led { opacity: 1; background: var(--correct); box-shadow: 0 0 12px var(--correct); }
   .freq-btn.correct .freq-hz { color: #b8f4d6; }
   @keyframes padCorrect {
-    0%   { box-shadow: 0 0 0 0 rgba(62,207,142,0.55), 0 1px 0 rgba(255,255,255,0.05) inset; }
-    60%  { box-shadow: 0 0 0 7px rgba(62,207,142,0), 0 0 30px -4px var(--correct); }
+    0%   { box-shadow: 0 0 0 0 rgba(143,191,127,0.55), 0 1px 0 rgba(255,255,255,0.05) inset; }
+    60%  { box-shadow: 0 0 0 7px rgba(143,191,127,0), 0 0 30px -4px var(--correct); }
     100% { box-shadow: 0 0 22px -6px var(--correct), 0 1px 0 rgba(255,255,255,0.05) inset; }
   }
   .freq-btn.wrong {
     border-color: var(--wrong);
-    background: linear-gradient(180deg, rgba(244,91,105,0.2), rgba(244,91,105,0.05));
+    background: linear-gradient(180deg, rgba(224,123,98,0.2), rgba(224,123,98,0.05));
     animation: padWrong 0.4s ease;
   }
   .freq-btn.wrong .pad-led { opacity: 1; background: var(--wrong); box-shadow: 0 0 12px var(--wrong); }
@@ -193,8 +190,8 @@
     75% { transform: translateX(4px); }
   }
   .freq-btn.reveal {
-    border-color: rgba(62,207,142,0.6); border-style: dashed;
-    background: linear-gradient(180deg, rgba(62,207,142,0.1), transparent);
+    border-color: rgba(143,191,127,0.6); border-style: dashed;
+    background: linear-gradient(180deg, rgba(143,191,127,0.1), transparent);
     animation: revealPulse 1.4s ease-in-out infinite;
   }
   .freq-btn.reveal .pad-led { opacity: 0.9; background: var(--correct); }
@@ -207,14 +204,14 @@
   .freq-btn.opp-answer::after {
     content: "OPP";
     position: absolute; top: 5px; right: 6px;
-    font-family: 'IBM Plex Mono', monospace; font-size: 7px; font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 7px; font-weight: 700;
     letter-spacing: 0.05em; color: #c4b8ff;
     background: rgba(138,110,255,0.22); border-radius: 3px; padding: 1px 3px;
   }
   .freq-btn.reveal .freq-hz { color: #b8f4d6; }
   @keyframes revealPulse {
     0%,100% { box-shadow: 0 0 14px -8px var(--correct); }
-    50%     { box-shadow: 0 0 22px -2px rgba(62,207,142,0.55); }
+    50%     { box-shadow: 0 0 22px -2px rgba(143,191,127,0.55); }
   }
   .freq-btn.dimmed { opacity: 0.32; }
 
@@ -229,7 +226,7 @@
   }
   .ribbon-ends {
     display: flex; justify-content: space-between;
-    font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+    font-family: 'DM Mono', monospace; font-size: 9px;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
   }
 
@@ -237,7 +234,7 @@
   .monitor-switch .listen-bar { animation: none; }
   .monitor-switch.live .mon-btn.active .listen-bar { animation: barBounce 0.75s ease-in-out infinite; opacity: 1; }
   .mon-btn .mon-sub {
-    font-family: 'IBM Plex Mono', monospace; font-size: 8px;
+    font-family: 'DM Mono', monospace; font-size: 8px;
     letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.6;
   }
 
@@ -247,12 +244,12 @@
     display: inline-flex; align-items: center; gap: 7px;
     background: rgba(255,255,255,0.03); color: var(--text);
     border: 1px solid var(--border2); border-radius: 9px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
     padding: 9px 15px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
   .btn-transport:hover:not(:disabled) { border-color: var(--accent); color: var(--accent2); }
   .btn-transport:disabled { opacity: 0.35; cursor: not-allowed; }
-  .btn-transport.paused { background: rgba(244,91,105,0.1); border-color: var(--red); color: var(--cut2); }
+  .btn-transport.paused { background: rgba(224,123,98,0.1); border-color: var(--red); color: var(--cut2); }
   .btn-play {
     background: linear-gradient(180deg, var(--accent2), var(--accent));
     color: #04222b; font-weight: 700;
@@ -288,7 +285,7 @@
     border-radius: 10px; padding: 13px 16px; display: flex; flex-direction: column; gap: 4px;
   }
   .help-freq-card .freq-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .help-freq-card .freq-range { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .help-freq-card .freq-range { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
   .help-freq-card .freq-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
 </style>
   <script src="../scoring.js"></script>
@@ -331,6 +328,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -562,13 +560,13 @@
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#5b6aff;">Bass</span>
+        <span class="freq-label" style="color:#e3a83f;">Bass</span>
         <span class="freq-range">60 – 250 Hz</span>
         <span class="freq-desc">Provides the fundamental rhythm and power of a song. Houses the primary body of bass guitars and drum shells. Build-up here often makes a track sound bloated.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#3ecf8e;">Low-Midrange</span>
+        <span class="freq-label" style="color:#8fbf7f;">Low-Midrange</span>
         <span class="freq-range">250 – 500 Hz</span>
         <span class="freq-desc">Adds warmth and foundation to instruments and vocals. Boosts add "thickness" to a sound; cuts are often used to reduce boxiness.</span>
       </div>
@@ -580,19 +578,19 @@
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f0b429;">Upper-Midrange</span>
+        <span class="freq-label" style="color:#d6a232;">Upper-Midrange</span>
         <span class="freq-range">2 – 4 kHz</span>
         <span class="freq-desc">Defines the attack and punch of instruments. Adjusting here helps vocals, guitars, and snares cut through a busy mix.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f45b69;">Presence</span>
+        <span class="freq-label" style="color:#e07b62;">Presence</span>
         <span class="freq-range">4 – 6 kHz</span>
         <span class="freq-desc">Dictates the clarity and definition of a sound. Boosting here makes elements feel closer and more upfront to the listener.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#60e8ff;">Brilliance / Air</span>
+        <span class="freq-label" style="color:#7fc6c4;">Brilliance / Air</span>
         <span class="freq-range">6 – 20 kHz</span>
         <span class="freq-desc">Provides "sparkle," "sheen," and "air." Controls the crispness of cymbals, acoustic guitar strings, and vocal breath. Over-boosting quickly leads to harshness or listener fatigue.</span>
       </div>
@@ -819,7 +817,7 @@ function drawEQ(centerFreq, gain) {
   bg.addColorStop(0, '#080d10'); bg.addColorStop(1, '#04070a');
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   const glow = g.createRadialGradient(W/2, -40, 20, W/2, -40, W*0.75);
-  glow.addColorStop(0, 'rgba(0,212,255,0.07)'); glow.addColorStop(1, 'transparent');
+  glow.addColorStop(0, 'rgba(79,163,165,0.07)'); glow.addColorStop(1, 'transparent');
   g.fillStyle = glow; g.fillRect(0, 0, W, H);
 
   const midY = H / 2;
@@ -827,14 +825,14 @@ function drawEQ(centerFreq, gain) {
   const yOf = v => midY - (v / EQ_SCALE) * halfH;
 
   // horizontal dB graticule
-  g.font = '9px "IBM Plex Mono", monospace';
+  g.font = '9px "DM Mono", monospace';
   g.textBaseline = 'middle';
   for (const db of [12, 6, 0, -6, -12]) {
     const y = yOf(db), zero = db === 0;
-    g.strokeStyle = zero ? 'rgba(0,212,255,0.26)' : 'rgba(255,255,255,0.055)';
+    g.strokeStyle = zero ? 'rgba(79,163,165,0.26)' : 'rgba(255,255,255,0.055)';
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(EQ_PAD, y + 0.5); g.lineTo(W - EQ_PAD, y + 0.5); g.stroke();
-    g.fillStyle = zero ? 'rgba(96,232,255,0.55)' : 'rgba(255,255,255,0.2)';
+    g.fillStyle = zero ? 'rgba(127,198,196,0.55)' : 'rgba(255,255,255,0.2)';
     g.textAlign = 'right';
     g.fillText((db > 0 ? '+' : '') + db, W - EQ_PAD - 4, y - (zero ? 0 : 7));
   }
@@ -843,7 +841,7 @@ function drawEQ(centerFreq, gain) {
   g.textBaseline = 'bottom';
   for (let i = 0; i < 9; i++) {
     const x = bandX(i, W), on = activeFreqs.has(FREQS[i]);
-    g.strokeStyle = on ? 'rgba(0,212,255,0.085)' : 'rgba(255,255,255,0.03)';
+    g.strokeStyle = on ? 'rgba(79,163,165,0.085)' : 'rgba(255,255,255,0.03)';
     g.lineWidth = 1;
     g.beginPath(); g.moveTo(x + 0.5, 8); g.lineTo(x + 0.5, H - 16); g.stroke();
     g.fillStyle = on ? 'rgba(150,196,220,0.5)' : 'rgba(255,255,255,0.13)';
@@ -857,8 +855,8 @@ function drawEQ(centerFreq, gain) {
   const cx = bandX(ci, W);
   const sigma = bandSpacing(W) * 0.6;
   const isBoost = gain > 0;
-  const stroke = isBoost ? '#ffd166' : '#ff8a94';
-  const fill   = isBoost ? 'rgba(240,180,41,0.16)' : 'rgba(244,91,105,0.16)';
+  const stroke = isBoost ? '#e9c26b' : '#eba096';
+  const fill   = isBoost ? 'rgba(214,162,50,0.16)' : 'rgba(224,123,98,0.16)';
   const amp = gain * eqReveal;
 
   // bell curve
@@ -1487,29 +1485,29 @@ if ('serviceWorker' in navigator) {
     #battleHUD {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: rgba(10,11,13,0.92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(244,91,105,0.3);
+      border-bottom: 1px solid rgba(224,123,98,0.3);
       padding: 10px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'DM Mono', monospace;
     }
     .bhud-player {
       display: flex; flex-direction: column; align-items: center; min-width: 120px;
     }
     .bhud-name { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score { font-size: 22px; font-weight: 700; color: var(--text); }
-    .bhud-you .bhud-score { color: #60e8ff; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-you .bhud-score { color: #7fc6c4; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
     /* Timer */
     .bhud-timer {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'DM Mono', monospace;
       font-size: 20px; font-weight: 700; color: var(--text);
       min-width: 36px; text-align: center; line-height: 1;
     }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
     .bhud-timer-bar {
       width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden;
@@ -1545,12 +1543,12 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <!-- Battle result overlay -->
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
-    <button onclick="window.location.href='/freq-quiz/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:14px;">Solo Practice</button>
+    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
+    <button onclick="window.location.href='/freq-quiz/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'DM Mono',monospace;font-size:14px;">Solo Practice</button>
   </div>
 </div>
 
@@ -1578,7 +1576,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 5) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 5) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1759,15 +1757,15 @@ function _showBattleResult() {
   const opName  = document.getElementById('bhudOppName').textContent || 'Opponent';
 
   let outcome, color;
-  if (myScore > opScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-  else if (myScore < opScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+  if (myScore > opScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+  else if (myScore < opScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
   else                        { outcome = '🤝 Tied!';    color = '#f59e0b'; }
 
   document.getElementById('brOutcome').textContent  = outcome;
   document.getElementById('brOutcome').style.color  = color;
   document.getElementById('brScores').innerHTML =
-    `${myName}: <strong style="color:#60e8ff">${myScore} pts</strong><br>` +
-    `${opName}: <strong style="color:#ff8a94">${opScore} pts</strong>`;
+    `${myName}: <strong style="color:#7fc6c4">${myScore} pts</strong><br>` +
+    `${opName}: <strong style="color:#eba096">${opScore} pts</strong>`;
 
   document.getElementById('battleResult').style.display = 'flex';
   BattleRoom.leave();
@@ -1858,16 +1856,16 @@ function _showBattleToast(msg) {
     // Override scores with real my score vs bot score
     const myScore = score;
     let outcome, color;
-    if (myScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (myScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (myScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (myScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                         { outcome = '🤝 Tied!';    color = '#f59e0b'; }
 
     _stopBattleTimer();
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
-      `${myName}: <strong style="color:#60e8ff">${myScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${myName}: <strong style="color:#7fc6c4">${myScore} pts</strong><br>` +
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     // Change rematch button to restart bot game
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';

@@ -9,47 +9,44 @@
 <title>Keys & Circle of Fifths — Music Theory | SonicSandbox</title>
 <meta name="description" content="Learn key signatures, the circle of fifths, relative major and minor keys, and parallel keys. Free interactive music theory lessons.">
 <link rel="stylesheet" href="/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   :root{
-    --bg:#0a0b0d;--surface:#13151a;--surface2:#1a1d24;--surface3:#21252f;
+    --bg:#101511;--surface:#161d18;--surface2:#1e2720;--surface3:#26302a;
     --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
-    --text:#dde2ee;--muted:#6b7280;--accent:#c084fc;--accent2:#d8b4fe;
-    --mt-accent:#c084fc;--mt-accent2:#d8b4fe;
+    --text:#ece6d3;--muted:#8f998b;--accent:#9a7fc0;--accent2:#bda8dc;
+    --mt-accent:#9a7fc0;--mt-accent2:#bda8dc;
     --sidebar-w:264px;
   }
-  body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
   nav{width:100%;padding:20px 32px;display:flex;align-items:center;border-bottom:1px solid var(--border);flex-shrink:0;position:sticky;top:0;z-index:40;background:var(--bg);}
   @media(max-width:600px){nav{padding:16px 20px;}}
   .learn-layout{flex:1;display:flex;align-items:flex-start;}
   .learn-sidebar{width:var(--sidebar-w);flex-shrink:0;border-right:1px solid var(--border);position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto;background:var(--bg);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent;z-index:10;}
   .learn-sidebar::-webkit-scrollbar{width:4px;}.learn-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px;}
   .sidebar-header{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:1;}
-  .sidebar-header-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .sidebar-header-label{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
   .sidebar-close-btn{display:none;background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 2px;}
   .sidebar-close-btn:hover{color:var(--text);}
   .sidebar-body{padding:10px 0 48px;}
   .sidebar-section{margin-bottom:2px;}
-  .sidebar-section-label{display:flex;align-items:center;gap:8px;padding:12px 20px 6px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
+  .sidebar-section-label{display:flex;align-items:center;gap:8px;padding:12px 20px 6px;font-family:'DM Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
   .section-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
   .sidebar-divider{height:1px;background:var(--border);margin:10px 0 6px;}
   .course-hdr{display:flex;align-items:center;gap:8px;padding:7px 20px;cursor:pointer;transition:background .14s;user-select:none;}
   .course-hdr:hover{background:rgba(255,255,255,0.035);}
-  .course-hdr.is-active{background:rgba(192,132,252,0.07);}
-  .course-n{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);min-width:18px;flex-shrink:0;}
+  .course-hdr.is-active{background:rgba(154,127,192,0.07);}
+  .course-n{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);min-width:18px;flex-shrink:0;}
   .course-label{font-size:12.5px;font-weight:500;color:var(--text);flex:1;line-height:1.3;}
-  .course-soon-badge{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.22);padding:2px 5px;border-radius:3px;border:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
+  .course-soon-badge{font-family:'DM Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.22);padding:2px 5px;border-radius:3px;border:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
   .course-chevron{color:var(--muted);font-size:12px;flex-shrink:0;transition:transform .18s;}
   .sidebar-course.is-open .course-chevron{transform:rotate(90deg);}
   .course-lessons{display:none;padding:1px 0 4px;border-left:2px solid var(--border);margin-left:28px;}
   .sidebar-course.is-open .course-lessons{display:block;}
   .lesson-row{display:flex;align-items:flex-start;gap:8px;padding:4px 16px 4px 12px;cursor:pointer;transition:background .12s;border-left:2px solid transparent;margin-left:-2px;text-decoration:none;}
   .lesson-row:hover:not(.lesson-soon){background:rgba(255,255,255,0.035);}
-  .lesson-row.is-active{border-left-color:var(--mt-accent);background:rgba(192,132,252,0.08);}
-  .lesson-n{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);min-width:28px;flex-shrink:0;padding-top:1px;}
+  .lesson-row.is-active{border-left-color:var(--mt-accent);background:rgba(154,127,192,0.08);}
+  .lesson-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);min-width:28px;flex-shrink:0;padding-top:1px;}
   .lesson-row.is-active .lesson-n{color:var(--mt-accent);}
   .lesson-label{font-size:11.5px;color:var(--muted);line-height:1.45;font-weight:300;}
   .lesson-row.is-active .lesson-label{color:var(--text);font-weight:400;}
@@ -58,67 +55,67 @@
   .sidebar-overlay.is-open{display:block;}
   .learn-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;}
   .learn-breadcrumb{width:100%;padding:13px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
-  .breadcrumb-toggle{display:none;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:6px 11px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;}
+  .breadcrumb-toggle{display:none;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:6px 11px;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;}
   .breadcrumb-toggle:hover{color:var(--text);}
-  .bc-path{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+  .bc-path{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
   .bc-path a{color:var(--muted);text-decoration:none;}.bc-path a:hover{color:var(--text);}
   .bc-sep{opacity:.35;}.bc-current{color:var(--text);font-weight:500;}
   .module-wrap{width:100%;max-width:860px;padding:36px 24px 80px;}
   .progress-bar-wrap{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
   .progress-dots{display:flex;gap:6px;flex-wrap:wrap;}
   .progress-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:background .2s,transform .2s;cursor:pointer;}
-  .progress-dot.done{background:rgba(192,132,252,0.4);}
+  .progress-dot.done{background:rgba(154,127,192,0.4);}
   .progress-dot.active{background:var(--mt-accent2);transform:scale(1.3);}
-  .progress-label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:auto;}
+  .progress-label{font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:auto;}
   .step-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 36px 32px;position:relative;overflow:hidden;}
-  .step-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse at top left,rgba(192,132,252,0.05),transparent 60%);pointer-events:none;}
-  .step-number{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .step-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse at top left,rgba(154,127,192,0.05),transparent 60%);pointer-events:none;}
+  .step-number{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
   .step-number::after{content:'';flex:1;height:1px;background:var(--border);}
-  .step-title{font-family:'IBM Plex Mono',monospace;font-size:clamp(20px,3vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin-bottom:18px;line-height:1.25;}
+  .step-title{font-family:'DM Mono',monospace;font-size:clamp(20px,3vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin-bottom:18px;line-height:1.25;}
   .step-body{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:28px;}
   .step-body strong{color:var(--text);font-weight:500;}
   .step-body em{color:var(--mt-accent2);font-style:normal;font-weight:500;}
   .piano-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:20px 20px 16px;margin-bottom:24px;overflow:hidden;}
-  .piano-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+  .piano-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
   .piano-svg-container{overflow-x:auto;padding-bottom:4px;}
   /* Circle of fifths diagram */
   .diagram-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:24px 20px;margin-bottom:24px;display:flex;flex-direction:column;align-items:center;}
-  .diagram-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;align-self:flex-start;}
+  .diagram-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;align-self:flex-start;}
   /* Key sig table */
   .key-table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:13px;}
-  .key-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;}
+  .key-table th{font-family:'DM Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;}
   .key-table td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:middle;}
-  .key-table td:first-child{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--text);white-space:nowrap;}
-  .key-table td:nth-child(2){font-family:'IBM Plex Mono',monospace;color:var(--mt-accent);font-weight:600;}
+  .key-table td:first-child{font-family:'DM Mono',monospace;font-weight:600;color:var(--text);white-space:nowrap;}
+  .key-table td:nth-child(2){font-family:'DM Mono',monospace;color:var(--mt-accent);font-weight:600;}
   .key-table tr:last-child td{border-bottom:none;}
   /* Key points */
-  .key-points{background:rgba(192,132,252,0.05);border:1px solid rgba(192,132,252,0.13);border-radius:12px;padding:18px 20px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
-  .key-points-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:4px;}
+  .key-points{background:rgba(154,127,192,0.05);border:1px solid rgba(154,127,192,0.13);border-radius:12px;padding:18px 20px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
+  .key-points-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:4px;}
   .key-point{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.55;}
-  .key-point::before{content:'→';color:var(--mt-accent2);font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:1px;flex-shrink:0;}
+  .key-point::before{content:'→';color:var(--mt-accent2);font-family:'DM Mono',monospace;font-size:12px;margin-top:1px;flex-shrink:0;}
   .key-point strong{color:var(--text);font-weight:500;}
   /* Audio demo */
   .audio-demo{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
   .audio-demo-info{flex:1;min-width:200px;}
-  .audio-demo-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .audio-demo-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
   .audio-demo-desc{font-size:13px;color:var(--muted);line-height:1.5;}
   .play-btn{width:44px;height:44px;border-radius:50%;background:var(--mt-accent);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,opacity .15s;flex-shrink:0;}
   .play-btn:hover{transform:scale(1.08);opacity:.9;}
   .play-btn svg{pointer-events:none;}
-  .play-btn.playing{background:rgba(192,132,252,0.2);border:1.5px solid var(--mt-accent);}
+  .play-btn.playing{background:rgba(154,127,192,0.2);border:1.5px solid var(--mt-accent);}
   /* Nav */
   .step-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;}
-  .nav-btn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,transform .15s;text-decoration:none;}
+  .nav-btn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,transform .15s;text-decoration:none;}
   .nav-btn:hover{color:var(--text);transform:translateY(-1px);}
   .nav-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
-  .nav-btn.primary{background:var(--mt-accent);border-color:var(--mt-accent);color:#0a0b0d;}
+  .nav-btn.primary{background:var(--mt-accent);border-color:var(--mt-accent);color:#101511;}
   .nav-btn.primary:hover{opacity:.88;}
-  .nav-btn.finish{background:rgba(192,132,252,0.12);border-color:var(--mt-accent);color:var(--mt-accent2);}
-  .step-counter{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);}
+  .nav-btn.finish{background:rgba(154,127,192,0.12);border-color:var(--mt-accent);color:var(--mt-accent2);}
+  .step-counter{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
   .completion-card{text-align:center;padding:56px 36px;}
-  .completion-title{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:var(--text);margin-bottom:12px;}
+  .completion-title{font-family:'DM Mono',monospace;font-size:26px;font-weight:600;color:var(--text);margin-bottom:12px;}
   .completion-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto 32px;}
-  .completion-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;background:var(--mt-accent);color:#0a0b0d;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s;}
+  .completion-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;background:var(--mt-accent);color:#101511;font-family:'DM Mono',monospace;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s;}
   .completion-cta:hover{opacity:.88;transform:translateY(-1px);}
   .completion-restart{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit;}
   @media(max-width:900px){
@@ -146,6 +143,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <nav>
@@ -246,8 +244,8 @@
 </div>
 <div class="modal-overlay" id="usernameModal">
   <div class="modal">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
+    <h2 style="font-family:'DM Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:26px;">Your username will appear on leaderboards and game stats.</p>
     <label for="usernameInput">Username</label>
     <input type="text" id="usernameInput" placeholder="e.g. basshead42" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -288,7 +286,7 @@ document.addEventListener('ss:authchange',async e=>{const user=e.detail;if(user)
 <script src="/learn/music-theory/mt-shared.js"></script>
 <script>
 const COURSE_UID = 'mt-keys';
-const ACCENT = '#c084fc';
+const ACCENT = '#9a7fc0';
 
 // Circle of Fifths SVG
 function circleOfFifthsSVG() {
@@ -297,7 +295,7 @@ function circleOfFifthsSVG() {
   const major = ['C','G','D','A','E','B','F♯/G♭','D♭','A♭','E♭','B♭','F'];
   const minor = ['Am','Em','Bm','F♯m','C♯m','G♯m','D♯m/E♭m','B♭m','Fm','Cm','Gm','Dm'];
   const sharpsFlats = ['0','1♯','2♯','3♯','4♯','5♯','6♯/6♭','5♭','4♭','3♭','2♭','1♭'];
-  const accent = '#c084fc';
+  const accent = '#9a7fc0';
 
   let slices = '', labels = '', minorLabels = '', sfLabels = '';
 
@@ -316,24 +314,24 @@ function circleOfFifthsSVG() {
     const y4 = CY + R_inner * Math.sin(startAngle);
 
     const fillOpacity = i === 0 ? '0.22' : '0.07';
-    slices += `<path d="M ${x1} ${y1} A ${R_outer} ${R_outer} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${R_inner} ${R_inner} 0 0 0 ${x4} ${y4} Z" fill="${accent}" fill-opacity="${fillOpacity}" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>`;
+    slices += `<path d="M ${x1} ${y1} A ${R_outer} ${R_outer} 0 0 1 ${x2} ${y2} L ${x3} ${y3} A ${R_inner} ${R_inner} 0 0 0 ${x4} ${y4} Z" fill="${accent}" fill-opacity="${fillOpacity}" stroke="rgba(154,127,192,0.2)" stroke-width="1"/>`;
 
     const lx = CX + R_label * Math.cos(midAngle);
     const ly = CY + R_label * Math.sin(midAngle);
-    labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="${key.length > 2 ? '9' : '13'}" font-weight="600" fill="${i === 0 ? accent : '#dde2ee'}" font-family="IBM Plex Mono, monospace">${key}</text>`;
+    labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="${key.length > 2 ? '9' : '13'}" font-weight="600" fill="${i === 0 ? accent : '#ece6d3'}" font-family="DM Mono, monospace">${key}</text>`;
 
     const mx = CX + R_minor * Math.cos(midAngle);
     const my = CY + R_minor * Math.sin(midAngle);
-    minorLabels += `<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="rgba(107,114,128,0.8)" font-family="IBM Plex Mono, monospace">${minor[i]}</text>`;
+    minorLabels += `<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="middle" font-size="9" fill="rgba(107,114,128,0.8)" font-family="DM Mono, monospace">${minor[i]}</text>`;
   });
 
   // Inner circle fill
-  const innerCircle = `<circle cx="${CX}" cy="${CY}" r="${R_inner - 2}" fill="rgba(192,132,252,0.03)" stroke="rgba(192,132,252,0.15)" stroke-width="1"/>`;
+  const innerCircle = `<circle cx="${CX}" cy="${CY}" r="${R_inner - 2}" fill="rgba(154,127,192,0.03)" stroke="rgba(154,127,192,0.15)" stroke-width="1"/>`;
   // Outer ring border
-  const outerBorder = `<circle cx="${CX}" cy="${CY}" r="${R_outer}" fill="none" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>`;
+  const outerBorder = `<circle cx="${CX}" cy="${CY}" r="${R_outer}" fill="none" stroke="rgba(154,127,192,0.2)" stroke-width="1"/>`;
 
   // Center label
-  const center = `<text x="${CX}" y="${CY - 8}" text-anchor="middle" font-size="9" fill="rgba(107,114,128,0.6)" font-family="IBM Plex Mono, monospace" letter-spacing="0.1em">CIRCLE</text><text x="${CX}" y="${CY + 8}" text-anchor="middle" font-size="9" fill="rgba(107,114,128,0.6)" font-family="IBM Plex Mono, monospace" letter-spacing="0.1em">OF FIFTHS</text>`;
+  const center = `<text x="${CX}" y="${CY - 8}" text-anchor="middle" font-size="9" fill="rgba(107,114,128,0.6)" font-family="DM Mono, monospace" letter-spacing="0.1em">CIRCLE</text><text x="${CX}" y="${CY + 8}" text-anchor="middle" font-size="9" fill="rgba(107,114,128,0.6)" font-family="DM Mono, monospace" letter-spacing="0.1em">OF FIFTHS</text>`;
 
   return `<svg viewBox="0 0 ${W} ${W}" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;width:100%;height:auto;display:block;margin:0 auto;">${slices}${outerBorder}${innerCircle}${labels}${minorLabels}${center}</svg>`;
 }
@@ -352,7 +350,7 @@ function keySigTableHTML() {
   return `<div style="overflow-x:auto;margin-bottom:24px;">
     <table class="key-table">
       <thead><tr><th>Key</th><th>Sig</th><th>Accidentals</th><th>Notes</th></tr></thead>
-      <tbody>${rows.map(([k,s,a,n])=>`<tr><td>${k}</td><td>${s}</td><td style="font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;">${a}</td><td>${n}</td></tr>`).join('')}</tbody>
+      <tbody>${rows.map(([k,s,a,n])=>`<tr><td>${k}</td><td>${s}</td><td style="font-family:'DM Mono',monospace;letter-spacing:.04em;">${a}</td><td>${n}</td></tr>`).join('')}</tbody>
     </table>
   </div>`;
 }
@@ -499,7 +497,7 @@ function showCompletion() {
   document.getElementById('stepCard').innerHTML = `
     <div class="completion-card">
       <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="display:block;margin:0 auto 20px;">
-        <circle cx="28" cy="28" r="25" stroke="${ACCENT}" stroke-width="1.5" fill="rgba(192,132,252,0.06)"/>
+        <circle cx="28" cy="28" r="25" stroke="${ACCENT}" stroke-width="1.5" fill="rgba(154,127,192,0.06)"/>
         <polyline points="17,28 25,36 39,19" stroke="${ACCENT}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="completion-title">Keys Complete!</div>

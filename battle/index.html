@@ -9,27 +9,24 @@
 <title>Battle Mode — SonicSandbox</title>
 <meta name="description" content="Challenge another player to a head-to-head ear training battle on SonicSandbox.">
 <link rel="stylesheet" href="/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="/daw-ui.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --bg:      #0a0b0d;
-  --surface: #13151a;
-  --surface2:#1a1d24;
+  --bg:      #101511;
+  --surface: #161d18;
+  --surface2:#1e2720;
   --border:  rgba(255,255,255,0.08);
   --border2: rgba(255,255,255,0.14);
-  --text:    #dde2ee;
-  --muted:   #6b7280;
-  --accent:  #f45b69;
-  --accent2: #ff8a94;
-  --green:   #3ecf8e;
+  --text:    #ece6d3;
+  --muted:   #8f998b;
+  --accent:  #e07b62;
+  --accent2: #eba096;
+  --green:   #8fbf7f;
   --amber:   #f59e0b;
 }
 body {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   background: var(--bg); color: var(--text);
   min-height: 100vh;
   display: flex; flex-direction: column; align-items: center;
@@ -46,12 +43,12 @@ body {
   text-align: center;
 }
 .battle-eyebrow {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--accent2); margin-bottom: 16px;
 }
 .battle-title {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: clamp(32px, 5vw, 56px); font-weight: 700;
   line-height: 1.1; letter-spacing: -0.03em;
 }
@@ -82,9 +79,9 @@ body {
   width: 36px; height: 36px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   font-size: 18px;
-  background: rgba(244,91,105,0.12); border: 1px solid rgba(244,91,105,0.25);
+  background: rgba(224,123,98,0.12); border: 1px solid rgba(224,123,98,0.25);
 }
-.card-title { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; }
+.card-title { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; }
 .card-desc  { font-size: 12px; color: var(--muted); margin-top: 2px; }
 .card-body  { padding: 24px; }
 
@@ -103,12 +100,12 @@ body {
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 22px; border-radius: 10px; cursor: pointer;
-  font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700;
   border: none; transition: opacity 0.15s, transform 0.1s;
 }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent); color: #101511; }
 .btn-primary:hover:not(:disabled) { opacity: 0.88; }
 .btn-ghost {
   background: transparent; border: 1px solid var(--border2); color: var(--muted);
@@ -126,13 +123,13 @@ body {
   font-size: 13px; font-weight: 500; color: var(--muted);
   text-align: center; transition: border-color 0.15s, color 0.15s;
 }
-.game-chip.active { border-color: var(--accent); color: var(--text); background: rgba(244,91,105,0.08); }
+.game-chip.active { border-color: var(--accent); color: var(--text); background: rgba(224,123,98,0.08); }
 .game-chip .chip-tag { font-size: 10px; color: var(--green); display: block; margin-top: 2px; }
 
 /* ── Divider ── */
 .or-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
 .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.or-divider span { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+.or-divider span { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
 
 /* ── Status panels ── */
 .status-panel {
@@ -144,7 +141,7 @@ body {
 .status-panel.visible { display: block; }
 
 .room-code-display {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: clamp(36px, 8vw, 64px); font-weight: 700;
   letter-spacing: 0.15em; color: var(--accent);
   text-align: center; margin: 16px 0;
@@ -160,12 +157,12 @@ body {
   flex: 1; text-align: center; padding: 16px;
   background: var(--surface2); border-radius: 12px; border: 1px solid var(--border);
 }
-.player-slot .slot-name { font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; }
+.player-slot .slot-name { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; }
 .player-slot .slot-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }
 .player-slot.filled { border-color: var(--green); }
 .player-slot.filled .slot-name { color: var(--green); }
 .vs-badge {
-  font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 700;
   color: var(--muted);
 }
 
@@ -192,7 +189,7 @@ body {
   background: var(--surface2); border: 1px solid var(--border2);
   color: var(--text); font-size: 13px; padding: 10px 20px; border-radius: 10px;
   opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -202,7 +199,7 @@ body {
   padding: 0 24px 64px;
 }
 .comm-section-title {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 12px;
 }
@@ -214,7 +211,7 @@ body {
 .comm-tab {
   flex: 1; padding: 9px 16px; border-radius: 9px; border: none;
   background: transparent; color: var(--muted);
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 700;
   cursor: pointer; transition: background 0.15s, color 0.15s;
   display: flex; align-items: center; justify-content: center; gap: 7px;
 }
@@ -235,7 +232,7 @@ body {
 .post-form-footer {
   display: flex; justify-content: space-between; align-items: center; margin-top: 8px;
 }
-.char-count { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+.char-count { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
 /* Guest message */
 .guest-msg {
   display: flex; align-items: center; justify-content: space-between;
@@ -252,7 +249,7 @@ body {
   display: flex; align-items: center; gap: 10px; margin-bottom: 5px;
 }
 .forum-post-user {
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  font-family: 'DM Mono', monospace; font-size: 12px;
   font-weight: 700; color: var(--accent2);
 }
 .forum-post-time { font-size: 11px; color: var(--muted); }
@@ -269,7 +266,7 @@ body {
 .feed-empty   { text-align: center; padding: 28px; color: var(--muted); font-size: 13px; }
 /* Unread badge (tab) */
 .tab-badge {
-  background: var(--accent); color: #fff; border-radius: 100px;
+  background: var(--accent); color: #101511; border-radius: 100px;
   font-size: 10px; font-weight: 700; padding: 2px 6px; min-width: 18px; text-align: center;
 }
 /* DM toolbar */
@@ -277,7 +274,7 @@ body {
   display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
 }
 .dm-toolbar-title {
-  font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700;
   color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em;
 }
 /* Conversation list */
@@ -289,11 +286,11 @@ body {
 }
 .convo-item:hover { border-color: var(--border2); }
 .convo-info { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
-.convo-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; }
+.convo-name { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; }
 .convo-unread {
-  background: var(--accent); color: #fff; border-radius: 100px;
+  background: var(--accent); color: #101511; border-radius: 100px;
   font-size: 10px; font-weight: 700; padding: 2px 6px;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
 }
 .convo-preview {
   font-size: 12px; color: var(--muted);
@@ -303,7 +300,7 @@ body {
 /* Back button */
 .back-btn {
   background: none; border: none; color: var(--muted); cursor: pointer;
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 0;
+  font-family: 'DM Mono', monospace; font-size: 12px; padding: 0;
   margin-bottom: 16px; display: block; transition: color 0.15s;
 }
 .back-btn:hover { color: var(--text); }
@@ -320,7 +317,7 @@ body {
 .status-msg.success { color: var(--green); }
 /* Thread */
 .thread-with-user {
-  font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700;
+  font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700;
   color: var(--accent2); margin-bottom: 12px;
 }
 .thread-messages {
@@ -332,12 +329,13 @@ body {
   max-width: 76%; padding: 9px 13px; border-radius: 12px;
   font-size: 13px; line-height: 1.5; word-break: break-word;
 }
-.msg-sent     { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+.msg-sent     { background: var(--accent); color: #101511; align-self: flex-end; border-bottom-right-radius: 3px; }
 .msg-received { background: var(--surface2); color: var(--text); align-self: flex-start; border: 1px solid var(--border2); border-bottom-left-radius: 3px; }
 .msg-time { font-size: 10px; opacity: 0.65; margin-top: 3px; }
 .thread-reply { display: flex; gap: 8px; align-items: flex-end; }
 .thread-reply .dm-textarea { flex: 1; resize: none; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -371,7 +369,7 @@ body {
   <!-- ── Waiting room panel (shown after room created) ── -->
   <div class="status-panel" id="waitingPanel">
     <div style="text-align:center; margin-bottom:8px;">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">Share this code with your opponent</div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);">Share this code with your opponent</div>
     </div>
     <div class="room-code-display" id="roomCodeDisplay" title="Click to copy">––––––</div>
     <div class="copy-hint">Click the code to copy it</div>
@@ -406,8 +404,8 @@ body {
 
     <!-- Playing as -->
     <div style="padding:20px 24px 0; display:flex; align-items:center; gap:10px;">
-      <span style="font-size:12px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;">Playing as</span>
-      <span id="playingAsBadge" style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:4px 12px;">…</span>
+      <span style="font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;">Playing as</span>
+      <span id="playingAsBadge" style="font-family:'DM Mono',monospace;font-size:13px;font-weight:700;color:var(--text);background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:4px 12px;">…</span>
     </div>
 
     <!-- Game picker -->
@@ -505,7 +503,7 @@ body {
 
     <!-- Join by code -->
     <div class="card-header" style="border-top:1px solid var(--border);border-bottom:none;">
-      <div class="card-icon" style="background:rgba(62,207,142,0.1);border-color:rgba(62,207,142,0.25);">🔑</div>
+      <div class="card-icon" style="background:rgba(143,191,127,0.1);border-color:rgba(143,191,127,0.25);">🔑</div>
       <div>
         <div class="card-title">Join a Room</div>
         <div class="card-desc">Enter the 6-character code your opponent shared</div>
@@ -516,7 +514,7 @@ body {
         <div class="field" style="flex:1;margin:0;">
           <label>Room code</label>
           <input type="text" id="joinCode" placeholder="AX7K2Q" maxlength="6" autocomplete="off"
-                 style="text-transform:uppercase;letter-spacing:0.12em;font-family:'IBM Plex Mono',monospace;font-size:16px;">
+                 style="text-transform:uppercase;letter-spacing:0.12em;font-family:'DM Mono',monospace;font-size:16px;">
         </div>
         <button class="btn btn-primary" id="joinBtn" style="margin-bottom:0;white-space:nowrap;">Join</button>
       </div>
@@ -526,7 +524,7 @@ body {
 
     <!-- Random matchmaking -->
     <div class="card-header" style="border-top:1px solid var(--border);border-bottom:none;">
-      <div class="card-icon" style="background:rgba(91,106,255,0.1);border-color:rgba(91,106,255,0.25);">🎲</div>
+      <div class="card-icon" style="background:rgba(227,168,63,0.1);border-color:rgba(227,168,63,0.25);">🎲</div>
       <div>
         <div class="card-title">Random Match</div>
         <div class="card-desc">Get paired with another player automatically</div>
@@ -547,7 +545,7 @@ body {
       </div>
     </div>
     <div class="card-body" style="padding-top:16px;">
-      <button class="btn btn-full" id="botBtn" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#f59e0b;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px;cursor:pointer;">Play vs Bot</button>
+      <button class="btn btn-full" id="botBtn" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#f59e0b;font-family:'DM Mono',monospace;font-weight:700;font-size:13px;padding:11px 22px;border-radius:10px;cursor:pointer;">Play vs Bot</button>
     </div>
   </div>
 

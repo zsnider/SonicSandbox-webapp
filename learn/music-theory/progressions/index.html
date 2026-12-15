@@ -9,47 +9,44 @@
 <title>Chord Progressions — Music Theory | SonicSandbox</title>
 <meta name="description" content="Learn Roman numeral analysis, diatonic chords, common progressions, functional harmony, and modal interchange. Free interactive music theory lessons.">
 <link rel="stylesheet" href="/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   :root{
-    --bg:#0a0b0d;--surface:#13151a;--surface2:#1a1d24;--surface3:#21252f;
+    --bg:#101511;--surface:#161d18;--surface2:#1e2720;--surface3:#26302a;
     --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
-    --text:#dde2ee;--muted:#6b7280;--accent:#fb7185;--accent2:#fda4af;
-    --mt-accent:#fb7185;--mt-accent2:#fda4af;
+    --text:#ece6d3;--muted:#8f998b;--accent:#d9707a;--accent2:#e9a0a6;
+    --mt-accent:#d9707a;--mt-accent2:#e9a0a6;
     --sidebar-w:264px;
   }
-  body{font-family:'IBM Plex Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
   nav{width:100%;padding:20px 32px;display:flex;align-items:center;border-bottom:1px solid var(--border);flex-shrink:0;position:sticky;top:0;z-index:40;background:var(--bg);}
   @media(max-width:600px){nav{padding:16px 20px;}}
   .learn-layout{flex:1;display:flex;align-items:flex-start;}
   .learn-sidebar{width:var(--sidebar-w);flex-shrink:0;border-right:1px solid var(--border);position:sticky;top:61px;height:calc(100vh - 61px);overflow-y:auto;background:var(--bg);scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.08) transparent;z-index:10;}
   .learn-sidebar::-webkit-scrollbar{width:4px;}.learn-sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px;}
   .sidebar-header{padding:16px 20px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg);z-index:1;}
-  .sidebar-header-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .sidebar-header-label{font-family:'DM Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
   .sidebar-close-btn{display:none;background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:0 2px;}
   .sidebar-close-btn:hover{color:var(--text);}
   .sidebar-body{padding:10px 0 48px;}
   .sidebar-section{margin-bottom:2px;}
-  .sidebar-section-label{display:flex;align-items:center;gap:8px;padding:12px 20px 6px;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
+  .sidebar-section-label{display:flex;align-items:center;gap:8px;padding:12px 20px 6px;font-family:'DM Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0.28);}
   .section-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
   .sidebar-divider{height:1px;background:var(--border);margin:10px 0 6px;}
   .course-hdr{display:flex;align-items:center;gap:8px;padding:7px 20px;cursor:pointer;transition:background .14s;user-select:none;}
   .course-hdr:hover{background:rgba(255,255,255,0.035);}
-  .course-hdr.is-active{background:rgba(251,113,133,0.07);}
-  .course-n{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);min-width:18px;flex-shrink:0;}
+  .course-hdr.is-active{background:rgba(217,112,122,0.07);}
+  .course-n{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;color:var(--muted);min-width:18px;flex-shrink:0;}
   .course-label{font-size:12.5px;font-weight:500;color:var(--text);flex:1;line-height:1.3;}
-  .course-soon-badge{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.22);padding:2px 5px;border-radius:3px;border:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
+  .course-soon-badge{font-family:'DM Mono',monospace;font-size:7.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.22);padding:2px 5px;border-radius:3px;border:1px solid rgba(255,255,255,0.06);flex-shrink:0;}
   .course-chevron{color:var(--muted);font-size:12px;flex-shrink:0;transition:transform .18s;}
   .sidebar-course.is-open .course-chevron{transform:rotate(90deg);}
   .course-lessons{display:none;padding:1px 0 4px;border-left:2px solid var(--border);margin-left:28px;}
   .sidebar-course.is-open .course-lessons{display:block;}
   .lesson-row{display:flex;align-items:flex-start;gap:8px;padding:4px 16px 4px 12px;cursor:pointer;transition:background .12s;border-left:2px solid transparent;margin-left:-2px;text-decoration:none;}
   .lesson-row:hover:not(.lesson-soon){background:rgba(255,255,255,0.035);}
-  .lesson-row.is-active{border-left-color:var(--mt-accent);background:rgba(251,113,133,0.08);}
-  .lesson-n{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--muted);min-width:28px;flex-shrink:0;padding-top:1px;}
+  .lesson-row.is-active{border-left-color:var(--mt-accent);background:rgba(217,112,122,0.08);}
+  .lesson-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--muted);min-width:28px;flex-shrink:0;padding-top:1px;}
   .lesson-row.is-active .lesson-n{color:var(--mt-accent);}
   .lesson-label{font-size:11.5px;color:var(--muted);line-height:1.45;font-weight:300;}
   .lesson-row.is-active .lesson-label{color:var(--text);font-weight:400;}
@@ -58,23 +55,23 @@
   .sidebar-overlay.is-open{display:block;}
   .learn-main{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;}
   .learn-breadcrumb{width:100%;padding:13px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
-  .breadcrumb-toggle{display:none;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:6px 11px;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;}
+  .breadcrumb-toggle{display:none;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--border2);border-radius:7px;padding:6px 11px;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;font-weight:600;color:var(--muted);flex-shrink:0;}
   .breadcrumb-toggle:hover{color:var(--text);}
-  .bc-path{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
+  .bc-path{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:.04em;display:flex;align-items:center;gap:6px;}
   .bc-path a{color:var(--muted);text-decoration:none;}.bc-path a:hover{color:var(--text);}
   .bc-sep{opacity:.35;}.bc-current{color:var(--text);font-weight:500;}
   .module-wrap{width:100%;max-width:860px;padding:36px 24px 80px;}
   .progress-bar-wrap{display:flex;align-items:center;gap:12px;margin-bottom:28px;}
   .progress-dots{display:flex;gap:6px;flex-wrap:wrap;}
   .progress-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:background .2s,transform .2s;cursor:pointer;}
-  .progress-dot.done{background:rgba(251,113,133,0.4);}
+  .progress-dot.done{background:rgba(217,112,122,0.4);}
   .progress-dot.active{background:var(--mt-accent2);transform:scale(1.3);}
-  .progress-label{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:auto;}
+  .progress-label{font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-left:auto;}
   .step-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 36px 32px;position:relative;overflow:hidden;}
-  .step-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse at top left,rgba(251,113,133,0.05),transparent 60%);pointer-events:none;}
-  .step-number{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .step-card::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(ellipse at top left,rgba(217,112,122,0.05),transparent 60%);pointer-events:none;}
+  .step-number{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
   .step-number::after{content:'';flex:1;height:1px;background:var(--border);}
-  .step-title{font-family:'IBM Plex Mono',monospace;font-size:clamp(20px,3vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin-bottom:18px;line-height:1.25;}
+  .step-title{font-family:'DM Mono',monospace;font-size:clamp(20px,3vw,28px);font-weight:600;letter-spacing:-.02em;color:var(--text);margin-bottom:18px;line-height:1.25;}
   .step-body{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;margin-bottom:28px;}
   .step-body strong{color:var(--text);font-weight:500;}
   .step-body em{color:var(--mt-accent2);font-style:normal;font-weight:500;}
@@ -82,31 +79,31 @@
   .prog-display{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;align-items:stretch;}
   .prog-chord{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 20px;min-width:64px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;flex:1;}
   .prog-chord:hover{border-color:var(--border2);background:var(--surface3);}
-  .prog-chord.playing{border-color:var(--mt-accent);background:rgba(251,113,133,0.08);}
-  .prog-roman{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .prog-chord.playing{border-color:var(--mt-accent);background:rgba(217,112,122,0.08);}
+  .prog-roman{font-family:'DM Mono',monospace;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px;}
   .prog-chord.minor-chord .prog-roman{color:var(--mt-accent);}
-  .prog-name{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;}
+  .prog-name{font-size:11px;color:var(--muted);font-family:'DM Mono',monospace;}
   /* Diatonic table */
   .diatonic-table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:13px;}
-  .diatonic-table th{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;}
+  .diatonic-table th{font-family:'DM Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;}
   .diatonic-table td{padding:9px 10px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:middle;font-size:12px;}
-  .diatonic-table td:first-child{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--text);}
-  .diatonic-table td:nth-child(2){font-family:'IBM Plex Mono',monospace;color:var(--mt-accent);font-weight:600;}
-  .diatonic-table td:nth-child(3){font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;}
+  .diatonic-table td:first-child{font-family:'DM Mono',monospace;font-size:15px;font-weight:700;color:var(--text);}
+  .diatonic-table td:nth-child(2){font-family:'DM Mono',monospace;color:var(--mt-accent);font-weight:600;}
+  .diatonic-table td:nth-child(3){font-family:'DM Mono',monospace;letter-spacing:.02em;}
   .diatonic-table tr:last-child td{border-bottom:none;}
   .diatonic-table tr.maj-row td:first-child{color:var(--text);}
   .diatonic-table tr.min-row td:first-child{color:var(--mt-accent);}
   .diatonic-table tr.dim-row td:first-child{color:var(--muted);}
   /* Key points */
-  .key-points{background:rgba(251,113,133,0.05);border:1px solid rgba(251,113,133,0.13);border-radius:12px;padding:18px 20px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
-  .key-points-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:4px;}
+  .key-points{background:rgba(217,112,122,0.05);border:1px solid rgba(217,112,122,0.13);border-radius:12px;padding:18px 20px;margin-bottom:24px;display:flex;flex-direction:column;gap:10px;}
+  .key-points-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:4px;}
   .key-point{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.55;}
-  .key-point::before{content:'→';color:var(--mt-accent2);font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:1px;flex-shrink:0;}
+  .key-point::before{content:'→';color:var(--mt-accent2);font-family:'DM Mono',monospace;font-size:12px;margin-top:1px;flex-shrink:0;}
   .key-point strong{color:var(--text);font-weight:500;}
   /* Audio demo */
   .audio-demo{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
   .audio-demo-info{flex:1;min-width:200px;}
-  .audio-demo-label{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+  .audio-demo-label{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
   .audio-demo-desc{font-size:13px;color:var(--muted);line-height:1.5;}
   .play-btn{width:44px;height:44px;border-radius:50%;background:var(--mt-accent);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,opacity .15s;flex-shrink:0;}
   .play-btn:hover{transform:scale(1.08);opacity:.9;}
@@ -114,22 +111,22 @@
   /* Functional harmony grid */
   .function-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
   .function-cell{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
-  .function-name{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:8px;}
-  .function-chords{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .function-name{font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mt-accent);margin-bottom:8px;}
+  .function-chords{font-family:'DM Mono',monospace;font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px;}
   .function-desc{font-size:11.5px;color:var(--muted);line-height:1.5;}
   /* Nav */
   .step-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;}
-  .nav-btn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,transform .15s;text-decoration:none;}
+  .nav-btn{display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:10px;border:1px solid var(--border2);background:var(--surface2);font-family:'DM Mono',monospace;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:border-color .15s,color .15s,transform .15s;text-decoration:none;}
   .nav-btn:hover{color:var(--text);transform:translateY(-1px);}
   .nav-btn:disabled{opacity:.3;cursor:not-allowed;transform:none;}
-  .nav-btn.primary{background:var(--mt-accent);border-color:var(--mt-accent);color:#0a0b0d;}
+  .nav-btn.primary{background:var(--mt-accent);border-color:var(--mt-accent);color:#101511;}
   .nav-btn.primary:hover{opacity:.88;}
-  .nav-btn.finish{background:rgba(251,113,133,0.12);border-color:var(--mt-accent);color:var(--mt-accent2);}
-  .step-counter{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);}
+  .nav-btn.finish{background:rgba(217,112,122,0.12);border-color:var(--mt-accent);color:var(--mt-accent2);}
+  .step-counter{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);}
   .completion-card{text-align:center;padding:56px 36px;}
-  .completion-title{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:var(--text);margin-bottom:12px;}
+  .completion-title{font-family:'DM Mono',monospace;font-size:26px;font-weight:600;color:var(--text);margin-bottom:12px;}
   .completion-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:440px;margin:0 auto 32px;}
-  .completion-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;background:var(--mt-accent);color:#0a0b0d;font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s;}
+  .completion-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;border-radius:10px;background:var(--mt-accent);color:#101511;font-family:'DM Mono',monospace;font-size:14px;font-weight:600;text-decoration:none;transition:opacity .15s,transform .15s;}
   .completion-cta:hover{opacity:.88;transform:translateY(-1px);}
   .completion-restart{display:block;margin:18px auto 0;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit;}
   @media(max-width:900px){
@@ -158,6 +155,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <nav>
@@ -258,8 +256,8 @@
 </div>
 <div class="modal-overlay" id="usernameModal">
   <div class="modal">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
+    <h2 style="font-family:'DM Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:26px;">Your username will appear on leaderboards and game stats.</p>
     <label for="usernameInput">Username</label>
     <input type="text" id="usernameInput" placeholder="e.g. basshead42" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -300,7 +298,7 @@ document.addEventListener('ss:authchange',async e=>{const user=e.detail;if(user)
 <script src="/learn/music-theory/mt-shared.js"></script>
 <script>
 const COURSE_UID = 'mt-progressions';
-const ACCENT = '#fb7185';
+const ACCENT = '#d9707a';
 
 // Diatonic chords table for C major
 function diatonicTableHTML() {
@@ -441,7 +439,7 @@ function renderStep(idx) {
     <div style="display:flex;align-items:center;color:var(--muted);font-size:20px;padding:0 4px;">→</div>
     <div class="prog-chord"><div class="prog-roman">IV</div><div class="prog-name">F major</div></div>
     <div style="display:flex;align-items:center;color:var(--muted);font-size:20px;padding:0 4px;">→</div>
-    <div class="prog-chord minor-chord" style="border-color:rgba(251,113,133,0.3);background:rgba(251,113,133,0.06)"><div class="prog-roman">iv</div><div class="prog-name">Fm (borrowed)</div></div>
+    <div class="prog-chord minor-chord" style="border-color:rgba(217,112,122,0.3);background:rgba(217,112,122,0.06)"><div class="prog-roman">iv</div><div class="prog-name">Fm (borrowed)</div></div>
     <div style="display:flex;align-items:center;color:var(--muted);font-size:20px;padding:0 4px;">→</div>
     <div class="prog-chord"><div class="prog-roman">I</div><div class="prog-name">C</div></div>
   </div>` : '';
@@ -450,8 +448,8 @@ function renderStep(idx) {
 
   const multiProgHTML = step.progressions ? step.progressions.map(p=>`
     <div style="margin-bottom:18px;">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:10px;">${p.label}
-        <button onclick="(${p.fn.toString()})()" style="background:var(--mt-accent);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="#0a0b0d"/></svg></button>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:10px;">${p.label}
+        <button onclick="(${p.fn.toString()})()" style="background:var(--mt-accent);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><polygon points="6,4 20,12 6,20" fill="#101511"/></svg></button>
       </div>
       ${progHTML(p.chords)}
     </div>`).join('') : '';
@@ -507,7 +505,7 @@ function showCompletion() {
   document.getElementById('stepCard').innerHTML = `
     <div class="completion-card">
       <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="display:block;margin:0 auto 20px;">
-        <circle cx="28" cy="28" r="25" stroke="${ACCENT}" stroke-width="1.5" fill="rgba(251,113,133,0.06)"/>
+        <circle cx="28" cy="28" r="25" stroke="${ACCENT}" stroke-width="1.5" fill="rgba(217,112,122,0.06)"/>
         <polyline points="17,28 25,36 39,19" stroke="${ACCENT}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="completion-title">Progressions Complete!</div>

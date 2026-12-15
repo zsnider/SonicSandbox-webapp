@@ -11,13 +11,10 @@
 
   <title>EQ Match — Free Online EQ Ear Training Game | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* ── EQ Match identity: "Your EQ" reads emerald, target stays system-blue ── */
-  body { --accent: #1fd58a; --accent2: #5be8b0; }
+  body { --accent: #5ea97d; --accent2: #8cc8a2; }
 
   /* Single full-width column — graph is the hero, controls stack below */
   .main { max-width: 1040px; min-width: 0; }
@@ -52,7 +49,7 @@
     border-radius: 11px; overflow: hidden;
     background:
       radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,0.02), transparent 55%),
-      #060708;
+      #0a0d0b;
     border: 1px solid var(--well-edge);
     box-shadow: 0 3px 14px rgba(0,0,0,0.55) inset;
   }
@@ -62,15 +59,15 @@
   .eq-foot .gesture {
     display: flex; align-items: center; gap: 7px;
     font-size: 11px; color: var(--muted);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
   }
   .eq-foot .gesture b {
-    font-family: 'IBM Plex Mono', monospace; color: var(--text);
+    font-family: 'DM Mono', monospace; color: var(--text);
     font-weight: 600; font-size: 10px;
   }
   .eq-foot-sep { width: 1px; height: 13px; background: var(--border2); }
   .eq-hint {
-    margin-left: auto; font-family: 'IBM Plex Mono', monospace;
+    margin-left: auto; font-family: 'DM Mono', monospace;
     font-size: 11px; color: var(--muted);
   }
 
@@ -110,7 +107,7 @@
   }
   .band-chip-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .band-chip-name {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
     display: flex; align-items: center; gap: 7px;
   }
@@ -119,13 +116,13 @@
     background: currentColor; box-shadow: 0 0 7px currentColor;
   }
   .band-chip-type {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; color: var(--muted);
     background: rgba(255,255,255,0.04); border: 1px solid var(--border);
     border-radius: 6px; padding: 3px 8px; white-space: nowrap;
   }
   .band-vals { display: flex; gap: 16px; }
-  .band-val { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+  .band-val { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
   .band-val span { color: var(--text); font-weight: 600; }
 
   /* ── Settings rows extra ─────────────────────────────────────── */
@@ -137,7 +134,7 @@
     display: flex; align-items: center; gap: 8px;
     background: rgba(255,255,255,0.03); border: 1px solid var(--border2);
     border-radius: 10px; color: var(--muted);
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 700;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.1em;
     padding: 10px 14px; cursor: pointer; transition: all 0.15s; width: 100%;
   }
@@ -159,28 +156,28 @@
   .filter-pills { display: flex; gap: 6px; flex-wrap: wrap; }
   .range-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .range-line .mini-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
     color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
   }
   .num-input {
     width: 64px; background: var(--well); color: var(--text);
     border: 1px solid var(--border2); border-radius: 6px;
-    padding: 5px 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; outline: none;
+    padding: 5px 8px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none;
   }
   .num-input:focus { border-color: var(--accent); }
   .adv-mini-btn {
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
     background: rgba(255,255,255,0.03); color: var(--text);
     border: 1px solid var(--border2); border-radius: 7px;
     padding: 6px 12px; cursor: pointer; transition: all 0.15s;
   }
   .adv-mini-btn:hover { border-color: var(--accent); color: var(--accent2); }
-  .range-hint { font-size: 10px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+  .range-hint { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
   .adv-divider { height: 1px; background: var(--border); margin: 2px 0; }
   .tier-select { width: 100%; }
 
   .fix-q-btn {
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; font-weight: 600;
+    font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
     background: var(--surface2); color: var(--muted);
     border: 1px solid var(--border2); border-radius: 7px;
     padding: 6px 12px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
@@ -198,7 +195,7 @@
   .br-chip {
     background: rgba(255,255,255,0.03); border: 1px solid var(--border);
     border-radius: 8px; padding: 7px 12px; font-size: 12px; color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
   .br-chip .good { color: var(--green); }
   .br-chip .bad  { color: var(--red); }
@@ -252,6 +249,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -531,13 +529,13 @@
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#5b6aff;">Bass</span>
+        <span class="freq-label" style="color:#e3a83f;">Bass</span>
         <span class="freq-range">60 – 250 Hz</span>
         <span class="freq-desc">Provides the fundamental rhythm and power of a song. Houses the primary body of bass guitars and drum shells. Build-up here often makes a track sound bloated.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#3ecf8e;">Low-Midrange</span>
+        <span class="freq-label" style="color:#8fbf7f;">Low-Midrange</span>
         <span class="freq-range">250 – 500 Hz</span>
         <span class="freq-desc">Adds warmth and foundation to instruments and vocals. Boosts add "thickness" to a sound; cuts are often used to reduce boxiness.</span>
       </div>
@@ -549,19 +547,19 @@
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f0b429;">Upper-Midrange</span>
+        <span class="freq-label" style="color:#d6a232;">Upper-Midrange</span>
         <span class="freq-range">2 – 4 kHz</span>
         <span class="freq-desc">Defines the attack and punch of instruments. Adjusting here helps vocals, guitars, and snares cut through a busy mix.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f45b69;">Presence</span>
+        <span class="freq-label" style="color:#e07b62;">Presence</span>
         <span class="freq-range">4 – 6 kHz</span>
         <span class="freq-desc">Dictates the clarity and definition of a sound. Boosting here makes elements feel closer and more upfront to the listener.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#60e8ff;">Brilliance / Air</span>
+        <span class="freq-label" style="color:#7fc6c4;">Brilliance / Air</span>
         <span class="freq-range">6 – 20 kHz</span>
         <span class="freq-desc">Provides "sparkle," "sheen," and "air." Controls the crispness of cymbals, acoustic guitar strings, and vocal breath. Over-boosting quickly leads to harshness or listener fatigue.</span>
       </div>
@@ -576,7 +574,7 @@
 <script>
 // ── Constants ─────────────────────────────────────────────────────────────────
 // "Your EQ" team reads emerald (per-band shades); target stays system blue.
-const BAND_COLORS   = ['#1fd58a','#46e3a6','#0fbe7e','#74efc0','#119e6c'];
+const BAND_COLORS   = ['#5ea97d','#46e3a6','#0fbe7e','#74efc0','#119e6c'];
 const FILTER_LABELS = { peaking:'Peaking', lowshelf:'Low Shelf', highshelf:'High Shelf',
                         lowpass:'Low Pass', highpass:'High Pass', notch:'Notch' };
 const LOG_MIN = Math.log10(20), LOG_MAX = Math.log10(22000);
@@ -584,11 +582,11 @@ const FREQ_LOG_MIN = Math.log10(20), FREQ_LOG_MAX = Math.log10(20000);
 
 // Curve colours (read system tokens so the page theme stays the source of truth)
 const _css   = getComputedStyle(document.body);
-const USER_C  = (_css.getPropertyValue('--accent')  || '#1fd58a').trim();
-const USER_C2 = (_css.getPropertyValue('--accent2') || '#5be8b0').trim();
-const TGT_C   = (_css.getPropertyValue('--tgt')  || '#5b7fff').trim();
-const TGT_C2  = (_css.getPropertyValue('--tgt2') || '#87a0ff').trim();
-const OPP_C   = '#c084fc';   // purple — opponent's curve in battle mode
+const USER_C  = (_css.getPropertyValue('--accent')  || '#5ea97d').trim();
+const USER_C2 = (_css.getPropertyValue('--accent2') || '#8cc8a2').trim();
+const TGT_C   = (_css.getPropertyValue('--tgt')  || '#7fa58a').trim();
+const TGT_C2  = (_css.getPropertyValue('--tgt2') || '#a3c4ab').trim();
+const OPP_C   = '#9a7fc0';   // purple — opponent's curve in battle mode
 const OPP_C2  = '#e9d5ff';
 
 // ── Colour helpers ────────────────────────────────────────────────────────────
@@ -769,7 +767,7 @@ function drawCurvePath(bandsResponse, fpts, N, W, H) {
 function drawNodeTooltip(x, y, b, col, W) {
   const noGain = (b.type==='lowpass'||b.type==='highpass'||b.type==='notch');
   const txt = fmtFreq(b.frequency) + (noGain ? '' : '  '+fmtGain(b.gain)) + '  Q' + b.Q.toFixed(1);
-  ctx.font = '600 11px "IBM Plex Mono", monospace';
+  ctx.font = '600 11px "DM Mono", monospace';
   const tw = ctx.measureText(txt).width;
   const padX = 9, bw = tw + padX*2, bh = 22;
   let bx = x - bw/2;
@@ -804,7 +802,7 @@ function drawEQ() {
   // Background
   const bg = ctx.createLinearGradient(0, 0, 0, H);
   bg.addColorStop(0, '#0b0d10');
-  bg.addColorStop(1, '#060708');
+  bg.addColorStop(1, '#0a0d0b');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
   // Subtle frequency-region wash (keeps green/blue curves legible on top)
@@ -812,17 +810,17 @@ function drawEQ() {
     const grad = ctx.createLinearGradient(0, 0, W, 0);
     grad.addColorStop(freqToX(20,    W) / W, 'rgba(201,123,255,0.06)');
     grad.addColorStop(freqToX(60,    W) / W, 'rgba(130,110,255,0.05)');
-    grad.addColorStop(freqToX(250,   W) / W, 'rgba(91,127,255,0.045)');
-    grad.addColorStop(freqToX(800,   W) / W, 'rgba(62,207,142,0.04)');
+    grad.addColorStop(freqToX(250,   W) / W, 'rgba(127,165,138,0.045)');
+    grad.addColorStop(freqToX(800,   W) / W, 'rgba(143,191,127,0.04)');
     grad.addColorStop(freqToX(2500,  W) / W, 'rgba(245,166,35,0.04)');
     grad.addColorStop(freqToX(6000,  W) / W, 'rgba(240,130,60,0.04)');
-    grad.addColorStop(freqToX(20000, W) / W, 'rgba(96,232,255,0.05)');
+    grad.addColorStop(freqToX(20000, W) / W, 'rgba(127,198,196,0.05)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
   }
 
   // Frequency-zone labels (top strip)
-  ctx.font = '600 9px "IBM Plex Mono", monospace';
+  ctx.font = '600 9px "DM Mono", monospace';
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   for (const [f1, f2, lbl] of FREQ_ZONES) {
     const xc = (freqToX(f1, W) + freqToX(f2, W)) / 2;
@@ -846,12 +844,12 @@ function drawEQ() {
     ctx.lineWidth   = zero ? 1.4 : 1;
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.24)';
-    ctx.font = '9px "IBM Plex Mono", monospace';
+    ctx.font = '9px "DM Mono", monospace';
     ctx.fillText((db>0?'+':'')+db, 6, y-3);
   }
   // Freq labels (bottom)
   ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(255,255,255,0.26)';
-  ctx.font = '9px "IBM Plex Mono", monospace';
+  ctx.font = '9px "DM Mono", monospace';
   for (const [f,l] of [[50,'50'],[100,'100'],[500,'500'],[1000,'1k'],[5000,'5k'],[10000,'10k'],[20000,'20k']]) {
     ctx.fillText(l, freqToX(f,W), H-4);
   }
@@ -873,7 +871,7 @@ function drawEQ() {
 
   if (!roundActive) {
     ctx.fillStyle = 'rgba(255,255,255,0.16)';
-    ctx.font = '600 13px "IBM Plex Mono", monospace';
+    ctx.font = '600 13px "DM Mono", monospace';
     ctx.textAlign = 'center';
     ctx.fillText('PRESS  NEW  ROUND  TO  START', W/2, H/2 - 4);
     ctx.textAlign = 'left';
@@ -904,7 +902,7 @@ function drawEQ() {
       ctx.beginPath(); ctx.arc(x,y,6.5,0,Math.PI*2);
       ctx.fillStyle = hexA(TGT_C, 0.30); ctx.strokeStyle = TGT_C2;
       ctx.lineWidth = 1.5; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = TGT_C2; ctx.font = '700 9px "IBM Plex Mono", monospace';
+      ctx.fillStyle = TGT_C2; ctx.font = '700 9px "DM Mono", monospace';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(i+1, x, y+0.5);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -936,7 +934,7 @@ function drawEQ() {
       ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI*2);
       ctx.fillStyle = hexA(OPP_C, 0.20); ctx.strokeStyle = OPP_C;
       ctx.lineWidth = 1.5; ctx.fill(); ctx.stroke();
-      ctx.fillStyle = OPP_C2; ctx.font = '700 9px "IBM Plex Mono", monospace';
+      ctx.fillStyle = OPP_C2; ctx.font = '700 9px "DM Mono", monospace';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(i+1, x, y+0.5);
       ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -1007,7 +1005,7 @@ function drawEQ() {
 
     // Band number
     ctx.fillStyle = '#05130d';
-    ctx.font = `700 ${isDrag?12:11}px "IBM Plex Mono", monospace`;
+    ctx.font = `700 ${isDrag?12:11}px "DM Mono", monospace`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(i+1, x, y+0.5);
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
@@ -1859,19 +1857,19 @@ if ('serviceWorker' in navigator) {
   #eqBattleHUD {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     background: rgba(10,11,13,0.93); backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(91,106,255,0.3);
+    border-bottom: 1px solid rgba(227,168,63,0.3);
     padding: 10px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
   .eqhud-player { display: flex; flex-direction: column; align-items: center; min-width: 130px; }
   .eqhud-name  { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
   .eqhud-score { font-size: 22px; font-weight: 700; color: var(--text); }
-  .eqhud-you .eqhud-score { color: #60e8ff; }
+  .eqhud-you .eqhud-score { color: #7fc6c4; }
   .eqhud-center { display: flex; flex-direction: column; align-items: center; gap: 3px; }
   .eqhud-label { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
   .eqhud-timer { font-size: 20px; font-weight: 700; color: var(--text); line-height: 1; }
-  .eqhud-timer.urgent { color: #f45b69; animation: eqTimerPulse 0.5s ease-in-out infinite; }
+  .eqhud-timer.urgent { color: #e07b62; animation: eqTimerPulse 0.5s ease-in-out infinite; }
   @keyframes eqTimerPulse { 0%,100%{opacity:1}50%{opacity:0.4} }
   .eqhud-timer-bar { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
   .eqhud-timer-fill { height: 100%; border-radius: 2px; background: #7c6aff; transition: width 1s linear, background 0.3s; }
@@ -1903,12 +1901,12 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <!-- EQ Match battle result overlay -->
-<div id="eqBattleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="eqBattleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="eqbrOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="eqbrScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-    <button id="eqbrRematch" style="padding:12px 24px;border-radius:10px;background:#5b6aff;color:#fff;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;" onclick="window.location.href='/battle/'">⚔ Back to Lobby</button>
-    <button style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:14px;" onclick="window.location.href='/eq-match/'">Solo Practice</button>
+    <button id="eqbrRematch" style="padding:12px 24px;border-radius:10px;background:#e3a83f;color:#fff;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-weight:700;font-size:14px;" onclick="window.location.href='/battle/'">⚔ Back to Lobby</button>
+    <button style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'DM Mono',monospace;font-size:14px;" onclick="window.location.href='/eq-match/'">Solo Practice</button>
   </div>
 </div>
 
@@ -1937,7 +1935,7 @@ function _startEqBattleTimer() {
     if (fel) {
       fel.style.transition = 'width 1s linear';
       fel.style.width = (_eqTimerRemaining / EQ_BATTLE_SECS * 100) + '%';
-      if (_eqTimerRemaining <= 10) fel.style.background = '#f45b69';
+      if (_eqTimerRemaining <= 10) fel.style.background = '#e07b62';
     }
     if (_eqTimerRemaining <= 0) {
       clearInterval(_eqTimerInterval); _eqTimerInterval = null;
@@ -1988,14 +1986,14 @@ function _showEqBattleResult(myName, oppName) {
   oppName = oppName || document.getElementById('eqhudOppName').textContent  || 'Opponent';
 
   let outcome, color;
-  if (_eqMyTotal > _eqOppTotal)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-  else if (_eqMyTotal < _eqOppTotal) { outcome = '💀 You Lose'; color = '#f45b69'; }
+  if (_eqMyTotal > _eqOppTotal)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+  else if (_eqMyTotal < _eqOppTotal) { outcome = '💀 You Lose'; color = '#e07b62'; }
   else                               { outcome = '🤝 Tied!';    color = '#f59e0b'; }
 
   document.getElementById('eqbrOutcome').textContent = outcome;
   document.getElementById('eqbrOutcome').style.color  = color;
   document.getElementById('eqbrScores').innerHTML =
-    `${myName}: <strong style="color:#60e8ff">${_eqMyTotal} pts</strong><br>` +
+    `${myName}: <strong style="color:#7fc6c4">${_eqMyTotal} pts</strong><br>` +
     `${oppName}: <strong style="color:#a899ff">${_eqOppTotal} pts</strong>`;
   document.getElementById('eqBattleResult').style.display = 'flex';
   if (window.BattleRoom) BattleRoom.leave();

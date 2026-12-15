@@ -9,17 +9,14 @@
 <link rel="canonical" href="https://sonicsandbox.app/chord-quiz/">
 <title>Chord Quiz — Chord Recognition Ear Training | SonicSandbox</title>
 <link rel="stylesheet" href="../style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* ── Chord Quiz identity — warm theory gold ─────────────────── */
   body {
-    --accent:  #c4843a;
-    --accent2: #e0a85a;
-    --correct: #3ecf8e;
-    --wrong:   #f45b69;
+    --accent:  #e07b62;
+    --accent2: #eca08b;
+    --correct: #8fbf7f;
+    --wrong:   #e07b62;
   }
 
   /* ── Chord readout LCD ──────────────────────────────────────── */
@@ -29,7 +26,7 @@
     flex: 1 1 360px; min-width: 260px;
     display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
     background:
-      radial-gradient(120% 140% at 14% 0%, rgba(196,132,58,0.07), transparent 60%),
+      radial-gradient(120% 140% at 14% 0%, rgba(224,123,98,0.07), transparent 60%),
       var(--well);
     border: 1px solid var(--well-edge);
     border-radius: 12px; padding: 13px 18px;
@@ -49,24 +46,24 @@
 
   .theory-badge {
     display: inline-flex; align-items: center; gap: 6px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
     padding: 4px 11px; border-radius: 7px; width: fit-content; white-space: nowrap;
-    background: rgba(196,132,58,0.14); color: var(--accent2);
-    border: 1px solid rgba(196,132,58,0.4); box-shadow: 0 0 14px -6px var(--accent);
+    background: rgba(224,123,98,0.14); color: var(--accent2);
+    border: 1px solid rgba(224,123,98,0.4); box-shadow: 0 0 14px -6px var(--accent);
   }
 
   .prompt-question {
     font-size: 16px; font-weight: 500; color: var(--text); line-height: 1.3; letter-spacing: 0.01em;
   }
-  .prompt-question span { color: var(--accent2); font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+  .prompt-question span { color: var(--accent2); font-family: 'DM Mono', monospace; font-weight: 600; }
 
   .result-msg-inline {
-    font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700;
     margin-left: auto; white-space: nowrap; position: relative; z-index: 1; opacity: 0;
   }
-  .result-msg-inline.show-correct { opacity: 1; color: var(--correct); text-shadow: 0 0 18px rgba(62,207,142,0.5); }
-  .result-msg-inline.show-wrong   { opacity: 1; color: var(--wrong);   text-shadow: 0 0 18px rgba(244,91,105,0.45); }
+  .result-msg-inline.show-correct { opacity: 1; color: var(--correct); text-shadow: 0 0 18px rgba(143,191,127,0.5); }
+  .result-msg-inline.show-wrong   { opacity: 1; color: var(--wrong);   text-shadow: 0 0 18px rgba(224,123,98,0.45); }
 
   /* ── Chord answer grid ──────────────────────────────────────── */
   .answer-section { padding: 14px 14px 10px; }
@@ -82,7 +79,7 @@
     border: 1px solid rgba(255,255,255,0.09);
     border-radius: 12px; padding: 15px 10px 13px;
     display: flex; flex-direction: column; align-items: center; gap: 4px;
-    cursor: pointer; font-family: 'IBM Plex Mono', monospace;
+    cursor: pointer; font-family: 'DM Mono', monospace;
     box-shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 -2px 0 rgba(0,0,0,0.45) inset, 0 10px 22px -16px #000;
     transition: transform 0.11s ease, box-shadow 0.15s ease, border-color 0.15s ease, background 0.15s ease;
   }
@@ -102,30 +99,30 @@
     transform: translateY(-3px);
     border-color: var(--accent);
     box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 -2px 0 rgba(0,0,0,0.45) inset,
-                0 16px 30px -14px rgba(196,132,58,0.5);
+                0 16px 30px -14px rgba(224,123,98,0.5);
   }
   .chord-btn:hover:not(:disabled) .btn-led { opacity: 1; box-shadow: 0 0 10px var(--accent2); }
   .chord-btn:active:not(:disabled) {
     transform: translateY(1px);
-    box-shadow: 0 2px 7px rgba(0,0,0,0.6) inset, 0 0 0 1px rgba(196,132,58,0.4) inset;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.6) inset, 0 0 0 1px rgba(224,123,98,0.4) inset;
   }
   .chord-btn:disabled { cursor: default; }
 
   .chord-btn.correct {
     border-color: var(--correct);
-    background: linear-gradient(180deg, rgba(62,207,142,0.22), rgba(62,207,142,0.06));
+    background: linear-gradient(180deg, rgba(143,191,127,0.22), rgba(143,191,127,0.06));
     animation: padCorrect 1.1s ease-out;
   }
   .chord-btn.correct .btn-led { opacity: 1; background: var(--correct); box-shadow: 0 0 12px var(--correct); }
   .chord-btn.correct .chord-name { color: #b8f4d6; }
   @keyframes padCorrect {
-    0%   { box-shadow: 0 0 0 0 rgba(62,207,142,0.55), 0 1px 0 rgba(255,255,255,0.05) inset; }
-    60%  { box-shadow: 0 0 0 7px rgba(62,207,142,0), 0 0 30px -4px var(--correct); }
+    0%   { box-shadow: 0 0 0 0 rgba(143,191,127,0.55), 0 1px 0 rgba(255,255,255,0.05) inset; }
+    60%  { box-shadow: 0 0 0 7px rgba(143,191,127,0), 0 0 30px -4px var(--correct); }
     100% { box-shadow: 0 0 22px -6px var(--correct), 0 1px 0 rgba(255,255,255,0.05) inset; }
   }
   .chord-btn.wrong {
     border-color: var(--wrong);
-    background: linear-gradient(180deg, rgba(244,91,105,0.2), rgba(244,91,105,0.05));
+    background: linear-gradient(180deg, rgba(224,123,98,0.2), rgba(224,123,98,0.05));
     animation: padWrong 0.4s ease;
   }
   .chord-btn.wrong .btn-led { opacity: 1; background: var(--wrong); box-shadow: 0 0 10px var(--wrong); }
@@ -133,15 +130,15 @@
   @keyframes padWrong { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 
   .chord-btn.reveal {
-    border-color: rgba(62,207,142,0.6); border-style: dashed;
-    background: linear-gradient(180deg, rgba(62,207,142,0.1), transparent);
+    border-color: rgba(143,191,127,0.6); border-style: dashed;
+    background: linear-gradient(180deg, rgba(143,191,127,0.1), transparent);
     animation: revealPulse 1.4s ease-in-out infinite;
   }
   .chord-btn.reveal .btn-led { opacity: 0.9; background: var(--correct); }
   .chord-btn.reveal .chord-name { color: #b8f4d6; }
   @keyframes revealPulse {
     0%,100% { box-shadow: 0 0 14px -8px var(--correct); }
-    50%      { box-shadow: 0 0 22px -2px rgba(62,207,142,0.55); }
+    50%      { box-shadow: 0 0 22px -2px rgba(143,191,127,0.55); }
   }
   .chord-btn.dimmed { opacity: 0.28; }
 
@@ -150,7 +147,7 @@
     display: inline-flex; align-items: center; gap: 7px;
     background: rgba(255,255,255,0.03); color: var(--text);
     border: 1px solid var(--border2); border-radius: 9px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
     padding: 9px 15px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
   .btn-transport:hover:not(:disabled) { border-color: var(--accent); color: var(--accent2); }
@@ -176,7 +173,7 @@
 
   /* ── Continue prompt (appears slowly below history) ─────────── */
   .continue-prompt {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; letter-spacing: 0.04em; color: var(--muted);
     padding: 2px 4px; opacity: 0;
     transition: opacity 0.85s ease;
@@ -201,12 +198,12 @@
     box-shadow: 0 3px 14px rgba(0,0,0,0.55) inset, 0 1px 0 rgba(255,255,255,0.03);
   }
   .keys-title {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
     margin-bottom: 10px;
   }
   .keys-note-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--accent2);
+    font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent2);
     margin-top: 8px; text-align: center; letter-spacing: 0.06em; min-height: 16px;
   }
 
@@ -217,7 +214,7 @@
     box-shadow: 0 3px 14px rgba(0,0,0,0.55) inset, 0 1px 0 rgba(255,255,255,0.03);
   }
   .grand-staff-title {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
     margin-bottom: 10px; padding: 0 2px;
   }
@@ -235,11 +232,11 @@
     box-shadow: 0 1px 0 var(--panel-hi) inset;
   }
   .info-card-title {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px;
   }
   .chord-formula {
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+    font-family: 'DM Mono', monospace; font-size: 13px;
     color: var(--accent2); letter-spacing: 0.04em; margin-bottom: 6px;
   }
   .chord-formula-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
@@ -248,7 +245,7 @@
   .stat-row-mini { display: flex; gap: 0; }
   .mini-stat { flex: 1; text-align: center; padding: 4px 0; }
   .mini-stat-val {
-    font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 22px; font-weight: 700;
     color: var(--accent2); line-height: 1; margin-bottom: 4px;
   }
   .mini-stat-val.green { color: var(--correct); }
@@ -275,9 +272,9 @@
   .how-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
   .how-item:last-child { margin-bottom: 0; }
   .how-num {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
-    color: var(--accent); background: rgba(196,132,58,0.12);
-    border: 1px solid rgba(196,132,58,0.3); border-radius: 5px;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--accent); background: rgba(224,123,98,0.12);
+    border: 1px solid rgba(224,123,98,0.3); border-radius: 5px;
     width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;
     flex-shrink: 0; margin-top: 1px;
   }
@@ -288,20 +285,20 @@
     display: inline-flex; align-items: center; gap: 5px;
     background: transparent; color: var(--muted);
     border: 1px solid var(--border2); border-radius: 8px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
     padding: 5px 11px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
   }
   .how-toggle-btn:hover { border-color: var(--accent); color: var(--accent2); }
-  .how-toggle-btn.open  { border-color: var(--accent); color: var(--accent2); background: rgba(196,132,58,0.08); }
+  .how-toggle-btn.open  { border-color: var(--accent); color: var(--accent2); background: rgba(224,123,98,0.08); }
   .how-arrow { font-size: 9px; transition: transform 0.25s ease; display: inline-block; }
   .how-toggle-btn.open .how-arrow { transform: rotate(180deg); }
 
   /* Theory section label */
   .theory-section-tag {
-    font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--accent2); background: rgba(196,132,58,0.1);
-    border: 1px solid rgba(196,132,58,0.25); border-radius: 4px;
+    color: var(--accent2); background: rgba(224,123,98,0.1);
+    border: 1px solid rgba(224,123,98,0.25); border-radius: 4px;
     padding: 2px 7px; margin-left: 8px; vertical-align: middle;
   }
 
@@ -312,7 +309,7 @@
     border: 1px solid var(--border2);
     border-radius: 8px;
     padding: 6px 10px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 12px; font-weight: 500;
     cursor: pointer; outline: none;
     min-width: 160px;
@@ -325,14 +322,14 @@
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(255,255,255,0.03); color: var(--muted);
     border: 1px solid var(--border2); border-radius: 8px;
-    font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 500;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
     padding: 6px 13px; cursor: pointer; transition: all 0.15s; white-space: nowrap;
     user-select: none;
   }
   .load-sample-btn:hover { border-color: var(--accent); color: var(--text); }
 
   .load-status {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; letter-spacing: 0.04em;
     transition: color 0.3s;
   }
@@ -394,6 +391,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -918,15 +916,15 @@ function buildKeyboardSVG(hlMidi = []) {
     const isH = hl.has(m);
     p.push(`<rect x="${x+0.5}" y="0.5" width="${WK-1}" height="${WKH-1}" rx="2"
       fill="${isH ? 'rgba(224,168,90,0.92)' : 'rgba(228,232,240,0.9)'}"
-      stroke="${isH ? 'rgba(196,132,58,0.7)' : 'rgba(0,0,0,0.28)'}" stroke-width="0.5"/>`);
-    if (isH) p.push(`<circle cx="${x+WK/2}" cy="${WKH-10}" r="4" fill="#c4843a" opacity="0.85"/>`);
+      stroke="${isH ? 'rgba(224,123,98,0.7)' : 'rgba(0,0,0,0.28)'}" stroke-width="0.5"/>`);
+    if (isH) p.push(`<circle cx="${x+WK/2}" cy="${WKH-10}" r="4" fill="#e07b62" opacity="0.85"/>`);
   }
 
   for (const [midi, cx] of Object.entries(bCX)) {
     const m   = +midi, x = cx - BKW/2;
     const isH = hl.has(m);
     p.push(`<rect x="${x}" y="0" width="${BKW}" height="${BKH}" rx="2"
-      fill="${isH ? '#e0a85a' : '#181a20'}"
+      fill="${isH ? '#eca08b' : '#181a20'}"
       stroke="${isH ? '#f0c070' : 'rgba(0,0,0,0.7)'}" stroke-width="0.5"/>`);
     if (isH) p.push(`<circle cx="${cx}" cy="${BKH-8}" r="3" fill="rgba(255,255,255,0.6)"/>`);
   }
@@ -1305,13 +1303,13 @@ document.querySelectorAll('.chord-btn').forEach(btn => { btn.disabled = true; bt
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
     .bhud-you .bhud-score { color: #a78bfa; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
     .bhud-timer-fill { height: 100%; border-radius: 2px; background: #a78bfa; transition: width 1s linear, background 0.3s; }
@@ -1339,7 +1337,7 @@ document.querySelectorAll('.chord-btn').forEach(btn => { btn.disabled = true; bt
     <div class="bhud-score" id="bhudOppScore">0</div>
   </div>
 </div>
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <button onclick="location.href='/battle/'" style="margin-top:8px;padding:12px 28px;background:#a78bfa;color:#08090e;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">Back to Lobby</button>
@@ -1373,7 +1371,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 5) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 5) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1397,7 +1395,7 @@ function _showBattleResult() {
   const won = myScore > opScore;
   const tied = myScore === opScore;
   document.getElementById('brOutcome').textContent  = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
     `${myName}: <strong style="color:#a78bfa">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   document.getElementById('battleResult').style.display = 'flex';
@@ -1556,14 +1554,14 @@ function _showBattleResult() {
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
       `${myName}: <strong style="color:#a78bfa">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>

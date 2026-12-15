@@ -8,24 +8,21 @@
 <link rel="canonical" href="https://sonicsandbox.app/auth/confirm/">
 
 <title>Confirming Email — SonicSandbox</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
+    --bg:      #101511;
+    --surface: #161d18;
     --border:  rgba(255,255,255,0.08);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
@@ -37,7 +34,7 @@
 
   /* ── Logo ─────────────────────────────────────────── */
   .logo {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -69,7 +66,7 @@
     width: 48px;
     height: 48px;
     margin: 0 auto 28px;
-    border: 3px solid rgba(91, 106, 255, 0.2);
+    border: 3px solid rgba(227,168,63, 0.2);
     border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 0.9s linear infinite;
@@ -84,7 +81,7 @@
     width: 56px;
     height: 56px;
     margin: 0 auto 28px;
-    background: rgba(91, 106, 255, 0.12);
+    background: rgba(227,168,63, 0.12);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -101,7 +98,7 @@
     width: 56px;
     height: 56px;
     margin: 0 auto 28px;
-    background: rgba(212, 74, 42, 0.12);
+    background: rgba(207,90,60, 0.12);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -115,7 +112,7 @@
 
   /* ── Typography ───────────────────────────────────── */
   h1 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 18px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -158,8 +155,8 @@
     margin-top: 24px;
     padding: 11px 24px;
     background: var(--accent);
-    color: #fff;
-    font-family: 'IBM Plex Mono', monospace;
+    color: #101511;
+    font-family: 'DM Mono', monospace;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -180,13 +177,14 @@
 
   /* ── Redirect note ────────────────────────────────── */
   .redirect-note {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px;
     color: var(--muted);
     margin-top: 12px;
   }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -205,7 +203,7 @@
   <div class="state" id="state-success">
     <div class="check-wrap">
       <svg viewBox="0 0 24 24" fill="none">
-        <path d="M5 12.5l5 5 9-9" stroke="#5b6aff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M5 12.5l5 5 9-9" stroke="#e3a83f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
     <h1>Email confirmed!</h1>
@@ -221,8 +219,8 @@
   <div class="state" id="state-error">
     <div class="error-wrap">
       <svg viewBox="0 0 24 24" fill="none">
-        <path d="M12 8v5M12 16h.01" stroke="#d44a2a" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="12" cy="12" r="9" stroke="#d44a2a" stroke-width="2"/>
+        <path d="M12 8v5M12 16h.01" stroke="#cf5a3c" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="12" cy="12" r="9" stroke="#cf5a3c" stroke-width="2"/>
       </svg>
     </div>
     <h1>Something went wrong</h1>

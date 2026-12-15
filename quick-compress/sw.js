@@ -1,9 +1,9 @@
-const CACHE_NAME = 'quick-compress-v3';
+const CACHE_NAME = 'quick-compress-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap'
+  '/theme.css'
 ];
 
 // ── Install: cache all core assets ───────────────────────────────────────────

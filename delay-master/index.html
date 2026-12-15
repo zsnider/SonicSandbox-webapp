@@ -11,20 +11,17 @@
 
 <title>Delay Ear Training Game — Identify Delay by Ear | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* Delay identity colours — teal, time + space */
-  body { --accent: #109e92; --accent2: #2dd4c0; }
+  body { --accent: #3f8f86; --accent2: #6fbab0; }
 
   /* Echo timeline legend dot */
   .wave-legend { display: none; gap: 14px; align-items: center; padding-left: 14px; border-left: 1px solid var(--border); }
 
   /* Sync indicator chip in display head */
   .sync-chip {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
     padding: 3px 9px; border-radius: 6px;
     border: 1px solid var(--border2);
@@ -73,6 +70,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -745,8 +743,8 @@ function withAlpha(cssColor, a) {
   return `rgba(${r},${g},${b},${a.toFixed(2)})`;
 }
 
-const HERO_TGT = '#87a0ff';     // matches --tgt2
-const HERO_USR = '#2dd4c0';     // matches --accent2
+const HERO_TGT = '#a3c4ab';     // matches --tgt2
+const HERO_USR = '#6fbab0';     // matches --accent2
 
 function drawHero(mode) {
   const canvas = document.getElementById('heroWave');
@@ -757,7 +755,7 @@ function drawHero(mode) {
   const c = canvas.getContext('2d');
   c.setTransform(dpr,0,0,dpr,0,0);
   c.clearRect(0,0,W,H);
-  c.fillStyle = '#060708'; c.fillRect(0,0,W,H);
+  c.fillStyle = '#0a0d0b'; c.fillRect(0,0,W,H);
 
   const labelH = 18;
   const baseY  = H - labelH;
@@ -791,7 +789,7 @@ function drawHero(mode) {
 
   // time labels
   c.fillStyle = 'rgba(255,255,255,0.28)';
-  c.font = `9px 'IBM Plex Mono', monospace`; c.textAlign = 'center';
+  c.font = `9px 'DM Mono', monospace`; c.textAlign = 'center';
   const labelStep = win <= 2 ? 0.5 : win <= 4 ? 1 : 2;
   for (let tl = labelStep; tl <= win; tl += labelStep) {
     const x = pad + (tl/win)*(W-pad*2);
@@ -970,7 +968,7 @@ function startMeterLoop() {
     const lc = lvsCvs.getContext('2d');
     lc.setTransform(dpr,0,0,dpr,0,0);
     lc.clearRect(0,0,W,H);
-    lc.fillStyle='#060708'; lc.fillRect(0,0,W,H);
+    lc.fillStyle='#0a0d0b'; lc.fillRect(0,0,W,H);
 
     // faint dry input behind
     if (analyserDry) {
@@ -1450,13 +1448,13 @@ if ('serviceWorker' in navigator) {
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
     .bhud-you .bhud-score { color: #60a5fa; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
     .bhud-timer-fill { height: 100%; border-radius: 2px; background: #60a5fa; transition: width 1s linear, background 0.3s; }
@@ -1484,7 +1482,7 @@ if ('serviceWorker' in navigator) {
     <div class="bhud-score" id="bhudOppScore">0</div>
   </div>
 </div>
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <button onclick="location.href='/battle/'" style="margin-top:8px;padding:12px 28px;background:#60a5fa;color:#08090e;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">Back to Lobby</button>
@@ -1515,7 +1513,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 10) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 10) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1539,7 +1537,7 @@ function _showBattleResult() {
   const won = myScore > opScore;
   const tied = myScore === opScore;
   document.getElementById('brOutcome').textContent  = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
     `${myName}: <strong style="color:#60a5fa">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   document.getElementById('battleResult').style.display = 'flex';
@@ -1703,14 +1701,14 @@ function _showBattleResult() {
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
       `${myName}: <strong style="color:#60a5fa">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>

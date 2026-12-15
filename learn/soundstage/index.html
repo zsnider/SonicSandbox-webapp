@@ -10,43 +10,40 @@
 <title>Stereo Imaging and Soundstage — Spatial Mixing Guide | SonicSandbox</title>
 <meta name="description" content="Learn stereo imaging and soundstage — panning, stereo width, mid-side processing, and spatial placement explained for producers and engineers.">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   /* ── Critical fallback (duplicates style.css; ensures dark theme
      even when /style.css fails to load, e.g. file:// preview) ── */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent:    #5b6aff;  --eq-accent2:    #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
     --comp-accent:  #e8865a;  --comp-accent2:  #f0a882;
-    --rev-accent:   #5b3fd4;  --rev-accent2:   #8b6fff;
-    --dist-accent:  #d44a2a;  --dist-accent2:  #f07050;
-    --fq-accent:    #00d4ff;  --fq-accent2:    #60e8ff;
-    --fh-accent:    #00e5cc;  --fh-accent2:    #50f0d8;
-    --pan-accent:   #7c5cfc;  --pan-accent2:   #a58aff;
-    --qc-accent:    #2dd4a0;  --qc-accent2:    #5eefc0;
-    --delay-accent: #f97316;  --delay-accent2: #fb923c;
-    --ll-accent:    #f0b429;  --ll-accent2:    #ffd166;
-    --qeq-accent:   #818cf8;  --qeq-accent2:   #a5b4fc;
-    --sca-accent:   #39d353;  --sca-accent2:   #7ce88f;
+    --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+    --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+    --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+    --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+    --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+    --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+    --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+    --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+    --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+    --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
     --sidebar-w: 264px;
     --learn-accent: #38bdf8; --learn-accent2: #7dd3fc;
     --stage-accent: #38bdf8; --stage-accent2: #7dd3fc;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column;
@@ -63,12 +60,12 @@ nav {
 }
 .page-header { width: 100%; max-width: 1280px; padding: 52px 24px 40px; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px); background-size: 28px 28px; }
   .page-eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 18px;
   }
   .page-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(26px, 4vw, 44px); font-weight: 600;
     letter-spacing: -0.03em; line-height: 1.15; color: var(--text); margin-bottom: 14px;
   }
@@ -76,7 +73,7 @@ nav {
 
   .tool-selector-wrap { width: 100%; max-width: 900px; padding: 32px 24px 40px; }
   .tool-selector-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 14px;
   }
@@ -85,7 +82,7 @@ nav {
     display: flex; align-items: center; gap: 8px;
     padding: 10px 18px; border-radius: 10px;
     border: 1px solid var(--border2); background: var(--surface2);
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600;
     color: var(--muted); cursor: pointer; text-decoration: none;
     transition: border-color 0.18s, color 0.18s, background 0.18s, transform 0.18s;
   }
@@ -110,7 +107,7 @@ nav {
   .progress-dot.done   { background: rgba(14,165,233,0.45); }
   .progress-dot.active { background: var(--stage-accent2); transform: scale(1.3); }
   .progress-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto;
   }
 
@@ -136,7 +133,7 @@ nav {
   .step-inner { padding: 28px 36px 0; }
 
   .step-number {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--stage-accent); margin-bottom: 12px;
     display: flex; align-items: center; gap: 8px;
@@ -144,7 +141,7 @@ nav {
   .step-number::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
   .step-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(18px, 2.8vw, 26px); font-weight: 600;
     letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px; line-height: 1.25;
   }
@@ -158,11 +155,11 @@ nav {
     display: flex; flex-direction: column; gap: 10px;
   }
   .key-points-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--stage-accent); margin-bottom: 4px;
   }
   .key-point { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .key-point::before { content: '→'; color: var(--stage-accent2); font-family: 'IBM Plex Mono', monospace; font-size: 12px; margin-top: 1px; flex-shrink: 0; }
+  .key-point::before { content: '→'; color: var(--stage-accent2); font-family: 'DM Mono', monospace; font-size: 12px; margin-top: 1px; flex-shrink: 0; }
   .key-point strong { color: var(--text); font-weight: 500; }
 
   .audio-demo {
@@ -170,7 +167,7 @@ nav {
     border-radius: 12px; padding: 18px 20px; margin-bottom: 4px;
   }
   .audio-demo-label {
-    font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600;
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
   }
   .audio-demo-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
@@ -179,7 +176,7 @@ nav {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 9px 18px; border-radius: 8px;
     background: var(--stage-accent); border: none;
-    font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #fff;
+    font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: #101511;
     cursor: pointer; transition: transform 0.15s, opacity 0.15s; flex-shrink: 0;
   }
   .play-btn:hover { transform: scale(1.04); opacity: 0.9; }
@@ -206,22 +203,22 @@ nav {
     display: flex; align-items: center; gap: 8px;
     padding: 11px 22px; border-radius: 10px;
     border: 1px solid var(--border2); background: var(--surface2);
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted);
+    font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted);
     cursor: pointer; transition: border-color 0.15s, color 0.15s, transform 0.15s; text-decoration: none;
   }
   .nav-btn:hover { color: var(--text); transform: translateY(-1px); }
   .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
-  .nav-btn.primary { background: var(--stage-accent); border-color: var(--stage-accent); color: #fff; }
+  .nav-btn.primary { background: var(--stage-accent); border-color: var(--stage-accent); color: #101511; }
   .nav-btn.primary:hover { opacity: 0.88; }
   .nav-btn.finish { background: rgba(14,165,233,0.15); border-color: var(--stage-accent); color: var(--stage-accent2); }
-  .step-counter { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .step-counter { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
 
   .completion-card { text-align: center; padding: 56px 36px; }
-  .completion-title { font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .completion-title { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
   .completion-sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 440px; margin: 0 auto 32px; }
   .completion-cta {
     display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 10px;
-    background: var(--stage-accent); color: #fff; font-family: 'IBM Plex Mono', monospace;
+    background: var(--stage-accent); color: #101511; font-family: 'DM Mono', monospace;
     font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.15s, transform 0.15s;
   }
   .completion-cta:hover { opacity: 0.88; transform: translateY(-1px); }
@@ -248,19 +245,19 @@ nav {
   .learn-sidebar::-webkit-scrollbar { width: 4px; }
   .learn-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
   .sidebar-header { padding: 16px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 1; }
-  .sidebar-header-label { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .sidebar-header-label { font-family: 'DM Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
   .sidebar-close-btn { display: none; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 0 2px; }
   .sidebar-close-btn:hover { color: var(--text); }
   .sidebar-body { padding: 10px 0 48px; }
   .sidebar-section { margin-bottom: 2px; }
-  .sidebar-section-label { display: flex; align-items: center; gap: 8px; padding: 12px 20px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
+  .sidebar-section-label { display: flex; align-items: center; gap: 8px; padding: 12px 20px 6px; font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
   .section-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
   .sidebar-divider { height: 1px; background: var(--border); margin: 10px 0 6px; }
   .course-hdr { display: flex; align-items: center; gap: 8px; padding: 7px 20px; cursor: pointer; transition: background 0.14s; user-select: none; }
   .course-hdr:hover { background: rgba(255,255,255,0.035); }
-  .course-n { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); min-width: 18px; flex-shrink: 0; }
+  .course-n { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); min-width: 18px; flex-shrink: 0; }
   .course-label { font-size: 12.5px; font-weight: 500; color: var(--text); flex: 1; line-height: 1.3; }
-  .course-soon-badge { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.22); padding: 2px 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+  .course-soon-badge { font-family: 'DM Mono', monospace; font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.22); padding: 2px 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
   .course-chevron { color: var(--muted); font-size: 12px; flex-shrink: 0; transition: transform 0.18s; }
   .sidebar-course.is-open .course-chevron { transform: rotate(90deg); }
   .course-lessons { display: none; padding: 1px 0 4px; border-left: 2px solid var(--border); margin-left: 28px; }
@@ -268,7 +265,7 @@ nav {
   .lesson-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 16px 4px 12px; cursor: pointer; transition: background 0.12s; border-left: 2px solid transparent; margin-left: -2px; text-decoration: none; }
   .lesson-row:hover:not(.lesson-soon) { background: rgba(255,255,255,0.035); }
   .lesson-row.is-active { background: rgba(255,255,255,0.05); }
-  .lesson-n { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); min-width: 28px; flex-shrink: 0; padding-top: 1px; }
+  .lesson-n { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); min-width: 28px; flex-shrink: 0; padding-top: 1px; }
   .lesson-label { font-size: 11.5px; color: var(--muted); line-height: 1.45; font-weight: 300; }
   .lesson-row.is-active .lesson-label { color: var(--text); font-weight: 400; }
   .lesson-row.lesson-soon { opacity: 0.38; cursor: not-allowed; }
@@ -276,9 +273,9 @@ nav {
   .sidebar-overlay.is-open { display: block; }
   .learn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
   .learn-breadcrumb { width: 100%; padding: 13px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-  .breadcrumb-toggle { display: none; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
+  .breadcrumb-toggle { display: none; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
   .breadcrumb-toggle:hover { color: var(--text); }
-  .bc-path { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+  .bc-path { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
   .bc-path a { color: var(--muted); text-decoration: none; }
   .bc-path a:hover { color: var(--text); }
   .bc-sep { opacity: 0.35; }
@@ -331,6 +328,7 @@ nav {
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -459,8 +457,8 @@ nav {
 </div>
 <div class="modal-overlay" id="usernameModal">
   <div class="modal">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
+    <h2 style="font-family:'DM Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:26px;">Your username will appear on leaderboards and game stats.</p>
     <label for="usernameInput">Username</label>
     <input type="text" id="usernameInput" placeholder="e.g. basshead42" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -516,10 +514,10 @@ const C = {
   vocal:   '#f87171',  // red
   bass:    '#34d399',  // emerald
   kick:    '#a78bfa',  // violet
-  snare:   '#fb923c',  // orange
+  snare:   '#eaa266',  // orange
   guitar:  '#4ade80',  // green
-  keys:    '#fbbf24',  // amber
-  hihat:   '#e879f9',  // pink
+  keys:    '#d6a232',  // amber
+  hihat:   '#b77bb5',  // pink
   pad:     '#38bdf8',  // sky
   reverb:  '#7dd3fc',  // light blue
   overhead:'#f9a8d4',  // rose
@@ -920,7 +918,7 @@ function drawStage(instruments, step) {
 
   // ── Axis labels (if step has them) ──────────────────────
   const hints = step.axisHints || {};
-  ctx.font = `600 10px 'IBM Plex Mono', monospace`;
+  ctx.font = `600 10px 'DM Mono', monospace`;
   if (hints.lr) {
     ctx.fillStyle = 'rgba(56,189,248,0.70)';
     ctx.textAlign = 'left';  ctx.fillText('L', 12, FRONTY + 16);
@@ -954,7 +952,7 @@ function drawStage(instruments, step) {
     ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(56,189,248,0.40)';
     ctx.textAlign = 'center';
-    ctx.font = `600 8px 'IBM Plex Mono', monospace`;
+    ctx.font = `600 8px 'DM Mono', monospace`;
     ctx.fillText('← WIDTH →', VPX, H - 8);
   }
 
@@ -985,7 +983,7 @@ function drawStage(instruments, step) {
     const depthAlpha = Math.max(0.18, 0.28 + (1 - inst.depth) * 0.72);
     // Larger font — significantly increased for legibility
     const basePx = Math.max(12, 18 * s);
-    ctx.font = `600 ${basePx.toFixed(1)}px 'IBM Plex Mono', monospace`;
+    ctx.font = `600 ${basePx.toFixed(1)}px 'DM Mono', monospace`;
     const textW = ctx.measureText(inst.label).width;
     const padX       = 14 * s;
     const widthBonus = inst.width * 52 * s;
@@ -1048,7 +1046,7 @@ function drawStage(instruments, step) {
     // ── Instrument label ──────────────────────────────────
     ctx.globalAlpha  = depthAlpha * 0.97;
     ctx.fillStyle    = col;
-    ctx.font         = `600 ${basePx.toFixed(1)}px 'IBM Plex Mono', monospace`;
+    ctx.font         = `600 ${basePx.toFixed(1)}px 'DM Mono', monospace`;
     ctx.textAlign    = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(inst.label, cx, cy);

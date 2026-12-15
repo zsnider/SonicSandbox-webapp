@@ -18,38 +18,38 @@
 /* Superset of all variables used across the site. */
 :root {
   /* Core palette */
-  --bg:      #0a0b0d;
-  --surface: #13151a;
-  --surface2:#1a1d24;
-  --surface3:#21252f;
+  --bg:      #101511;
+  --surface: #161d18;
+  --surface2:#1e2720;
+  --surface3:#26302a;
   --border:  rgba(255,255,255,0.08);
   --border2: rgba(255,255,255,0.14);
-  --text:    #dde2ee;
-  --muted:   #6b7280;
-  --accent:  #5b6aff;
-  --accent2: #8892ff;
+  --text:    #ece6d3;
+  --muted:   #8f998b;
+  --accent:  #e3a83f;
+  --accent2: #efc06a;
   /* Status colours */
-  --green: #3ecf8e;
+  --green: #8fbf7f;
   --amber: #f59e0b;
-  --red:   #f45b69;
+  --red:   #e07b62;
   /* Per-game accent colours */
-  --eq-accent:    #5b6aff;  --eq-accent2:    #8892ff;
+  --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
   --comp-accent:  #e8865a;  --comp-accent2:  #f0a882;
-  --rev-accent:   #5b3fd4;  --rev-accent2:   #8b6fff;
-  --dist-accent:  #d44a2a;  --dist-accent2:  #f07050;
-  --fq-accent:    #00d4ff;  --fq-accent2:    #60e8ff;
-  --fh-accent:    #00e5cc;  --fh-accent2:    #50f0d8;
-  --pan-accent:   #7c5cfc;  --pan-accent2:   #a58aff;
-  --qc-accent:    #2dd4a0;  --qc-accent2:    #5eefc0;
-  --delay-accent: #f97316;  --delay-accent2: #fb923c;
-  --ll-accent:    #f0b429;  --ll-accent2:    #ffd166;
-  --qeq-accent:   #818cf8;  --qeq-accent2:   #a5b4fc;
-  --sca-accent:   #39d353;  --sca-accent2:   #7ce88f;
+  --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+  --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+  --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+  --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+  --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+  --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+  --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+  --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+  --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+  --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
 }
 
 /* ── Base body ──────────────────────────────────────────────────── */
 body {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
@@ -66,7 +66,7 @@ body {
   flex: 1; display: flex; align-items: center;
 }
 .nav-logo {
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: 17px; font-weight: 600;
   color: var(--text); text-decoration: none;
   letter-spacing: -0.01em;
@@ -82,7 +82,7 @@ body {
   text-decoration: none; transition: color 0.15s;
 }
 .nav-link:hover, .nav-link.active { color: var(--text); }
-.nav-link.battle-active { color: #f45b69; }
+.nav-link.battle-active { color: #e07b62; }
 
 .nav-right {
   flex: 1; display: flex; align-items: center;
@@ -101,7 +101,7 @@ body {
 .bmac-btn {
   display: inline-flex; align-items: center; gap: 7px;
   background: #FFDD00; color: #000;
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px; font-weight: 600;
   padding: 8px 16px; border-radius: 8px;
   text-decoration: none;
@@ -113,7 +113,7 @@ body {
 
 /* ── Auth button ────────────────────────────────────────────────── */
 .auth-btn {
-  font-family: 'IBM Plex Sans', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 13px; font-weight: 500;
   padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border2);
   background: var(--surface2); color: var(--text);
@@ -126,7 +126,7 @@ body {
 .user-pill {
   display: flex; align-items: center; gap: 8px;
   font-size: 13px; color: var(--muted);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
 }
 .user-pill span { color: var(--text); }
 
@@ -139,7 +139,7 @@ body {
 
 .set-username-link {
   color: var(--accent2); background: none; border: none;
-  font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  font-family: 'DM Mono', monospace; font-size: 13px;
   cursor: pointer; padding: 0; text-decoration: none;
 }
 .set-username-link:hover { opacity: 0.8; }
@@ -155,12 +155,12 @@ footer {
 .footer-left { font-size: 13px; color: var(--muted); }
 .footer-left a {
   color: var(--muted); text-decoration: none;
-  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  font-family: 'DM Mono', monospace; font-size: 12px;
 }
 .footer-left a:hover { color: var(--text); }
 .footer-right {
   font-size: 12px; color: var(--muted);
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: 'DM Mono', monospace;
 }
 
 /* ── Auth / sign-in modal ───────────────────────────────────────── */
@@ -212,7 +212,7 @@ footer {
 
 .modal-submit {
   width: 100%; padding: 11px; border-radius: 8px;
-  background: var(--accent); color: #fff; font-size: 14px;
+  background: var(--accent); color: #101511; font-size: 14px;
   font-weight: 600; border: none; cursor: pointer;
   font-family: inherit; transition: opacity 0.15s;
 }

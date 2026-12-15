@@ -18,40 +18,37 @@
 <meta property="og:image"       content="https://sonicsandbox.app/og-image.png">
 
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   /* ── Critical fallback (duplicates style.css; ensures dark theme
      even when /style.css fails to load, e.g. file:// preview) ── */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent:    #5b6aff;  --eq-accent2:    #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
     --comp-accent:  #e8865a;  --comp-accent2:  #f0a882;
-    --rev-accent:   #5b3fd4;  --rev-accent2:   #8b6fff;
-    --dist-accent:  #d44a2a;  --dist-accent2:  #f07050;
-    --fq-accent:    #00d4ff;  --fq-accent2:    #60e8ff;
-    --fh-accent:    #00e5cc;  --fh-accent2:    #50f0d8;
-    --pan-accent:   #7c5cfc;  --pan-accent2:   #a58aff;
-    --qc-accent:    #2dd4a0;  --qc-accent2:    #5eefc0;
-    --delay-accent: #f97316;  --delay-accent2: #fb923c;
-    --ll-accent:    #f0b429;  --ll-accent2:    #ffd166;
-    --qeq-accent:   #818cf8;  --qeq-accent2:   #a5b4fc;
-    --sca-accent:   #39d353;  --sca-accent2:   #7ce88f;
+    --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+    --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+    --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+    --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+    --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+    --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+    --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+    --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+    --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+    --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
@@ -76,20 +73,20 @@
     border-bottom: 1px solid var(--border);
   }
   .page-header .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 14px;
   }
   .page-header h1 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(24px, 4vw, 36px);
     font-weight: 600; letter-spacing: -0.02em;
     margin-bottom: 12px;
   }
   .page-header .meta {
     font-size: 13px; color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
 
   /* ── Prose ───────────────────────────────────────────── */
@@ -97,7 +94,7 @@
     margin-bottom: 44px;
   }
   .prose h2 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 15px; font-weight: 600;
     color: var(--accent2);
     letter-spacing: 0.01em;
@@ -145,6 +142,7 @@
 
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 

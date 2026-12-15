@@ -10,43 +10,40 @@
 <title>All Ear Training Games — Free Online Audio Training | SonicSandbox</title>
 <meta name="description" content="18 ear training games — EQ matching, frequency recognition, compression, reverb, distortion, delay, and spatial perception. No sign-up required. Built for producers and engineers.">
 <link rel="stylesheet" href="/style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent:#5b6aff;   --eq-accent2:#8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent:#e3a83f;   --eq-accent2:#efc06a;
     --comp-accent:#e8865a; --comp-accent2:#f0a882;
-    --rev-accent:#5b3fd4;  --rev-accent2:#8b6fff;
-    --dist-accent:#d44a2a; --dist-accent2:#f07050;
-    --fq-accent:#00d4ff;   --fq-accent2:#60e8ff;
-    --fh-accent:#00e5cc;   --fh-accent2:#50f0d8;
-    --pan-accent:#7c5cfc;  --pan-accent2:#a58aff;
-    --qc-accent:#2dd4a0;   --qc-accent2:#5eefc0;
-    --delay-accent:#f97316;--delay-accent2:#fb923c;
-    --ll-accent:#f0b429;   --ll-accent2:#ffd166;
-    --qeq-accent:#818cf8;  --qeq-accent2:#a5b4fc;
-    --sca-accent:#39d353;  --sca-accent2:#7ce88f;
-    --theory-accent:#c4843a; --theory-accent2:#e0a85a;
-    --staff-accent:#7c5cbf;  --staff-accent2:#a880e8;
-    --interval-accent:#2d9b6f; --interval-accent2:#4ecf9a;
-    --scale-accent:#1e8e8e;    --scale-accent2:#36cece;
-    --sight-accent:#2858c4;    --sight-accent2:#5882f4;
+    --rev-accent:#9a6fa8;  --rev-accent2:#bf9bcb;
+    --dist-accent:#cf5a3c; --dist-accent2:#e8826a;
+    --fq-accent:#4fa3a5;   --fq-accent2:#7fc6c4;
+    --fh-accent:#5bab94;   --fh-accent2:#8acbb5;
+    --pan-accent:#8f7fc0;  --pan-accent2:#b4a8dc;
+    --qc-accent:#7fae7a;   --qc-accent2:#a6cb9f;
+    --delay-accent:#d9823b;--delay-accent2:#eaa266;
+    --ll-accent:#d6a232;   --ll-accent2:#e9c26b;
+    --qeq-accent:#7c8fb0;  --qeq-accent2:#a3b3cd;
+    --sca-accent:#8aa64a;  --sca-accent2:#adc672;
+    --theory-accent:#e07b62; --theory-accent2:#eca08b;
+    --staff-accent:#8a72b0;  --staff-accent2:#ad9bd0;
+    --interval-accent:#4f9a72; --interval-accent2:#7fc29c;
+    --scale-accent:#3f8f8a;    --scale-accent2:#70bab4;
+    --sight-accent:#5b74a8;    --sight-accent2:#8ea0c8;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
@@ -68,7 +65,7 @@
     background-size: 28px 28px;
   }
   .page-header h1 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(22px, 3vw, 32px);
     font-weight: 600; letter-spacing: -0.03em;
     color: var(--text); margin-bottom: 8px;
@@ -82,7 +79,7 @@
     display: flex; gap: 8px; flex-wrap: wrap;
   }
   .filter-btn {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 12px; font-weight: 500;
     color: var(--muted);
     background: rgba(255,255,255,0.04);
@@ -91,7 +88,7 @@
     cursor: pointer; transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
   .filter-btn:hover { color: var(--text); border-color: var(--border2); }
-  .filter-btn.active { color: var(--accent2); border-color: rgba(91,106,255,0.45); background: rgba(91,106,255,0.09); }
+  .filter-btn.active { color: var(--accent2); border-color: rgba(227,168,63,0.45); background: rgba(227,168,63,0.09); }
 
   /* ── Game list ─────────────────────────────────────────── */
   .game-list {
@@ -127,7 +124,7 @@
     margin-bottom: 5px; flex-wrap: wrap;
   }
   .game-name {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 15px; font-weight: 600; color: var(--text);
   }
   .game-cat {
@@ -141,18 +138,18 @@
   }
 
   .game-play {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-size: 13px; font-weight: 600;
     color: var(--accent2);
-    background: rgba(91,106,255,0.1);
-    border: 1px solid rgba(91,106,255,0.28);
+    background: rgba(227,168,63,0.1);
+    border: 1px solid rgba(227,168,63,0.28);
     border-radius: 8px; padding: 9px 20px;
     flex-shrink: 0; white-space: nowrap;
     transition: background 0.15s, border-color 0.15s;
   }
   .game-row:hover .game-play {
-    background: rgba(91,106,255,0.18);
-    border-color: rgba(91,106,255,0.5);
+    background: rgba(227,168,63,0.18);
+    border-color: rgba(227,168,63,0.5);
   }
 
   /* hidden when filtered out */
@@ -166,7 +163,7 @@
   }
   .section-divider[hidden] { display: none; }
   .section-divider-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--muted); white-space: nowrap;
@@ -194,6 +191,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -241,7 +239,7 @@
 
   <!-- Freq Quiz — EQ -->
   <a class="game-row" href="/freq-quiz/" data-categories="eq">
-    <div class="game-icon" style="background:rgba(0,212,255,0.12)">
+    <div class="game-icon" style="background:rgba(79,163,165,0.12)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <rect x="2"  y="16" width="2.5" height="6" rx="1" fill="var(--fq-accent2)" opacity="0.4"/>
         <rect x="6"  y="14" width="2.5" height="8" rx="1" fill="var(--fq-accent2)" opacity="0.55"/>
@@ -253,7 +251,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Freq Quiz</div>
-        <span class="game-cat" style="background:rgba(0,212,255,0.08);color:var(--fq-accent2);border:1px solid rgba(0,212,255,0.2)">EQ</span>
+        <span class="game-cat" style="background:rgba(79,163,165,0.08);color:var(--fq-accent2);border:1px solid rgba(79,163,165,0.2)">EQ</span>
       </div>
       <div class="game-desc">A frequency is boosted or cut. Listen and pick the right frequency from 9 choices — multiple choice frequency recognition.</div>
     </div>
@@ -262,7 +260,7 @@
 
   <!-- EQ Match — EQ -->
   <a class="game-row" href="/eq-match/" data-categories="eq">
-    <div class="game-icon" style="background:rgba(91,106,255,0.12)">
+    <div class="game-icon" style="background:rgba(227,168,63,0.12)">
       <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
         <path d="M2 13 Q5 13 7 8 Q9 3 11 13 Q13 23 15 13 Q17 3 19 8 Q21 13 24 13"
               stroke="var(--eq-accent2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -271,7 +269,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">EQ Match</div>
-        <span class="game-cat" style="background:rgba(91,106,255,0.12);color:var(--eq-accent2);border:1px solid rgba(91,106,255,0.25)">EQ</span>
+        <span class="game-cat" style="background:rgba(227,168,63,0.12);color:var(--eq-accent2);border:1px solid rgba(227,168,63,0.25)">EQ</span>
       </div>
       <div class="game-desc">A hidden EQ curve is applied to audio. Drag your bands to match it by ear — frequency, gain, and Q across 6 filter types.</div>
     </div>
@@ -280,7 +278,7 @@
 
   <!-- Quick EQ — EQ -->
   <a class="game-row" href="/quick-eq/" data-categories="eq">
-    <div class="game-icon" style="background:rgba(129,140,248,0.1)">
+    <div class="game-icon" style="background:rgba(124,143,176,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path d="M2 14 Q5 4 9 11 Q13 18 17 8 Q20 2 22 8"
               stroke="var(--qeq-accent2)" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -289,7 +287,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Quick EQ</div>
-        <span class="game-cat" style="background:rgba(129,140,248,0.08);color:var(--qeq-accent2);border:1px solid rgba(129,140,248,0.25)">EQ</span>
+        <span class="game-cat" style="background:rgba(124,143,176,0.08);color:var(--qeq-accent2);border:1px solid rgba(124,143,176,0.25)">EQ</span>
       </div>
       <div class="game-desc">Two EQ curves are shown — one is applied to the audio. Identify which curve matches the target by ear.</div>
     </div>
@@ -318,7 +316,7 @@
 
   <!-- Level Logic — Dynamics -->
   <a class="game-row" href="/level-logic/" data-categories="dynamics">
-    <div class="game-icon" style="background:rgba(240,180,41,0.1)">
+    <div class="game-icon" style="background:rgba(214,162,50,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <line x1="5"  y1="2"  x2="5"  y2="7"  stroke="var(--ll-accent2)" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
         <rect x="2.5" y="7"  width="5" height="4" rx="1.2" stroke="var(--ll-accent2)" stroke-width="1.6" fill="none"/>
@@ -334,7 +332,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Level Logic</div>
-        <span class="game-cat" style="background:rgba(240,180,41,0.08);color:var(--ll-accent2);border:1px solid rgba(240,180,41,0.25)">Dynamics</span>
+        <span class="game-cat" style="background:rgba(214,162,50,0.08);color:var(--ll-accent2);border:1px solid rgba(214,162,50,0.25)">Dynamics</span>
       </div>
       <div class="game-desc">A reference signal plays, then a level-adjusted version. Identify whether the gain was boosted or cut, and by how much.</div>
     </div>
@@ -343,7 +341,7 @@
 
   <!-- Quick Compress — Dynamics -->
   <a class="game-row" href="/quick-compress/" data-categories="dynamics">
-    <div class="game-icon" style="background:rgba(45,212,160,0.08)">
+    <div class="game-icon" style="background:rgba(127,174,122,0.08)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <rect x="2"  y="6"  width="9"  height="12" rx="3"   stroke="var(--qc-accent2)" stroke-width="1.8" fill="none" opacity="0.5"/>
         <rect x="13" y="9"  width="9"  height="6"  rx="2.5" stroke="var(--qc-accent2)" stroke-width="1.8" fill="none"/>
@@ -353,7 +351,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Quick Compress</div>
-        <span class="game-cat" style="background:rgba(45,212,160,0.08);color:var(--qc-accent2);border:1px solid rgba(45,212,160,0.25)">Dynamics</span>
+        <span class="game-cat" style="background:rgba(127,174,122,0.08);color:var(--qc-accent2);border:1px solid rgba(127,174,122,0.25)">Dynamics</span>
       </div>
       <div class="game-desc">Two signals play side by side — one compressed, one dry. Identify the compressed audio.</div>
     </div>
@@ -362,7 +360,7 @@
 
   <!-- Distortion Master — Dynamics -->
   <a class="game-row" href="/distortion-master/" data-categories="dynamics">
-    <div class="game-icon" style="background:rgba(212,74,42,0.1)">
+    <div class="game-icon" style="background:rgba(207,90,60,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <polyline points="1,12 5,12 6,5 7,19 8,5 9,19 10,12 14,12 15,7 16,17 17,7 18,17 19,12 23,12"
                   stroke="var(--dist-accent2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -371,7 +369,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Distortion Master</div>
-        <span class="game-cat" style="background:rgba(212,74,42,0.12);color:var(--dist-accent2);border:1px solid rgba(212,74,42,0.3)">Dynamics</span>
+        <span class="game-cat" style="background:rgba(207,90,60,0.12);color:var(--dist-accent2);border:1px solid rgba(207,90,60,0.3)">Dynamics</span>
       </div>
       <div class="game-desc">A hidden distortion is applied to audio. Match the drive, type (soft clip, hard clip, tape), mix, and tone by ear.</div>
     </div>
@@ -380,7 +378,7 @@
 
   <!-- Spatial Specialist — Space -->
   <a class="game-row" href="/spatial-specialist/" data-categories="space">
-    <div class="game-icon" style="background:rgba(124,92,252,0.1)">
+    <div class="game-icon" style="background:rgba(143,127,192,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <line x1="2"  y1="12" x2="22" y2="12" stroke="var(--pan-accent2)" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
         <circle cx="16" cy="12" r="4"  fill="none" stroke="var(--pan-accent2)" stroke-width="2.2"/>
@@ -392,7 +390,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Spatial Specialist</div>
-        <span class="game-cat" style="background:rgba(124,92,252,0.08);color:var(--pan-accent2);border:1px solid rgba(124,92,252,0.25)">Space</span>
+        <span class="game-cat" style="background:rgba(143,127,192,0.08);color:var(--pan-accent2);border:1px solid rgba(143,127,192,0.25)">Space</span>
       </div>
       <div class="game-desc">Two modes in one: identify a sound's stereo pan position, or guess the stereo width between two panned sources.</div>
     </div>
@@ -401,7 +399,7 @@
 
   <!-- Freq Hunter — Space -->
   <a class="game-row" href="/freq-hunter/" data-categories="space">
-    <div class="game-icon" style="background:rgba(0,229,204,0.08)">
+    <div class="game-icon" style="background:rgba(91,171,148,0.08)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="8" stroke="var(--fh-accent2)" stroke-width="2" opacity="0.35" fill="none"/>
         <circle cx="12" cy="12" r="4" stroke="var(--fh-accent2)" stroke-width="2" opacity="0.65" fill="none"/>
@@ -415,7 +413,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Freq Hunter</div>
-        <span class="game-cat" style="background:rgba(0,229,204,0.08);color:var(--fh-accent2);border:1px solid rgba(0,229,204,0.2)">Space</span>
+        <span class="game-cat" style="background:rgba(91,171,148,0.08);color:var(--fh-accent2);border:1px solid rgba(91,171,148,0.2)">Space</span>
       </div>
       <div class="game-desc">A bandpass-filtered sound plays at a hidden stereo position. Click the 2D grid to identify both the frequency and pan.</div>
     </div>
@@ -424,7 +422,7 @@
 
   <!-- Reverb Master — Space -->
   <a class="game-row" href="/reverb-master/" data-categories="space">
-    <div class="game-icon" style="background:rgba(91,63,212,0.12)">
+    <div class="game-icon" style="background:rgba(154,111,168,0.12)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path d="M4 18 Q4 6 12 6 Q20 6 20 18"    stroke="var(--rev-accent2)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
         <path d="M7 18 Q7 9 12 9 Q17 9 17 18"    stroke="var(--rev-accent2)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.65"/>
@@ -434,7 +432,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Reverb Master</div>
-        <span class="game-cat" style="background:rgba(91,63,212,0.12);color:var(--rev-accent2);border:1px solid rgba(91,63,212,0.3)">Space</span>
+        <span class="game-cat" style="background:rgba(154,111,168,0.12);color:var(--rev-accent2);border:1px solid rgba(154,111,168,0.3)">Space</span>
       </div>
       <div class="game-desc">A hidden reverb is applied to audio. Match the room size, decay, pre-delay, damping, and wet/dry by ear.</div>
     </div>
@@ -443,7 +441,7 @@
 
   <!-- Delay Master — Time -->
   <a class="game-row" href="/delay-master/" data-categories="time">
-    <div class="game-icon" style="background:rgba(249,115,22,0.1)">
+    <div class="game-icon" style="background:rgba(217,130,59,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <rect x="1"    y="6"    width="4"   height="11"  rx="2"    fill="var(--delay-accent2)"/>
         <rect x="7"    y="9"    width="3"   height="8"   rx="1.5"  fill="var(--delay-accent2)" opacity="0.7"/>
@@ -455,7 +453,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Delay Master</div>
-        <span class="game-cat" style="background:rgba(249,115,22,0.08);color:var(--delay-accent2);border:1px solid rgba(249,115,22,0.25)">Time</span>
+        <span class="game-cat" style="background:rgba(217,130,59,0.08);color:var(--delay-accent2);border:1px solid rgba(217,130,59,0.25)">Time</span>
       </div>
       <div class="game-desc">Match a target delay by ear. Set delay time, feedback, and wet/dry to replicate the processed signal.</div>
     </div>
@@ -464,7 +462,7 @@
 
   <!-- Signal Chain Architect — EQ + Dynamics -->
   <a class="game-row" href="/signal-chain-architect/" data-categories="eq dynamics">
-    <div class="game-icon" style="background:rgba(57,211,83,0.08)">
+    <div class="game-icon" style="background:rgba(138,166,74,0.08)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <rect x="1"  y="9" width="5" height="6" rx="1.5" stroke="var(--sca-accent2)" stroke-width="1.6" fill="none"/>
         <rect x="9"  y="9" width="5" height="6" rx="1.5" stroke="var(--sca-accent2)" stroke-width="1.6" fill="none" opacity="0.7"/>
@@ -476,7 +474,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Signal Chain Architect</div>
-        <span class="game-cat" style="background:rgba(91,106,255,0.08);color:var(--eq-accent2);border:1px solid rgba(91,106,255,0.2)">EQ</span>
+        <span class="game-cat" style="background:rgba(227,168,63,0.08);color:var(--eq-accent2);border:1px solid rgba(227,168,63,0.2)">EQ</span>
         <span class="game-cat" style="background:rgba(232,134,90,0.08);color:var(--comp-accent2);border:1px solid rgba(232,134,90,0.2)">Dynamics</span>
       </div>
       <div class="game-desc">A hidden signal chain processes the audio. Listen and arrange the effects — EQ, compression, reverb, saturation — in the correct order.</div>
@@ -492,7 +490,7 @@
 
   <!-- Chord Quiz — Theory -->
   <a class="game-row" href="/chord-quiz/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(196,132,58,0.12)">
+    <div class="game-icon" style="background:rgba(224,123,98,0.12)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path d="M9 18V5l12-2v13" stroke="var(--theory-accent2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="6"  cy="18" r="3" stroke="var(--theory-accent2)" stroke-width="1.8" fill="none"/>
@@ -502,7 +500,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Chord Quiz</div>
-        <span class="game-cat" style="background:rgba(196,132,58,0.1);color:var(--theory-accent2);border:1px solid rgba(196,132,58,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(224,123,98,0.1);color:var(--theory-accent2);border:1px solid rgba(224,123,98,0.25)">Theory</span>
       </div>
       <div class="game-desc">A chord plays in a random key. Identify the type — major, minor, dominant 7th, major 7th, diminished, augmented, and more.</div>
     </div>
@@ -511,7 +509,7 @@
 
   <!-- Progression Detection — Theory -->
   <a class="game-row" href="/progression-detection/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(196,132,58,0.12)">
+    <div class="game-icon" style="background:rgba(224,123,98,0.12)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <rect x="2"  y="4"  width="20" height="5" rx="2" stroke="var(--theory-accent2)" stroke-width="1.7" fill="none" opacity="0.5"/>
         <rect x="2"  y="10" width="20" height="5" rx="2" stroke="var(--theory-accent2)" stroke-width="1.7" fill="none" opacity="0.75"/>
@@ -521,7 +519,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Progression Detection</div>
-        <span class="game-cat" style="background:rgba(196,132,58,0.1);color:var(--theory-accent2);border:1px solid rgba(196,132,58,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(224,123,98,0.1);color:var(--theory-accent2);border:1px solid rgba(224,123,98,0.25)">Theory</span>
       </div>
       <div class="game-desc">Four chords play in sequence. Identify the Roman numeral progression — I–V–vi–IV, ii–V–I, and more across 3 difficulty levels.</div>
     </div>
@@ -530,7 +528,7 @@
 
   <!-- Interval Master — Theory -->
   <a class="game-row" href="/interval-master/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(45,155,111,0.1)">
+    <div class="game-icon" style="background:rgba(79,154,114,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <line x1="4"  y1="18" x2="4"  y2="8"  stroke="var(--interval-accent2)" stroke-width="2" stroke-linecap="round"/>
         <line x1="20" y1="18" x2="20" y2="4"  stroke="var(--interval-accent2)" stroke-width="2" stroke-linecap="round"/>
@@ -543,7 +541,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Interval Master</div>
-        <span class="game-cat" style="background:rgba(45,155,111,0.1);color:var(--interval-accent2);border:1px solid rgba(45,155,111,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(79,154,114,0.1);color:var(--interval-accent2);border:1px solid rgba(79,154,114,0.25)">Theory</span>
       </div>
       <div class="game-desc">Two notes play in sequence or together. Identify the interval — minor 2nd, perfect 5th, major 7th, and more across three difficulty tiers.</div>
     </div>
@@ -552,7 +550,7 @@
 
   <!-- Staff Specialist — Theory -->
   <a class="game-row" href="/staff-specialist/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(124,92,191,0.1)">
+    <div class="game-icon" style="background:rgba(138,114,176,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <line x1="3" y1="7"  x2="21" y2="7"  stroke="var(--staff-accent2)" stroke-width="1.7" stroke-linecap="round"/>
         <line x1="3" y1="11" x2="21" y2="11" stroke="var(--staff-accent2)" stroke-width="1.7" stroke-linecap="round"/>
@@ -564,7 +562,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Staff Specialist</div>
-        <span class="game-cat" style="background:rgba(124,92,191,0.1);color:var(--staff-accent2);border:1px solid rgba(124,92,191,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(138,114,176,0.1);color:var(--staff-accent2);border:1px solid rgba(138,114,176,0.25)">Theory</span>
       </div>
       <div class="game-desc">Read notes and chords on the grand staff. Identify note names in treble and bass clef, or name major and minor triads from their notation.</div>
     </div>
@@ -573,7 +571,7 @@
 
   <!-- Scale Quiz — Theory -->
   <a class="game-row" href="/scale-quiz/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(30,142,142,0.1)">
+    <div class="game-icon" style="background:rgba(63,143,138,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <path d="M3 19l3-4 3 4 3-4 3 4 3-4 3 4" stroke="var(--scale-accent2)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
         <line x1="3" y1="8" x2="21" y2="8" stroke="var(--scale-accent2)" stroke-width="1.1" stroke-linecap="round" opacity="0.4"/>
@@ -584,7 +582,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Scale Quiz</div>
-        <span class="game-cat" style="background:rgba(30,142,142,0.1);color:var(--scale-accent2);border:1px solid rgba(30,142,142,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(63,143,138,0.1);color:var(--scale-accent2);border:1px solid rgba(63,143,138,0.25)">Theory</span>
       </div>
       <div class="game-desc">An ascending scale plays in a random key. Identify the type — major, natural minor, pentatonic, modes, blues, whole tone, and more.</div>
     </div>
@@ -593,7 +591,7 @@
 
   <!-- Scale Sight — Theory -->
   <a class="game-row" href="/scale-sight/" data-categories="theory">
-    <div class="game-icon" style="background:rgba(40,88,196,0.1)">
+    <div class="game-icon" style="background:rgba(91,116,168,0.1)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
         <line x1="2"  y1="6"  x2="22" y2="6"  stroke="var(--sight-accent2)" stroke-width="1.1" stroke-linecap="round" opacity="0.4"/>
         <line x1="2"  y1="10" x2="22" y2="10" stroke="var(--sight-accent2)" stroke-width="1.1" stroke-linecap="round" opacity="0.4"/>
@@ -607,7 +605,7 @@
     <div class="game-body">
       <div class="game-name-row">
         <div class="game-name">Scale Sight</div>
-        <span class="game-cat" style="background:rgba(40,88,196,0.1);color:var(--sight-accent2);border:1px solid rgba(40,88,196,0.25)">Theory</span>
+        <span class="game-cat" style="background:rgba(91,116,168,0.1);color:var(--sight-accent2);border:1px solid rgba(91,116,168,0.25)">Theory</span>
       </div>
       <div class="game-desc">A scale is shown on the grand staff. Identify the key — no audio, pure sight-reading. Supports major, natural minor, harmonic minor, and melodic minor.</div>
     </div>

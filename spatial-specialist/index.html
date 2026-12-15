@@ -11,13 +11,10 @@
 
 <title>Spatial Ear Training — Pan and Stereo Width Recognition | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* Spatial Specialist identity — cyan / azure */
-  body { --accent: #1bb6d4; --accent2: #5fd9f1; --left: #f4655f; --right: #3ecf8e; --center: #f5a623; }
+  body { --accent: #4a9fb0; --accent2: #7fc0cc; --left: #f4655f; --right: #8fbf7f; --center: #f5a623; }
 
   .main { max-width: 1040px; }
 
@@ -32,11 +29,11 @@
     box-shadow: 0 1px 0 var(--panel-hi) inset;
     transition: border-color 0.3s, box-shadow 0.3s;
   }
-  .prompt-bar.correct-flash { border-color: rgba(62,207,142,0.55); box-shadow: 0 0 22px -8px var(--green); }
-  .prompt-bar.wrong-flash   { border-color: rgba(244,91,105,0.5);  box-shadow: 0 0 22px -8px var(--red); }
+  .prompt-bar.correct-flash { border-color: rgba(143,191,127,0.55); box-shadow: 0 0 22px -8px var(--green); }
+  .prompt-bar.wrong-flash   { border-color: rgba(224,123,98,0.5);  box-shadow: 0 0 22px -8px var(--red); }
   .prompt-text { flex: 1; min-width: 0; font-size: 14.5px; color: var(--text); line-height: 1.45; }
-  .prompt-text span { color: var(--accent2); font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
-  .result-inline { font-family: 'IBM Plex Mono', monospace; font-size: 19px; font-weight: 700; opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
+  .prompt-text span { color: var(--accent2); font-family: 'DM Mono', monospace; font-weight: 600; }
+  .result-inline { font-family: 'DM Mono', monospace; font-size: 19px; font-weight: 700; opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
   .result-inline.show-good { opacity: 1; color: var(--green); }
   .result-inline.show-ok   { opacity: 1; color: var(--amber); }
   .result-inline.show-bad  { opacity: 1; color: var(--red); }
@@ -52,7 +49,7 @@
   .scope-canvas {
     display: block; width: 100%; height: 360px;
     border-radius: 12px;
-    background: linear-gradient(180deg, #0a0d12 0%, #060708 100%);
+    background: linear-gradient(180deg, #0a0d12 0%, #0a0d0b 100%);
     border: 1px solid var(--well-edge);
     box-shadow: 0 3px 16px rgba(0,0,0,0.55) inset;
   }
@@ -78,7 +75,7 @@
   .ruler-scale { position: relative; height: 26px; margin-top: 9px; }
   .tick { position: absolute; top: 0; width: 1px; height: 6px; transform: translateX(-50%); background: rgba(255,255,255,0.16); }
   .tick.tick-center { background: color-mix(in srgb, var(--center) 70%, transparent); height: 9px; }
-  .tick-lbl { position: absolute; top: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+  .tick-lbl { position: absolute; top: 11px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
   .tick-lbl.lbl-center { color: color-mix(in srgb, var(--center) 80%, var(--muted)); }
 
   /* Handles (fader caps) */
@@ -110,7 +107,7 @@
   /* Single readout */
   .readout-row { display: flex; justify-content: center; margin-top: 20px; }
   .readout { text-align: center; }
-  .readout-val { font-family: 'IBM Plex Mono', monospace; font-size: 34px; font-weight: 700; line-height: 1; color: var(--accent2); }
+  .readout-val { font-family: 'DM Mono', monospace; font-size: 34px; font-weight: 700; line-height: 1; color: var(--accent2); }
   .readout-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-top: 8px; }
 
   .position-label { font-size: 13px; color: var(--muted); text-align: center; margin-top: 14px; min-height: 19px; }
@@ -118,7 +115,7 @@
 
   .error-wrap { display: none; flex-direction: column; gap: 7px; margin-top: 16px; max-width: 520px; margin-left: auto; margin-right: auto; }
   .error-wrap.visible { display: flex; }
-  .error-head { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .error-head { display: flex; justify-content: space-between; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
   .error-track { height: 6px; background: var(--well); border-radius: 3px; overflow: hidden; }
   .error-fill { height: 100%; width: 0; border-radius: 3px; transition: width 0.8s cubic-bezier(0.16,1,0.3,1); }
 
@@ -141,8 +138,8 @@
   .btn-action:hover:not(:disabled) { border-color: var(--accent); color: var(--accent2); }
   .btn-action:disabled { opacity: 0.35; cursor: not-allowed; }
   .btn-action.center-active { background: rgba(245,166,35,0.1); border-color: var(--center); color: var(--center); }
-  .btn-action.paused { background: rgba(244,91,105,0.1); border-color: var(--red); color: var(--red); }
-  #sourceLoadStatus { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--muted); }
+  .btn-action.paused { background: rgba(224,123,98,0.1); border-color: var(--red); color: var(--red); }
+  #sourceLoadStatus { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--muted); }
   .source-pill input[type=file] { display: none; }
 
   /* History */
@@ -198,6 +195,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -638,7 +636,7 @@ function drawField(){
   g.addColorStop(0,'rgba(244,101,95,0.06)'); g.addColorStop(0.5,'rgba(244,101,95,0)');
   c.fillStyle=g; c.fillRect(0,0,W,H);
   g=c.createLinearGradient(0,0,W,0);
-  g.addColorStop(0.5,'rgba(62,207,142,0)'); g.addColorStop(1,'rgba(62,207,142,0.06)');
+  g.addColorStop(0.5,'rgba(143,191,127,0)'); g.addColorStop(1,'rgba(143,191,127,0.06)');
   c.fillStyle=g; c.fillRect(0,0,W,H);
 
   // horizontal guide lines (straight)
@@ -656,11 +654,11 @@ function drawField(){
   c.setLineDash([]);
 
   // corner labels
-  c.font='700 11px "IBM Plex Mono", monospace'; c.textBaseline='top';
+  c.font='700 11px "DM Mono", monospace'; c.textBaseline='top';
   c.fillStyle='rgba(244,101,95,0.7)'; c.textAlign='left'; c.fillText('L', 12, 12);
-  c.fillStyle='rgba(62,207,142,0.7)'; c.textAlign='right'; c.fillText('R', W-12, 12);
+  c.fillStyle='rgba(143,191,127,0.7)'; c.textAlign='right'; c.fillText('R', W-12, 12);
 
-  const acc=cssVar('--accent2','#5fd9f1'), tgt=cssVar('--tgt2','#87a0ff');
+  const acc=cssVar('--accent2','#7fc0cc'), tgt=cssVar('--tgt2','#a3c4ab');
 
   // hover guide
   if(hoverX!=null && !answered){
@@ -895,17 +893,17 @@ if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigato
     .bhud-player { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
-    .bhud-you .bhud-score { color: #c084fc; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-you .bhud-score { color: #9a7fc0; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
-    .bhud-timer-fill { height: 100%; border-radius: 2px; background: #c084fc; transition: width 1s linear, background 0.3s; }
+    .bhud-timer-fill { height: 100%; border-radius: 2px; background: #9a7fc0; transition: width 1s linear, background 0.3s; }
     .battle-guest-locked { pointer-events: none !important; opacity: 0.35 !important; }
     @media(max-width:480px) {
       #battleHUD { padding: 8px 12px; }
@@ -930,10 +928,10 @@ if('serviceWorker' in navigator){ window.addEventListener('load', ()=>{ navigato
     <div class="bhud-score" id="bhudOppScore">0</div>
   </div>
 </div>
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
-  <button onclick="location.href='/battle/'" style="margin-top:8px;padding:12px 28px;background:#c084fc;color:#08090e;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">Back to Lobby</button>
+  <button onclick="location.href='/battle/'" style="margin-top:8px;padding:12px 28px;background:#9a7fc0;color:#08090e;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">Back to Lobby</button>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../supabase-client.js"></script>
@@ -962,7 +960,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 5) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 5) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -988,9 +986,9 @@ function _showBattleResult() {
   const won = myScore > opScore;
   const tied = myScore === opScore;
   document.getElementById('brOutcome').textContent  = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
-    `${myName}: <strong style="color:#c084fc">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
+    `${myName}: <strong style="color:#9a7fc0">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   document.getElementById('battleResult').style.display = 'flex';
   BattleRoom.leave();
 }
@@ -1154,14 +1152,14 @@ function _showBattleResult() {
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
-      `${myName}: <strong style="color:#c084fc">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${myName}: <strong style="color:#9a7fc0">${playerBattleScore} pts</strong><br>` +
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>

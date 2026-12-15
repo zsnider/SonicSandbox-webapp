@@ -10,9 +10,6 @@
 
 <title>Compression Ear Training Game — Learn Compression by Ear | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* Compressor identity colours */
@@ -59,6 +56,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -353,19 +351,19 @@
       border-bottom: 1px solid rgba(245,158,11,0.3);
       padding: 10px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'DM Mono', monospace;
     }
     .bhud-player { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
-    .bhud-you .bhud-score { color: #60e8ff; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-you .bhud-score { color: #7fc6c4; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
     .bhud-timer-fill { height: 100%; border-radius: 2px; background: #f59e0b; transition: width 1s linear, background 0.3s; }
@@ -395,12 +393,12 @@
 </div>
 
 <!-- Battle result overlay -->
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(10,11,13,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:#f59e0b;color:#0a0b0d;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
-    <button onclick="window.location.href='/compressor/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:14px;">Solo Practice</button>
+    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:#f59e0b;color:#101511;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
+    <button onclick="window.location.href='/compressor/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'DM Mono',monospace;font-size:14px;">Solo Practice</button>
   </div>
 </div>
 
@@ -875,10 +873,10 @@ function drawTransfer(mode, canvas) {
   if (mode === 'user') {
     drawCurve(userSettings, 'rgba(240,168,130,0.95)');
   } else if (mode === 'compare') {
-    drawCurve(targetSettings, 'rgba(91,127,255,0.75)');
+    drawCurve(targetSettings, 'rgba(127,165,138,0.75)');
     drawCurve(userSettings,   'rgba(240,168,130,0.95)');
   } else {
-    drawCurve(targetSettings, 'rgba(91,127,255,0.9)');
+    drawCurve(targetSettings, 'rgba(127,165,138,0.9)');
   }
 
   const s  = mode === 'user' || mode === 'compare' ? userSettings : targetSettings;
@@ -1171,7 +1169,7 @@ function startMeterLoop() {
     const activeAn = listeningTo==='target' ? analyserTarget : listeningTo==='user' ? analyserUser : analyserDry;
     if (activeAn) {
       activeAn.getFloatTimeDomainData(buf);
-      lc.strokeStyle = listeningTo==='target' ? 'rgba(91,127,255,0.8)' : listeningTo==='user' ? 'rgba(240,168,130,0.9)' : 'rgba(200,200,200,0.6)';
+      lc.strokeStyle = listeningTo==='target' ? 'rgba(127,165,138,0.8)' : listeningTo==='user' ? 'rgba(240,168,130,0.9)' : 'rgba(200,200,200,0.6)';
       lc.lineWidth = 1.5;
       lc.beginPath();
       for (let i=0;i<256;i++) { const x=(i/256)*W,y=H/2-buf[i]*H*0.45; i===0?lc.moveTo(x,y):lc.lineTo(x,y); }
@@ -1596,7 +1594,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 10) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 10) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1620,9 +1618,9 @@ function _showBattleResult() {
   const opName  = isHost ? (row?.guest_name ?? 'Opponent') : (row?.host_name ?? 'Opponent');
   const won = myScore > opScore, tied = myScore === opScore;
   document.getElementById('brOutcome').textContent = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
-    `${myName}: <strong style="color:#60e8ff">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
+    `${myName}: <strong style="color:#7fc6c4">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   document.getElementById('battleResult').style.display = 'flex';
   BattleRoom.leave();
 }
@@ -1787,14 +1785,14 @@ function _showBattleResult() {
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
-      `${myName}: <strong style="color:#60e8ff">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${myName}: <strong style="color:#7fc6c4">${playerBattleScore} pts</strong><br>` +
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>

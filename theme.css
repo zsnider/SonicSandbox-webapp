@@ -1,0 +1,101 @@
+/*
+ * SonicSandbox — "After Hours" theme
+ * ==================================
+ * Loaded LAST in every page's <head> so it overrides inline <style> blocks.
+ * Fonts are self-hosted in /fonts (SIL Open Font License):
+ *   Gloock  — display serif for titles
+ *   DM Sans — body / UI
+ *   DM Mono — numeric readouts and small data labels
+ */
+
+@font-face { font-family: 'Gloock';  src: url(/fonts/gloock-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans-latin-400-normal.woff2) format('woff2'); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans-latin-400-italic.woff2) format('woff2'); font-weight: 300 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url(/fonts/dm-sans-latin-700-normal.woff2) format('woff2'); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: 'DM Mono'; src: url(/fonts/dm-mono-latin-400-normal.woff2) format('woff2'); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: 'DM Mono'; src: url(/fonts/dm-mono-latin-500-normal.woff2) format('woff2'); font-weight: 500 900; font-display: swap; }
+
+/* ── Palette (doubled :root beats per-page :root blocks).
+   --accent/--accent2 are left to each page so games keep their own colour. */
+:root:root {
+  --bg:       #101511;
+  --surface:  #161d18;
+  --surface2: #1e2720;
+  --surface3: #26302a;
+  --border:   rgba(236,230,211,0.10);
+  --border2:  rgba(236,230,211,0.22);
+  --text:     #ece6d3;
+  --muted:    #8f998b;
+  --on-accent:#101511;
+
+  --green: #8fbf7f; --amber: #e3a83f; --red: #e07b62;
+
+  /* Per-game accents — earthy versions of the old neons */
+  --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
+  --comp-accent:  #e0855a;  --comp-accent2:  #eca784;
+  --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+  --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+  --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+  --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+  --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+  --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+  --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+  --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+  --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+  --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
+  --theory-accent:#e07b62;  --theory-accent2:#eca08b;
+  --interval-accent:#4f9a72; --interval-accent2:#7fc29c;
+  --scale-accent: #3f8f8a;  --scale-accent2: #70bab4;
+
+  /* daw-ui hardware panel */
+  --tgt:     #7fa58a;
+  --tgt2:    #a3c4ab;
+  --metal-1: #1b231d;
+  --metal-2: #141a16;
+  --well:    #0a0d0b;
+}
+
+body { font-family: 'DM Sans', sans-serif; }
+
+/* ── Titles in the display serif ─────────────────────────────────── */
+.nav-logo,
+.game-bar .brand-name,
+h1, h2,
+.section-title, .page-title, .page-heading, .site-title,
+.hero-title, .battle-title, .step-title, .feature-title {
+  font-family: 'Gloock', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+}
+.nav-logo { font-size: 21px; }
+.nav-logo span { color: var(--accent); }
+.game-bar .brand-name { font-size: 18px; }
+
+/* ── Buttons on an accent fill get dark text ─────────────────────── */
+.cta-primary, .modal-submit, .feature-link { color: var(--on-accent) !important; }
+.auth-btn { background: transparent; }
+
+/* ── Home page ───────────────────────────────────────────────────── */
+.hero-title { line-height: 1.04 !important; font-size: clamp(38px, 5.2vw, 62px) !important; }
+.hero-eyebrow, .track-label {
+  font-family: 'DM Sans', sans-serif !important;
+  text-transform: none !important; letter-spacing: 0.02em !important;
+  font-size: 13px !important;
+}
+.hero-eyebrow::before {
+  content: ''; display: inline-block; width: 22px; height: 1.5px;
+  background: var(--accent); vertical-align: middle; margin-right: 10px;
+}
+.hero-proof { font-family: 'DM Sans', sans-serif !important; letter-spacing: 0 !important; font-size: 13px !important; }
+.start .section-title { font-size: 34px !important; }
+.more-name { font-size: 20px !important; font-family: 'Gloock', Georgia, serif !important; font-weight: 400 !important; }
+.track { border-top: 2px solid var(--accent) !important; border-radius: 10px !important; }
+.track.theory { border-top-color: var(--theory-accent2) !important; }
+.track.theory .track-label { color: var(--theory-accent2) !important; }
+.game-name { font-family: 'DM Sans', sans-serif !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+.viz-caption { color: var(--muted) !important; }
+
+footer, .footer-left a, .footer-right { font-family: 'DM Sans', sans-serif !important; }

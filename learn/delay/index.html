@@ -10,43 +10,40 @@
 <title>How Delay and Echo Work — Learn | SonicSandbox</title>
 <meta name="description" content="Learn how delay and echo effects work — delay time, feedback, and wet/dry mix explained for producers and audio engineers.">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   /* ── Critical fallback (duplicates style.css; ensures dark theme
      even when /style.css fails to load, e.g. file:// preview) ── */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent:    #5b6aff;  --eq-accent2:    #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
     --comp-accent:  #e8865a;  --comp-accent2:  #f0a882;
-    --rev-accent:   #5b3fd4;  --rev-accent2:   #8b6fff;
-    --dist-accent:  #d44a2a;  --dist-accent2:  #f07050;
-    --fq-accent:    #00d4ff;  --fq-accent2:    #60e8ff;
-    --fh-accent:    #00e5cc;  --fh-accent2:    #50f0d8;
-    --pan-accent:   #7c5cfc;  --pan-accent2:   #a58aff;
-    --qc-accent:    #2dd4a0;  --qc-accent2:    #5eefc0;
-    --delay-accent: #f97316;  --delay-accent2: #fb923c;
-    --ll-accent:    #f0b429;  --ll-accent2:    #ffd166;
-    --qeq-accent:   #818cf8;  --qeq-accent2:   #a5b4fc;
-    --sca-accent:   #39d353;  --sca-accent2:   #7ce88f;
+    --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+    --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+    --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+    --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+    --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+    --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+    --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+    --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+    --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+    --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
     --sidebar-w: 264px;
-    --learn-accent: #f97316; --learn-accent2: #fb923c;
-    --del-accent: #f97316; --del-accent2: #fb923c;
+    --learn-accent: #d9823b; --learn-accent2: #eaa266;
+    --del-accent: #d9823b; --del-accent2: #eaa266;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column;
@@ -57,14 +54,14 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
 @media (max-width: 600px) { nav { padding: 16px 20px; }
 }
 .page-header { width: 100%; max-width: 1280px; padding: 52px 24px 40px; text-align: center; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px); background-size: 28px 28px; }
-  .page-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-  .page-title { font-family: 'IBM Plex Mono', monospace; font-size: clamp(26px,4vw,44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--text); margin-bottom: 14px; }
+  .page-eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .page-title { font-family: 'DM Mono', monospace; font-size: clamp(26px,4vw,44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; color: var(--text); margin-bottom: 14px; }
   .page-sub { font-size: 15px; color: var(--muted); font-weight: 300; max-width: 520px; margin: 0 auto; line-height: 1.7; }
 
   .tool-selector-wrap { width: 100%; max-width: 900px; padding: 32px 24px 40px; }
-  .tool-selector-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .tool-selector-label { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .tool-selector { display: flex; gap: 10px; flex-wrap: wrap; }
-  .tool-btn { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-decoration: none; transition: border-color 0.18s, color 0.18s, background 0.18s, transform 0.18s; }
+  .tool-btn { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-decoration: none; transition: border-color 0.18s, color 0.18s, background 0.18s, transform 0.18s; }
   .tool-btn.active { border-color: var(--del-accent); color: var(--del-accent2); background: rgba(8,145,178,0.10); }
   .tool-btn.disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
   .tool-btn:not(.disabled):not(.active):hover { color: var(--text); background: var(--surface3); transform: translateY(-1px); }
@@ -77,7 +74,7 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   .progress-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border2); transition: background 0.2s, transform 0.2s; cursor: pointer; }
   .progress-dot.done { background: rgba(8,145,178,0.45); }
   .progress-dot.active { background: var(--del-accent2); transform: scale(1.3); }
-  .progress-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
+  .progress-label { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: auto; }
 
   .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 0 0 32px; position: relative; overflow: hidden; }
   .step-card::before { content: ''; position: absolute; inset: 0; border-radius: 20px; background: radial-gradient(ellipse at top left, rgba(8,145,178,0.07), transparent 55%); pointer-events: none; }
@@ -86,25 +83,25 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   .diagram-wrap svg { width: 100%; height: auto; display: block; }
 
   .step-inner { padding: 28px 36px 0; }
-  .step-number { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--del-accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .step-number { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--del-accent); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
   .step-number::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-  .step-title { font-family: 'IBM Plex Mono', monospace; font-size: clamp(18px,2.8vw,26px); font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px; line-height: 1.25; }
+  .step-title { font-family: 'DM Mono', monospace; font-size: clamp(18px,2.8vw,26px); font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px; line-height: 1.25; }
   .step-body { font-size: 15px; color: var(--muted); line-height: 1.75; font-weight: 300; margin-bottom: 24px; }
   .step-body strong { color: var(--text); font-weight: 500; }
   .step-body em { color: var(--del-accent2); font-style: normal; font-weight: 500; }
 
   .key-points { background: rgba(8,145,178,0.05); border: 1px solid rgba(8,145,178,0.18); border-radius: 12px; padding: 18px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px; }
-  .key-points-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--del-accent); margin-bottom: 4px; }
+  .key-points-label { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--del-accent); margin-bottom: 4px; }
   .key-point { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.55; }
-  .key-point::before { content: '→'; color: var(--del-accent2); font-family: 'IBM Plex Mono', monospace; font-size: 12px; margin-top: 1px; flex-shrink: 0; }
+  .key-point::before { content: '→'; color: var(--del-accent2); font-family: 'DM Mono', monospace; font-size: 12px; margin-top: 1px; flex-shrink: 0; }
   .key-point strong { color: var(--text); font-weight: 500; }
 
   .audio-demo { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 4px; }
-  .audio-demo-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .audio-demo-label { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   .audio-demo-desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
   .demo-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-  .play-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; background: var(--del-accent); border: none; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #fff; cursor: pointer; transition: transform 0.15s, opacity 0.15s; flex-shrink: 0; }
+  .play-btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 8px; background: var(--del-accent); border: none; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; color: #101511; cursor: pointer; transition: transform 0.15s, opacity 0.15s; flex-shrink: 0; }
   .play-btn:hover { transform: scale(1.04); opacity: 0.9; }
   .play-btn.playing { background: rgba(8,145,178,0.2); border: 1.5px solid var(--del-accent); color: var(--del-accent2); }
   .play-btn.secondary { background: var(--surface3); border: 1px solid var(--border2); color: var(--muted); }
@@ -116,18 +113,18 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   input[type=range].vol-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%; background: var(--del-accent2); cursor: pointer; }
 
   .step-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
-  .nav-btn { display: flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: border-color 0.15s, color 0.15s, transform 0.15s; text-decoration: none; }
+  .nav-btn { display: flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 10px; border: 1px solid var(--border2); background: var(--surface2); font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; transition: border-color 0.15s, color 0.15s, transform 0.15s; text-decoration: none; }
   .nav-btn:hover { color: var(--text); transform: translateY(-1px); }
   .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
-  .nav-btn.primary { background: var(--del-accent); border-color: var(--del-accent); color: #fff; }
+  .nav-btn.primary { background: var(--del-accent); border-color: var(--del-accent); color: #101511; }
   .nav-btn.primary:hover { opacity: 0.88; }
   .nav-btn.finish { background: rgba(8,145,178,0.15); border-color: var(--del-accent); color: var(--del-accent2); }
-  .step-counter { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .step-counter { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
 
   .completion-card { text-align: center; padding: 56px 36px; }
-  .completion-title { font-family: 'IBM Plex Mono', monospace; font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+  .completion-title { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
   .completion-sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 440px; margin: 0 auto 32px; }
-  .completion-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 10px; background: var(--del-accent); color: #fff; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.15s, transform 0.15s; }
+  .completion-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 10px; background: var(--del-accent); color: #101511; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.15s, transform 0.15s; }
   .completion-cta:hover { opacity: 0.88; transform: translateY(-1px); }
   .completion-restart { display: block; margin: 18px auto 0; background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; text-decoration: underline; font-family: inherit; }
   .completion-restart:hover { color: var(--text); }
@@ -152,19 +149,19 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   .learn-sidebar::-webkit-scrollbar { width: 4px; }
   .learn-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
   .sidebar-header { padding: 16px 20px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; background: var(--bg); z-index: 1; }
-  .sidebar-header-label { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .sidebar-header-label { font-family: 'DM Mono', monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
   .sidebar-close-btn { display: none; background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; line-height: 1; padding: 0 2px; }
   .sidebar-close-btn:hover { color: var(--text); }
   .sidebar-body { padding: 10px 0 48px; }
   .sidebar-section { margin-bottom: 2px; }
-  .sidebar-section-label { display: flex; align-items: center; gap: 8px; padding: 12px 20px 6px; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
+  .sidebar-section-label { display: flex; align-items: center; gap: 8px; padding: 12px 20px 6px; font-family: 'DM Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.28); }
   .section-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
   .sidebar-divider { height: 1px; background: var(--border); margin: 10px 0 6px; }
   .course-hdr { display: flex; align-items: center; gap: 8px; padding: 7px 20px; cursor: pointer; transition: background 0.14s; user-select: none; }
   .course-hdr:hover { background: rgba(255,255,255,0.035); }
-  .course-n { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); min-width: 18px; flex-shrink: 0; }
+  .course-n { font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); min-width: 18px; flex-shrink: 0; }
   .course-label { font-size: 12.5px; font-weight: 500; color: var(--text); flex: 1; line-height: 1.3; }
-  .course-soon-badge { font-family: 'IBM Plex Mono', monospace; font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.22); padding: 2px 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+  .course-soon-badge { font-family: 'DM Mono', monospace; font-size: 7.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.22); padding: 2px 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
   .course-chevron { color: var(--muted); font-size: 12px; flex-shrink: 0; transition: transform 0.18s; }
   .sidebar-course.is-open .course-chevron { transform: rotate(90deg); }
   .course-lessons { display: none; padding: 1px 0 4px; border-left: 2px solid var(--border); margin-left: 28px; }
@@ -172,7 +169,7 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   .lesson-row { display: flex; align-items: flex-start; gap: 8px; padding: 4px 16px 4px 12px; cursor: pointer; transition: background 0.12s; border-left: 2px solid transparent; margin-left: -2px; text-decoration: none; }
   .lesson-row:hover:not(.lesson-soon) { background: rgba(255,255,255,0.035); }
   .lesson-row.is-active { background: rgba(255,255,255,0.05); }
-  .lesson-n { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); min-width: 28px; flex-shrink: 0; padding-top: 1px; }
+  .lesson-n { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); min-width: 28px; flex-shrink: 0; padding-top: 1px; }
   .lesson-label { font-size: 11.5px; color: var(--muted); line-height: 1.45; font-weight: 300; }
   .lesson-row.is-active .lesson-label { color: var(--text); font-weight: 400; }
   .lesson-row.lesson-soon { opacity: 0.38; cursor: not-allowed; }
@@ -180,9 +177,9 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
   .sidebar-overlay.is-open { display: block; }
   .learn-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
   .learn-breadcrumb { width: 100%; padding: 13px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-  .breadcrumb-toggle { display: none; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
+  .breadcrumb-toggle { display: none; align-items: center; gap: 7px; background: var(--surface2); border: 1px solid var(--border2); border-radius: 7px; padding: 6px 11px; cursor: pointer; font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600; color: var(--muted); flex-shrink: 0; }
   .breadcrumb-toggle:hover { color: var(--text); }
-  .bc-path { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+  .bc-path { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
   .bc-path a { color: var(--muted); text-decoration: none; }
   .bc-path a:hover { color: var(--text); }
   .bc-sep { opacity: 0.35; }
@@ -235,6 +232,7 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -363,8 +361,8 @@ nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
 </div>
 <div class="modal-overlay" id="usernameModal">
   <div class="modal">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
+    <h2 style="font-family:'DM Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:26px;">Your username will appear on leaderboards and game stats.</p>
     <label for="usernameInput">Username</label>
     <input type="text" id="usernameInput" placeholder="e.g. basshead42" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -464,13 +462,13 @@ function buildEchoWaveform() {
     s += `<rect x="${ox}" y="${r.y}" width="${plotW}" height="${rowH}" fill="rgba(255,255,255,0.02)" rx="4"/>`;
     s += `<line x1="${ox}" y1="${mid}" x2="${ox+plotW}" y2="${mid}" stroke="rgba(255,255,255,0.07)" stroke-width="0.7"/>`;
     s += r.content();
-    s += `<text x="${ox-8}" y="${mid+4}" text-anchor="end" font-size="10" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.40)" font-weight="600">${r.label}</text>`;
+    s += `<text x="${ox-8}" y="${mid+4}" text-anchor="end" font-size="10" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.40)" font-weight="600">${r.label}</text>`;
   });
 
   // Delay time annotation
   const annoY = y2 + rowH + 10;
   s += `<line x1="${ox}" y1="${annoY}" x2="${ox + plotW*0.38}" y2="${annoY}" stroke="rgba(34,211,238,0.45)" stroke-width="1" stroke-dasharray="4,3"/>`;
-  s += `<text x="${ox + plotW*0.19}" y="${annoY + 13}" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.55)">delay time</text>`;
+  s += `<text x="${ox + plotW*0.19}" y="${annoY + 13}" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.55)">delay time</text>`;
 
   s += `</svg>`;
   return s;
@@ -494,14 +492,14 @@ function buildFeedbackDiagram() {
 
   pulses.forEach(p => {
     s += `<rect x="${p.x-12}" y="${cy-p.h}" width="24" height="${p.h*2}" rx="4" fill="${p.col}" opacity="${p.op}"/>`;
-    if (p.label) s += `<text x="${p.x}" y="${cy+p.h+15}" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.35)">${p.label}</text>`;
+    if (p.label) s += `<text x="${p.x}" y="${cy+p.h+15}" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.35)">${p.label}</text>`;
   });
 
   // Feedback arc
   s += `<path d="M ${pulses[1].x} ${cy+65} Q ${(pulses[0].x+pulses[1].x)/2} ${cy+90} ${pulses[0].x} ${cy+65}" fill="none" stroke="rgba(8,145,178,0.55)" stroke-width="1.5" stroke-dasharray="5,3"/>`;
-  s += `<text x="${(pulses[0].x+pulses[1].x)/2}" y="${cy+106}" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(8,145,178,0.65)">feedback loop</text>`;
+  s += `<text x="${(pulses[0].x+pulses[1].x)/2}" y="${cy+106}" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(8,145,178,0.65)">feedback loop</text>`;
 
-  s += `<text x="14" y="18" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.28)" font-weight="600" letter-spacing="0.08em">EACH REPEAT FEEDS BACK — SLIGHTLY QUIETER</text>`;
+  s += `<text x="14" y="18" font-size="9" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.28)" font-weight="600" letter-spacing="0.08em">EACH REPEAT FEEDS BACK — SLIGHTLY QUIETER</text>`;
 
   s += `</svg>`;
   return s;
@@ -518,7 +516,7 @@ function buildTempoSyncDiagram() {
   for (let i = 0; i <= beats; i++) {
     const x = lx + i * beatW;
     s += `<line x1="${x.toFixed(1)}" y1="22" x2="${x.toFixed(1)}" y2="${H-14}" stroke="rgba(255,255,255,0.08)" stroke-width="${i===0||i===beats?1.2:0.6}"/>`;
-    if (i < beats) s += `<text x="${(x+beatW/2).toFixed(1)}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.25)">beat ${i+1}</text>`;
+    if (i < beats) s += `<text x="${(x+beatW/2).toFixed(1)}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.25)">beat ${i+1}</text>`;
   }
 
   const rows = [
@@ -528,7 +526,7 @@ function buildTempoSyncDiagram() {
   ];
 
   rows.forEach(row => {
-    s += `<text x="8" y="${row.ry+4}" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="${row.col}" font-weight="600">${row.label}</text>`;
+    s += `<text x="8" y="${row.ry+4}" font-size="8.5" font-family="'DM Mono',monospace" fill="${row.col}" font-weight="600">${row.label}</text>`;
     s += `<line x1="${lx-6}" y1="${row.ry}" x2="${rx+4}" y2="${row.ry}" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>`;
     // Origin pulse
     s += `<rect x="${lx-8}" y="${row.ry-18}" width="16" height="36" rx="3" fill="rgba(255,255,255,0.75)"/>`;
@@ -551,8 +549,8 @@ function buildTapeCharacterDiagram() {
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
   s += `<line x1="${col+14}" y1="0" x2="${col+14}" y2="${H}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
-  s += `<text x="${(col+14)/2}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(94,106,255,0.80)" font-weight="600">DIGITAL — IDENTICAL REPEATS</text>`;
-  s += `<text x="${col+14+(col)/2}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">TAPE — DARKENS EACH REPEAT</text>`;
+  s += `<text x="${(col+14)/2}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(94,106,255,0.80)" font-weight="600">DIGITAL — IDENTICAL REPEATS</text>`;
+  s += `<text x="${col+14+(col)/2}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">TAPE — DARKENS EACH REPEAT</text>`;
 
   const cy = 88, oxs = [20, 82, 144, 206, 260];
 
@@ -582,8 +580,8 @@ function buildTapeCharacterDiagram() {
     });
   });
 
-  s += `<text x="${(col+14)/2}" y="${H-8}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.22)">full bandwidth preserved</text>`;
-  s += `<text x="${col+14+(col)/2}" y="${H-8}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.22)">high freqs roll off each repeat</text>`;
+  s += `<text x="${(col+14)/2}" y="${H-8}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.22)">full bandwidth preserved</text>`;
+  s += `<text x="${col+14+(col)/2}" y="${H-8}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.22)">high freqs roll off each repeat</text>`;
 
   s += `</svg>`;
   return s;
@@ -594,10 +592,10 @@ function buildPingPongDiagram() {
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
   const rowOff = 52;
-  s += `<text x="10" y="${midY-rowOff-8}" font-size="9" font-family="'IBM Plex Mono',monospace" font-weight="600" fill="rgba(34,211,238,0.80)">LEFT</text>`;
-  s += `<text x="10" y="${midY+rowOff+20}" font-size="9" font-family="'IBM Plex Mono',monospace" font-weight="600" fill="rgba(251,191,36,0.80)">RIGHT</text>`;
+  s += `<text x="10" y="${midY-rowOff-8}" font-size="9" font-family="'DM Mono',monospace" font-weight="600" fill="rgba(34,211,238,0.80)">LEFT</text>`;
+  s += `<text x="10" y="${midY+rowOff+20}" font-size="9" font-family="'DM Mono',monospace" font-weight="600" fill="rgba(214,162,50,0.80)">RIGHT</text>`;
   s += `<line x1="55" y1="${midY}" x2="${W-12}" y2="${midY}" stroke="rgba(255,255,255,0.07)" stroke-width="1" stroke-dasharray="5,4"/>`;
-  s += `<text x="${W/2}" y="${midY+5}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.20)">← alternating L / R →</text>`;
+  s += `<text x="${W/2}" y="${midY+5}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.20)">← alternating L / R →</text>`;
 
   const startX = 75, spacing = 82, count = 6;
   for (let i = 0; i < count; i++) {
@@ -606,9 +604,9 @@ function buildPingPongDiagram() {
     const decay = Math.pow(0.74, i);
     const bh = 28 * decay;
     const cy2 = isLeft ? midY - rowOff : midY + rowOff;
-    const col = isLeft ? 'rgba(34,211,238,0.85)' : 'rgba(251,191,36,0.85)';
+    const col = isLeft ? 'rgba(34,211,238,0.85)' : 'rgba(214,162,50,0.85)';
     s += `<rect x="${x-10}" y="${cy2-bh}" width="20" height="${bh*2}" rx="4" fill="${col}" opacity="${(0.30+decay*0.60).toFixed(2)}"/>`;
-    if (i === 0) s += `<text x="${x}" y="${cy2-bh-9}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.45)">source</text>`;
+    if (i === 0) s += `<text x="${x}" y="${cy2-bh-9}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.45)">source</text>`;
   }
 
   s += `</svg>`;
@@ -620,8 +618,8 @@ function buildModulationDiagram() {
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
   s += `<line x1="${col2+4}" y1="0" x2="${col2+4}" y2="${H}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
-  s += `<text x="${col2/2+4}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.35)" font-weight="600">NO MODULATION</text>`;
-  s += `<text x="${col2+4+(col2)/2}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">WITH LFO MODULATION</text>`;
+  s += `<text x="${col2/2+4}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.35)" font-weight="600">NO MODULATION</text>`;
+  s += `<text x="${col2+4+(col2)/2}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">WITH LFO MODULATION</text>`;
 
   const cy3 = 82, oxs2 = [16, 76, 136, 196, 248];
   const jitters = [0, 11, -9, 14, -6];
@@ -649,7 +647,7 @@ function buildModulationDiagram() {
     lp += ` L ${x.toFixed(1)} ${y.toFixed(1)}`;
   }
   s += `<path d="${lp}" fill="none" stroke="rgba(8,145,178,0.55)" stroke-width="1.2"/>`;
-  s += `<text x="${col2+12}" y="${H-8}" font-size="8" font-family="'IBM Plex Mono',monospace" fill="rgba(8,145,178,0.55)">LFO modulating delay time</text>`;
+  s += `<text x="${col2+12}" y="${H-8}" font-size="8" font-family="'DM Mono',monospace" fill="rgba(8,145,178,0.55)">LFO modulating delay time</text>`;
 
   s += `</svg>`;
   return s;
@@ -660,28 +658,28 @@ function buildHaasDiagram() {
   let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
 
   s += `<line x1="${col3+4}" y1="0" x2="${col3+4}" y2="${H}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
-  s += `<text x="${col3/2+2}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.35)" font-weight="600">MONO</text>`;
-  s += `<text x="${col3+4+col3/2}" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">HAAS (5–25 ms)</text>`;
+  s += `<text x="${col3/2+2}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.35)" font-weight="600">MONO</text>`;
+  s += `<text x="${col3+4+col3/2}" y="16" text-anchor="middle" font-size="9" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.85)" font-weight="600">HAAS (5–25 ms)</text>`;
 
   const cy4 = 88;
   // Mono: single centered bar
   s += `<rect x="${col3/2-14}" y="${cy4-44}" width="28" height="88" rx="5" fill="rgba(255,255,255,0.45)" opacity="0.65"/>`;
-  s += `<text x="${col3/2+2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(255,255,255,0.25)">narrow — no width</text>`;
+  s += `<text x="${col3/2+2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(255,255,255,0.25)">narrow — no width</text>`;
 
   // Haas: L + slightly delayed R
   const lx2 = col3 + 4 + 52, rx2 = col3 + 4 + 198;
   s += `<rect x="${lx2-14}" y="${cy4-44}" width="28" height="88" rx="5" fill="rgba(34,211,238,0.85)" opacity="0.80"/>`;
-  s += `<text x="${lx2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.55)">L — source</text>`;
+  s += `<text x="${lx2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.55)">L — source</text>`;
 
   s += `<rect x="${rx2-14}" y="${cy4-35}" width="28" height="70" rx="5" fill="rgba(8,145,178,0.75)" opacity="0.62"/>`;
-  s += `<text x="${rx2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(8,145,178,0.65)">R +15 ms</text>`;
+  s += `<text x="${rx2}" y="${cy4+62}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(8,145,178,0.65)">R +15 ms</text>`;
 
   // Width arrow
   const arrowY = cy4 - 58;
   s += `<line x1="${lx2+15}" y1="${arrowY}" x2="${rx2-15}" y2="${arrowY}" stroke="rgba(34,211,238,0.40)" stroke-width="1"/>`;
   s += `<polygon points="${lx2+8},${arrowY-4} ${lx2+16},${arrowY} ${lx2+8},${arrowY+4}" fill="rgba(34,211,238,0.45)"/>`;
   s += `<polygon points="${rx2-8},${arrowY-4} ${rx2-16},${arrowY} ${rx2-8},${arrowY+4}" fill="rgba(34,211,238,0.45)"/>`;
-  s += `<text x="${(lx2+rx2)/2}" y="${arrowY-8}" text-anchor="middle" font-size="8.5" font-family="'IBM Plex Mono',monospace" fill="rgba(34,211,238,0.55)">perceived stereo width</text>`;
+  s += `<text x="${(lx2+rx2)/2}" y="${arrowY-8}" text-anchor="middle" font-size="8.5" font-family="'DM Mono',monospace" fill="rgba(34,211,238,0.55)">perceived stereo width</text>`;
 
   s += `</svg>`;
   return s;

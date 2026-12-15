@@ -9,40 +9,37 @@
 <title>EQ Ear Training — Learn How EQ Works | SonicSandbox</title>
 <meta name="description" content="Learn how EQ works — frequency ranges, parametric EQ, shelves, high-pass filters, and Q explained with interactive examples. Free ear training for producers and engineers.">
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   /* ── Base reset & theme ─────────────────────────────────── */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent: #5b6aff; --eq-accent2: #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent: #e3a83f; --eq-accent2: #efc06a;
     --comp-accent: #e8865a; --comp-accent2: #f0a882;
-    --rev-accent: #5b3fd4; --rev-accent2: #8b6fff;
-    --dist-accent: #d44a2a; --dist-accent2: #f07050;
-    --fq-accent: #00d4ff; --fq-accent2: #60e8ff;
-    --fh-accent: #00e5cc; --fh-accent2: #50f0d8;
-    --pan-accent: #7c5cfc; --pan-accent2: #a58aff;
-    --qc-accent: #2dd4a0; --qc-accent2: #5eefc0;
-    --delay-accent: #f97316; --delay-accent2: #fb923c;
-    --ll-accent: #f0b429; --ll-accent2: #ffd166;
-    --qeq-accent: #818cf8; --qeq-accent2: #a5b4fc;
-    --sca-accent: #39d353; --sca-accent2: #7ce88f;
+    --rev-accent: #9a6fa8; --rev-accent2: #bf9bcb;
+    --dist-accent: #cf5a3c; --dist-accent2: #e8826a;
+    --fq-accent: #4fa3a5; --fq-accent2: #7fc6c4;
+    --fh-accent: #5bab94; --fh-accent2: #8acbb5;
+    --pan-accent: #8f7fc0; --pan-accent2: #b4a8dc;
+    --qc-accent: #7fae7a; --qc-accent2: #a6cb9f;
+    --delay-accent: #d9823b; --delay-accent2: #eaa266;
+    --ll-accent: #d6a232; --ll-accent2: #e9c26b;
+    --qeq-accent: #7c8fb0; --qeq-accent2: #a3b3cd;
+    --sca-accent: #8aa64a; --sca-accent2: #adc672;
     --sidebar-w: 264px;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column;
@@ -91,7 +88,7 @@
     position: sticky; top: 0; background: var(--bg); z-index: 1;
   }
   .sidebar-header-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9.5px; font-weight: 600;
     letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--muted);
@@ -112,7 +109,7 @@
   .sidebar-section-label {
     display: flex; align-items: center; gap: 8px;
     padding: 12px 20px 6px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9px; font-weight: 600;
     letter-spacing: 0.2em; text-transform: uppercase;
     color: rgba(255,255,255,0.28);
@@ -136,9 +133,9 @@
     user-select: none;
   }
   .course-hdr:hover { background: rgba(255,255,255,0.035); }
-  .course-hdr.is-active { background: rgba(91,106,255,0.07); }
+  .course-hdr.is-active { background: rgba(227,168,63,0.07); }
   .course-n {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     color: var(--muted); min-width: 18px; flex-shrink: 0;
   }
@@ -147,7 +144,7 @@
     color: var(--text); flex: 1; line-height: 1.3;
   }
   .course-soon-badge {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 7.5px; font-weight: 600;
     letter-spacing: 0.1em; text-transform: uppercase;
     background: rgba(255,255,255,0.04);
@@ -161,7 +158,7 @@
     font-weight: 400; line-height: 1;
     flex-shrink: 0;
     transition: transform 0.18s;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
   .sidebar-course.is-open .course-chevron { transform: rotate(90deg); }
 
@@ -186,10 +183,10 @@
   .lesson-row:hover:not(.lesson-soon) { background: rgba(255,255,255,0.035); }
   .lesson-row.is-active {
     border-left-color: var(--eq-accent);
-    background: rgba(91,106,255,0.08);
+    background: rgba(227,168,63,0.08);
   }
   .lesson-n {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 9px; color: var(--muted);
     min-width: 28px; flex-shrink: 0;
     padding-top: 1px;
@@ -235,14 +232,14 @@
     border-radius: 7px;
     padding: 6px 11px;
     cursor: pointer;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600; color: var(--muted);
     flex-shrink: 0;
     transition: color 0.14s, border-color 0.14s;
   }
   .breadcrumb-toggle:hover { color: var(--text); border-color: var(--border2); }
   .bc-path {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; color: var(--muted);
     letter-spacing: 0.04em;
     display: flex; align-items: center; gap: 6px;
@@ -264,10 +261,10 @@
     transition: background 0.2s, transform 0.2s;
     cursor: pointer;
   }
-  .progress-dot.done   { background: rgba(91,106,255,0.45); }
+  .progress-dot.done   { background: rgba(227,168,63,0.45); }
   .progress-dot.active { background: var(--eq-accent2); transform: scale(1.3); }
   .progress-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--muted); margin-left: auto;
@@ -287,11 +284,11 @@
   }
   .step-card::before {
     content: ''; position: absolute; inset: 0; border-radius: 20px;
-    background: radial-gradient(ellipse at top left, rgba(91,106,255,0.09), transparent 60%);
+    background: radial-gradient(ellipse at top left, rgba(227,168,63,0.09), transparent 60%);
     pointer-events: none;
   }
   .step-number {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--eq-accent); margin-bottom: 12px;
@@ -301,7 +298,7 @@
     content: ''; flex: 1; height: 1px; background: var(--border);
   }
   .step-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(20px, 3vw, 28px);
     font-weight: 600; letter-spacing: -0.02em;
     color: var(--text); margin-bottom: 18px; line-height: 1.25;
@@ -320,7 +317,7 @@
     margin-bottom: 24px;
   }
   .spectrum-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 12px;
@@ -329,14 +326,14 @@
 
   /* ── Key points ─────────────────────────────────────────── */
   .key-points {
-    background: rgba(91,106,255,0.05);
-    border: 1px solid rgba(91,106,255,0.14);
+    background: rgba(227,168,63,0.05);
+    border: 1px solid rgba(227,168,63,0.14);
     border-radius: 12px; padding: 18px 20px;
     margin-bottom: 24px;
     display: flex; flex-direction: column; gap: 10px;
   }
   .key-points-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--eq-accent); margin-bottom: 4px;
@@ -347,7 +344,7 @@
   }
   .key-point::before {
     content: '→'; color: var(--eq-accent2);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 12px; margin-top: 1px; flex-shrink: 0;
   }
   .key-point strong { color: var(--text); font-weight: 500; }
@@ -361,7 +358,7 @@
   }
   .audio-demo-info { flex: 1; min-width: 200px; }
   .audio-demo-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 4px;
@@ -376,7 +373,7 @@
   }
   .play-btn:hover { transform: scale(1.08); opacity: 0.9; }
   .play-btn svg { pointer-events: none; }
-  .play-btn.playing { background: rgba(91,106,255,0.3); border: 1.5px solid var(--eq-accent); }
+  .play-btn.playing { background: rgba(227,168,63,0.3); border: 1.5px solid var(--eq-accent); }
   .vol-wrap { display: flex; align-items: center; gap: 8px; }
   .vol-icon { color: var(--muted); font-size: 14px; }
   input[type=range].vol-slider {
@@ -398,27 +395,27 @@
     display: flex; align-items: center; gap: 8px;
     padding: 11px 22px; border-radius: 10px;
     border: 1px solid var(--border2); background: var(--surface2);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 13px; font-weight: 600; color: var(--muted);
     cursor: pointer; transition: border-color 0.15s, color 0.15s, transform 0.15s;
     text-decoration: none;
   }
   .nav-btn:hover { border-color: var(--border2); color: var(--text); transform: translateY(-1px); }
   .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
-  .nav-btn.primary { background: var(--eq-accent); border-color: var(--eq-accent); color: #fff; }
+  .nav-btn.primary { background: var(--eq-accent); border-color: var(--eq-accent); color: #101511; }
   .nav-btn.primary:hover { opacity: 0.88; }
   .nav-btn.finish {
-    background: rgba(91,106,255,0.15); border-color: var(--eq-accent); color: var(--eq-accent2);
+    background: rgba(227,168,63,0.15); border-color: var(--eq-accent); color: var(--eq-accent2);
   }
   .step-counter {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 12px; color: var(--muted);
   }
 
   /* ── Completion card ────────────────────────────────────── */
   .completion-card { text-align: center; padding: 56px 36px; }
   .completion-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 12px;
   }
   .completion-sub {
@@ -428,8 +425,8 @@
   .completion-cta {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 28px; border-radius: 10px;
-    background: var(--eq-accent); color: #fff;
-    font-family: 'IBM Plex Mono', monospace;
+    background: var(--eq-accent); color: #101511;
+    font-family: 'DM Mono', monospace;
     font-size: 14px; font-weight: 600; text-decoration: none;
     transition: opacity 0.15s, transform 0.15s;
   }
@@ -504,6 +501,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -658,8 +656,8 @@
 <!-- Username setup modal -->
 <div class="modal-overlay" id="usernameModal">
   <div class="modal">
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
-    <h2 style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
+    <div style="font-family:'DM Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:8px;">Welcome</div>
+    <h2 style="font-family:'DM Mono',monospace;font-size:20px;font-weight:600;margin-bottom:10px;">Choose a username</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:26px;">Your username will appear on leaderboards and game stats. You can change it later.</p>
     <label for="usernameInput">Username</label>
     <input type="text" id="usernameInput" placeholder="e.g. basshead42" maxlength="20"
@@ -822,7 +820,7 @@ document.addEventListener('ss:authchange', async e => {
 
 const AE_COURSES = [
   {
-    num: 1, id: 'eq', label: 'EQ', url: '/learn/', current: true, accent: '#5b6aff',
+    num: 1, id: 'eq', label: 'EQ', url: '/learn/', current: true, accent: '#e3a83f',
     lessons: [
       'What is EQ?', 'The Frequency Spectrum', 'Sub Bass — 20 to 60 Hz',
       'Bass — 60 to 250 Hz', 'Low Mids — 250 to 500 Hz', 'Midrange — 500 Hz to 2 kHz',
@@ -848,7 +846,7 @@ const AE_COURSES = [
     ]
   },
   {
-    num: 4, id: 'saturation', label: 'Saturation', url: '/learn/saturation/', accent: '#fbbf24',
+    num: 4, id: 'saturation', label: 'Saturation', url: '/learn/saturation/', accent: '#d6a232',
     lessons: [
       'What is Saturation?', 'Even vs Odd Harmonics', 'Soft vs Hard Clipping',
       'Drive', 'Tape Saturation', 'Tube Saturation',
@@ -864,7 +862,7 @@ const AE_COURSES = [
     ]
   },
   {
-    num: 6, id: 'delay', label: 'Delay', url: '/learn/delay/', accent: '#f97316',
+    num: 6, id: 'delay', label: 'Delay', url: '/learn/delay/', accent: '#d9823b',
     lessons: [
       'What is Delay?', 'Feedback & Repeats', 'Delay Time & Tempo Sync',
       'Tape Delay', 'Analog Delay', 'Digital Delay & Ping-Pong',
@@ -898,7 +896,7 @@ const AE_COURSES = [
     ]
   },
   {
-    num: 10, id: 'limiting', label: 'Limiting', url: '/learn/limiting/', accent: '#fda4af',
+    num: 10, id: 'limiting', label: 'Limiting', url: '/learn/limiting/', accent: '#e9a0a6',
     lessons: [
       'What is a Limiter?', 'Ceiling, Threshold & Input Gain',
       'Brickwall vs Dynamics Limiters', 'Release Time & Artifacts',
@@ -910,42 +908,42 @@ const AE_COURSES = [
 const MT_COURSES = [
   {
     num: 1, id: 'notes', label: 'Notes & The Piano', url: '/learn/music-theory/notes/',
-    accent: '#3ecf8e',
+    accent: '#8fbf7f',
     lessons: ['The 12 Notes', 'Sharps, Flats & Enharmonics', 'The Piano Keyboard', 'Octaves & Pitch Registers'],
   },
   {
     num: 2, id: 'intervals', label: 'Intervals', url: '/learn/music-theory/intervals/',
-    accent: '#60e8ff',
+    accent: '#7fc6c4',
     lessons: ['Half Steps & Whole Steps', 'Naming Intervals', 'Perfect Intervals', 'Major & Minor Intervals', 'Augmented & Diminished'],
   },
   {
     num: 3, id: 'scales', label: 'Scales', url: '/learn/music-theory/scales/',
-    accent: '#fbbf24',
+    accent: '#d6a232',
     lessons: ['The Major Scale', 'Natural Minor Scale', 'Harmonic & Melodic Minor', 'Pentatonic Scales', 'The Blues Scale', 'Modes'],
   },
   {
     num: 4, id: 'chords', label: 'Chords & Triads', url: '/learn/music-theory/chords/',
-    accent: '#f97316',
+    accent: '#d9823b',
     lessons: ['What is a Chord?', 'Major & Minor Triads', 'Diminished & Augmented', 'Seventh Chords', 'Extended Chords', 'Voicings & Inversions'],
   },
   {
     num: 5, id: 'keys', label: 'Keys & Circle of Fifths', url: '/learn/music-theory/keys/',
-    accent: '#c084fc',
+    accent: '#9a7fc0',
     lessons: ['Key Signatures', 'The Circle of Fifths', 'Relative Major & Minor', 'Parallel Keys'],
   },
   {
     num: 6, id: 'progressions', label: 'Chord Progressions', url: '/learn/music-theory/progressions/',
-    accent: '#fb7185',
+    accent: '#d9707a',
     lessons: ['Roman Numeral Analysis', 'Diatonic Chords', 'Common Progressions', 'Functional Harmony', 'Modal Interchange'],
   },
   {
     num: 7, id: 'rhythm', label: 'Rhythm & Meter', url: '/learn/music-theory/rhythm/',
-    accent: '#a3e635',
+    accent: '#9ab04a',
     lessons: ['Note Values', 'Time Signatures', 'Ties & Dots', 'Syncopation', 'Feel & Groove'],
   },
   {
     num: 8, id: 'notation', label: 'Staff Notation', url: '/learn/music-theory/notation/',
-    accent: '#e879f9',
+    accent: '#b77bb5',
     lessons: ['The Staff & Clefs', 'Treble Clef Notes', 'Bass Clef Notes', 'Ledger Lines', 'Note Values & Rests', 'Time Signatures & Bar Lines'],
   },
 ];
@@ -963,7 +961,7 @@ function buildSidebar() {
   body.innerHTML = `
     <div class="sidebar-section">
       <div class="sidebar-section-label">
-        <div class="section-dot" style="background:#5b6aff;"></div>
+        <div class="section-dot" style="background:#e3a83f;"></div>
         Audio Engineering
       </div>
       ${aeHTML}
@@ -971,7 +969,7 @@ function buildSidebar() {
     <div class="sidebar-divider"></div>
     <div class="sidebar-section">
       <div class="sidebar-section-label">
-        <div class="section-dot" style="background:#3ecf8e;"></div>
+        <div class="section-dot" style="background:#8fbf7f;"></div>
         Music Theory
       </div>
       ${mtHTML}
@@ -1289,11 +1287,11 @@ const steps = [
 // ─────────────────────────────────────────────────────────────
 
 const BANDS = [
-  { label: "Sub",     range: "20–60",   x1: 0,     x2: 15.90, color: "#5b6aff" },
-  { label: "Bass",    range: "60–250",  x1: 15.90, x2: 36.56, color: "#818cf8" },
-  { label: "Low Mid", range: "250–500", x1: 36.56, x2: 46.60, color: "#7c5cfc" },
-  { label: "Mid",     range: "500–2k",  x1: 46.60, x2: 66.67, color: "#8892ff" },
-  { label: "Hi Mid",  range: "2–6k",    x1: 66.67, x2: 82.57, color: "#a5b4fc" },
+  { label: "Sub",     range: "20–60",   x1: 0,     x2: 15.90, color: "#e3a83f" },
+  { label: "Bass",    range: "60–250",  x1: 15.90, x2: 36.56, color: "#7c8fb0" },
+  { label: "Low Mid", range: "250–500", x1: 36.56, x2: 46.60, color: "#8f7fc0" },
+  { label: "Mid",     range: "500–2k",  x1: 46.60, x2: 66.67, color: "#efc06a" },
+  { label: "Hi Mid",  range: "2–6k",    x1: 66.67, x2: 82.57, color: "#a3b3cd" },
   { label: "Hi",      range: "6–20k",   x1: 82.57, x2: 100,   color: "#c7d2fe" },
 ];
 
@@ -1315,7 +1313,7 @@ function buildReferenceChartSVG() {
     const conn  = `<line x1="${x1.toFixed(1)}" y1="${ty+3}" x2="${x1.toFixed(1)}" y2="${(BY-1).toFixed(1)}" stroke="${col}" stroke-width="0.4" stroke-dasharray="2,2" opacity="0.2"/>`;
     const hline = lineEnd > lineStart + 4
       ? `<line x1="${lineStart.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${lineEnd.toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${col}" stroke-width="0.85" opacity="0.65"/>` : '';
-    const label = `<text x="${x1.toFixed(1)}" y="${ty}" font-family="IBM Plex Mono,monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="${col}" opacity="0.9">${text}</text>`;
+    const label = `<text x="${x1.toFixed(1)}" y="${ty}" font-family="DM Mono,monospace" font-size="9.5" font-weight="600" letter-spacing="0.08em" fill="${col}" opacity="0.9">${text}</text>`;
     return conn + hline + label;
   }
 
@@ -1326,22 +1324,22 @@ function buildReferenceChartSVG() {
     const lineY = ty - 3;
     return [
       lx2 > x1 + 4 ? `<line x1="${x1.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${col}" stroke-width="0.85" opacity="0.55"/>` : '',
-      `<text x="${xc.toFixed(1)}" y="${ty}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" letter-spacing="0.1em" fill="${col}" opacity="0.82">${text}</text>`,
+      `<text x="${xc.toFixed(1)}" y="${ty}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" font-weight="600" letter-spacing="0.1em" fill="${col}" opacity="0.82">${text}</text>`,
       rx1 < x2 - 4 ? `<line x1="${rx1.toFixed(1)}" y1="${lineY.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${lineY.toFixed(1)}" stroke="${col}" stroke-width="0.85" opacity="0.55"/>` : '',
     ].join('');
   }
 
   const aboveSpans = [
-    ['PRESENCE', 2000, 10000, 11, '#a5b4fc', 72],
+    ['PRESENCE', 2000, 10000, 11, '#a3b3cd', 72],
     ['BOOMY',    62,   250,   23, '#9ca3af', 50],
     ['HARSH',    2500, 5500,  23, '#9ca3af', 46],
     ['AIR',      10000,16000, 23, '#dbeafe', 26],
     ['MUDDY',    200,  500,   35, '#9ca3af', 50],
     ['SIBILANT', 3500, 8000,  35, '#9ca3af', 65],
-    ['WARM',     150,  450,   47, '#8892ff', 44],
+    ['WARM',     150,  450,   47, '#efc06a', 44],
     ['NASAL',    800,  1500,  47, '#9ca3af', 48],
     ['BRIGHT',   6000, 12000, 47, '#c7d2fe', 54],
-    ['BASS',     62,   200,   59, '#818cf8', 37],
+    ['BASS',     62,   200,   59, '#7c8fb0', 37],
     ['BOXY',     300,  700,   59, '#9ca3af', 40],
     ['EDGY',     3000, 7000,  59, '#9ca3af', 36],
   ];
@@ -1354,7 +1352,7 @@ function buildReferenceChartSVG() {
   const tickSVG = ticks.map(t => {
     const x = xp(t.hz).toFixed(1);
     return `<line x1="${x}" y1="${BY+BH}" x2="${x}" y2="${BY+BH+6}" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-            <text x="${x}" y="${BY+BH+17}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(255,255,255,0.4)">${t.l}</text>`;
+            <text x="${x}" y="${BY+BH+17}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="rgba(255,255,255,0.4)">${t.l}</text>`;
   }).join('');
   const sepSVG = ticks.map(t => {
     const x = xp(t.hz).toFixed(1);
@@ -1365,7 +1363,7 @@ function buildReferenceChartSVG() {
     ['MIDS', 1000], ['HI MIDS', 3464], ['HIGHS', 10954],
   ].map(([t, hz]) => {
     const x = xp(hz).toFixed(1);
-    return `<text x="${x}" y="${BY+BH+31}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="7.5" letter-spacing="0.1em" fill="rgba(255,255,255,0.2)">${t}</text>`;
+    return `<text x="${x}" y="${BY+BH+31}" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" letter-spacing="0.1em" fill="rgba(255,255,255,0.2)">${t}</text>`;
   }).join('');
 
   const B1 = BY + BH + 48, B2 = B1 + 14, B3 = B2 + 14;
@@ -1385,7 +1383,7 @@ function buildReferenceChartSVG() {
         <stop offset="18%"  stop-color="#3730a3"/>
         <stop offset="40%"  stop-color="#4f46e5"/>
         <stop offset="62%"  stop-color="#6366f1"/>
-        <stop offset="80%"  stop-color="#818cf8"/>
+        <stop offset="80%"  stop-color="#7c8fb0"/>
         <stop offset="100%" stop-color="#bfdbfe"/>
       </linearGradient>
     </defs>
@@ -1430,7 +1428,7 @@ function buildSpectrumSVG(step) {
     const px = (freqToPercent(f) / 100) * w;
     const txt = f >= 1000 ? (f / 1000) + 'k' : f;
     labelEls += `<line x1="${px}" y1="${barY + barH}" x2="${px}" y2="${barY + barH + 5}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-      <text x="${px}" y="${barY + barH + 14}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="8" fill="rgba(255,255,255,0.3)">${txt}</text>`;
+      <text x="${px}" y="${barY + barH + 14}" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="rgba(255,255,255,0.3)">${txt}</text>`;
   });
 
   let separators = '';
@@ -1449,7 +1447,7 @@ function buildSpectrumSVG(step) {
       const hlMin = Math.log10(hzMin), hlMax = Math.log10(hzMax);
       return bMax >= hlMin && bMin <= hlMax;
     })());
-    bandNames += `<text x="${cx}" y="${barY + barH/2 + 4}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="${b.color}" fill-opacity="${isHighlighted ? 0.9 : 0.3}">${b.label}</text>`;
+    bandNames += `<text x="${cx}" y="${barY + barH/2 + 4}" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" font-weight="600" fill="${b.color}" fill-opacity="${isHighlighted ? 0.9 : 0.3}">${b.label}</text>`;
   });
 
   return `<svg class="spectrum-svg" viewBox="0 0 ${w} ${h + 10}" xmlns="http://www.w3.org/2000/svg">
@@ -1749,7 +1747,7 @@ function showCompletion() {
   card.innerHTML = `
     <div class="completion-card">
       <svg width="56" height="56" viewBox="0 0 56 56" fill="none" style="display:block;margin:0 auto 20px;">
-        <circle cx="28" cy="28" r="25" stroke="var(--eq-accent)" stroke-width="1.5" fill="rgba(91,106,255,0.08)"/>
+        <circle cx="28" cy="28" r="25" stroke="var(--eq-accent)" stroke-width="1.5" fill="rgba(227,168,63,0.08)"/>
         <polyline points="17,28 25,36 39,19" stroke="var(--eq-accent2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <div class="completion-title">EQ Module Complete!</div>

@@ -1,13 +1,13 @@
 // ── Compressor Service Worker ─────────────────────────────────────────────────
 // Bump CACHE_NAME whenever you deploy an updated version of the app.
 // This forces old caches to be cleared and the new files to be fetched.
-const CACHE_NAME = 'compressor-v2';
+const CACHE_NAME = 'compressor-v3';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap'
+  '/theme.css'
 ];
 
 // ── Install: cache all core assets ───────────────────────────────────────────

@@ -1,11 +1,11 @@
 // ── Delay Master Service Worker ───────────────────────────────────────────────
-const CACHE_NAME = 'delay-master-v2';
+const CACHE_NAME = 'delay-master-v3';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap'
+  '/theme.css'
 ];
 
 self.addEventListener('install', event => {

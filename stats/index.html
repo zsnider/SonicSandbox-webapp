@@ -10,46 +10,43 @@
 
 <title>My Stats — SonicSandbox</title>
   <link rel="stylesheet" href="/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
   /* ── Critical fallback (duplicates style.css; ensures dark theme
      even when /style.css fails to load, e.g. file:// preview) ── */
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --bg:      #0a0b0d;
-    --surface: #13151a;
-    --surface2:#1a1d24;
-    --surface3:#21252f;
+    --bg:      #101511;
+    --surface: #161d18;
+    --surface2:#1e2720;
+    --surface3:#26302a;
     --border:  rgba(255,255,255,0.08);
     --border2: rgba(255,255,255,0.14);
-    --text:    #dde2ee;
-    --muted:   #6b7280;
-    --accent:  #5b6aff;
-    --accent2: #8892ff;
-    --green: #3ecf8e; --amber: #f59e0b; --red: #f45b69;
-    --eq-accent:    #5b6aff;  --eq-accent2:    #8892ff;
+    --text:    #ece6d3;
+    --muted:   #8f998b;
+    --accent:  #e3a83f;
+    --accent2: #efc06a;
+    --green: #8fbf7f; --amber: #f59e0b; --red: #e07b62;
+    --eq-accent:    #e3a83f;  --eq-accent2:    #efc06a;
     --comp-accent:  #e8865a;  --comp-accent2:  #f0a882;
-    --rev-accent:   #5b3fd4;  --rev-accent2:   #8b6fff;
-    --dist-accent:  #d44a2a;  --dist-accent2:  #f07050;
-    --fq-accent:    #00d4ff;  --fq-accent2:    #60e8ff;
-    --fh-accent:    #00e5cc;  --fh-accent2:    #50f0d8;
-    --pan-accent:   #7c5cfc;  --pan-accent2:   #a58aff;
-    --qc-accent:    #2dd4a0;  --qc-accent2:    #5eefc0;
-    --delay-accent: #f97316;  --delay-accent2: #fb923c;
-    --ll-accent:    #f0b429;  --ll-accent2:    #ffd166;
-    --qeq-accent:   #818cf8;  --qeq-accent2:   #a5b4fc;
-    --sca-accent:   #39d353;  --sca-accent2:   #7ce88f;
+    --rev-accent:   #9a6fa8;  --rev-accent2:   #bf9bcb;
+    --dist-accent:  #cf5a3c;  --dist-accent2:  #e8826a;
+    --fq-accent:    #4fa3a5;  --fq-accent2:    #7fc6c4;
+    --fh-accent:    #5bab94;  --fh-accent2:    #8acbb5;
+    --pan-accent:   #8f7fc0;  --pan-accent2:   #b4a8dc;
+    --qc-accent:    #7fae7a;  --qc-accent2:    #a6cb9f;
+    --delay-accent: #d9823b;  --delay-accent2: #eaa266;
+    --ll-accent:    #d6a232;  --ll-accent2:    #e9c26b;
+    --qeq-accent:   #7c8fb0;  --qeq-accent2:   #a3b3cd;
+    --sca-accent:   #8aa64a;  --sca-accent2:   #adc672;
     --mt-chord-accent:  #f472b6;  --mt-chord-accent2:  #f9a8d4;
-    --mt-int-accent:    #fb923c;  --mt-int-accent2:    #fdba74;
+    --mt-int-accent:    #eaa266;  --mt-int-accent2:    #eebb8a;
     --mt-prog-accent:   #a78bfa;  --mt-prog-accent2:   #c4b5fd;
-    --mt-sq-accent:     #34d399;  --mt-sq-accent2:     #6ee7b7;
-    --mt-ss-accent:     #fbbf24;  --mt-ss-accent2:     #fcd34d;
+    --mt-sq-accent:     #34d399;  --mt-sq-accent2:     #9fcfb4;
+    --mt-ss-accent:     #d6a232;  --mt-ss-accent2:     #fcd34d;
     --mt-staff-accent:  #60a5fa;  --mt-staff-accent2:  #93c5fd;
   }
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     background: var(--bg); color: var(--text);
     min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
@@ -68,7 +65,7 @@
     cursor: pointer; font-family: inherit;
     transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
-  .reset-btn:hover { color: var(--red); border-color: var(--red); background: rgba(244,91,105,0.07); }
+  .reset-btn:hover { color: var(--red); border-color: var(--red); background: rgba(224,123,98,0.07); }
   .reset-btn:disabled { opacity: 0.4; cursor: default; }
 
   /* ── Page layout ─────────────────────────────────────── */
@@ -84,7 +81,7 @@
     margin-bottom: 0;
   }
   .page-header h1 {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: clamp(22px, 3vw, 34px);
     font-weight: 600; letter-spacing: -0.02em;
     margin-bottom: 6px;
@@ -104,7 +101,7 @@
     border-radius: 14px; padding: 20px 18px;
   }
   .summary-tile .val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 28px; font-weight: 600;
     color: var(--accent2); margin-bottom: 4px;
   }
@@ -115,7 +112,7 @@
 
   /* ── Section label ───────────────────────────────────── */
   .section-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600;
     letter-spacing: 0.16em; text-transform: uppercase;
     color: var(--muted); margin-bottom: 14px;
@@ -138,12 +135,12 @@
     justify-content: space-between; margin-bottom: 16px;
   }
   .game-name {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 14px; font-weight: 600; color: var(--text);
   }
   .game-rounds {
     font-size: 12px; color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
 
   .stat-row {
@@ -151,7 +148,7 @@
   }
   .stat-item { flex: 1; }
   .stat-item .val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 20px; font-weight: 600; color: var(--text);
   }
   .stat-item .lbl {
@@ -175,12 +172,12 @@
     margin-bottom: 20px;
   }
   .chart-title {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 13px; font-weight: 600; color: var(--text);
   }
   .chart-meta {
     font-size: 11px; color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
   .chart-wrap { position: relative; height: 240px; }
 
@@ -193,7 +190,7 @@
   .mini-chart-label {
     font-size: 10px; color: var(--muted); letter-spacing: 0.06em;
     text-transform: uppercase;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
   }
 
   /* ── Training plan ───────────────────────────────────── */
@@ -212,11 +209,11 @@
     transition: border-color 0.18s;
   }
   .plan-card:hover { border-color: var(--border2); }
-  .plan-card.priority-1 { border-color: rgba(91,106,255,0.35); }
-  .plan-card.priority-1:hover { border-color: rgba(91,106,255,0.6); }
+  .plan-card.priority-1 { border-color: rgba(227,168,63,0.35); }
+  .plan-card.priority-1:hover { border-color: rgba(227,168,63,0.6); }
 
   .plan-rank {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 10px; font-weight: 600;
     letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--muted);
@@ -224,7 +221,7 @@
   .plan-card.priority-1 .plan-rank { color: var(--accent2); }
 
   .plan-game-name {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 15px; font-weight: 600; color: var(--text);
     line-height: 1.2;
   }
@@ -237,18 +234,18 @@
   }
   .plan-reason span {
     display: inline-block;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600;
     padding: 1px 7px; border-radius: 20px; margin-right: 5px;
   }
-  .plan-reason span.tag-accuracy  { background: rgba(244,91,105,0.12); color: var(--red);   border: 1px solid rgba(244,91,105,0.25); }
+  .plan-reason span.tag-accuracy  { background: rgba(224,123,98,0.12); color: var(--red);   border: 1px solid rgba(224,123,98,0.25); }
   .plan-reason span.tag-stale     { background: rgba(245,158,11,0.12); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
-  .plan-reason span.tag-unplayed  { background: rgba(91,106,255,0.12); color: var(--accent2); border: 1px solid rgba(91,106,255,0.25); }
-  .plan-reason span.tag-good      { background: rgba(62,207,142,0.1);  color: var(--green); border: 1px solid rgba(62,207,142,0.25); }
+  .plan-reason span.tag-unplayed  { background: rgba(227,168,63,0.12); color: var(--accent2); border: 1px solid rgba(227,168,63,0.25); }
+  .plan-reason span.tag-good      { background: rgba(143,191,127,0.1);  color: var(--green); border: 1px solid rgba(143,191,127,0.25); }
 
   .plan-link {
     display: inline-flex; align-items: center;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600; color: var(--accent2);
     text-decoration: none; letter-spacing: 0.04em;
     margin-top: 4px; transition: opacity 0.15s;
@@ -266,8 +263,8 @@
   }
   .activity-row:hover { border-color: var(--border2); }
   .activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .activity-game { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent2); flex: 1; }
-  .activity-score { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); }
+  .activity-game { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--accent2); flex: 1; }
+  .activity-score { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); }
   .activity-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
 
   /* ── Settings card ──────────────────────────────────── */
@@ -284,14 +281,14 @@
     border-top: 1px solid var(--border);
   }
   .settings-card .setting-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 13px; font-weight: 600; color: var(--text); flex: 1; min-width: 160px;
   }
   .settings-card .setting-desc {
     font-size: 12px; color: var(--muted); flex: 2; min-width: 200px;
   }
   .toggle-wrap { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-  .toggle-lbl { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+  .toggle-lbl { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
   .toggle-lbl.active { color: var(--accent2); }
   .toggle-switch { position: relative; width: 40px; height: 22px; cursor: pointer; display: inline-block; }
   .toggle-switch input { opacity: 0; width: 0; height: 0; }
@@ -306,7 +303,7 @@
     background: var(--muted); transition: transform 0.2s, background 0.2s;
   }
   .toggle-switch input:checked + .toggle-track {
-    background: rgba(91,106,255,0.2); border-color: var(--accent);
+    background: rgba(227,168,63,0.2); border-color: var(--accent);
   }
   .toggle-switch input:checked + .toggle-track::after {
     transform: translateX(18px); background: var(--accent2);
@@ -320,7 +317,7 @@
     border-radius: 8px; padding: 3px;
   }
   .filter-pill {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'DM Mono', monospace;
     font-size: 11px; font-weight: 600;
     padding: 5px 12px; border-radius: 6px;
     border: none; background: none;
@@ -361,6 +358,7 @@
   <meta name="twitter:description" content="Track your ear training progress across all SonicSandbox games.">
   <meta name="twitter:image"       content="https://sonicsandbox.app/og-image.png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -559,20 +557,20 @@ function destroyChart(id) {
 // ── Game accent colours for sparklines ────────────────────
 const GAME_COLORS = {
   // Audio processing
-  'eq-match':              '#8892ff',
+  'eq-match':              '#efc06a',
   'compressor':            '#f0a882',
-  'quick-compress':        '#5eefc0',
-  'reverb-master':         '#8b6fff',
-  'distortion-master':     '#f07050',
-  'freq-quiz':             '#60e8ff',
-  'freq-hunter':           '#50f0d8',
-  'spatial-specialist':    '#a58aff',
+  'quick-compress':        '#a6cb9f',
+  'reverb-master':         '#bf9bcb',
+  'distortion-master':     '#e8826a',
+  'freq-quiz':             '#7fc6c4',
+  'freq-hunter':           '#8acbb5',
+  'spatial-specialist':    '#b4a8dc',
   // Music theory
   'chord-quiz':            '#f472b6',
-  'interval-master':       '#fb923c',
+  'interval-master':       '#eaa266',
   'progression-detection': '#a78bfa',
   'scale-quiz':            '#34d399',
-  'scale-sight':           '#fbbf24',
+  'scale-sight':           '#d6a232',
   'staff-specialist':      '#60a5fa',
 };
 
@@ -741,13 +739,13 @@ function baseChartOpts(color, showAxes, mode) {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#13151a',
+        backgroundColor: '#161d18',
         borderColor: 'rgba(255,255,255,0.14)',
         borderWidth: 1,
-        titleColor: '#6b7280',
-        bodyColor: '#dde2ee',
-        titleFont: { family: "'IBM Plex Mono', monospace", size: 10 },
-        bodyFont: { family: "'IBM Plex Mono', monospace", size: 12, weight: '600' },
+        titleColor: '#8f998b',
+        bodyColor: '#ece6d3',
+        titleFont: { family: "'DM Mono', monospace", size: 10 },
+        bodyFont: { family: "'DM Mono', monospace", size: 12, weight: '600' },
         callbacks: { label: ctx => isScore ? `${ctx.parsed.y} pts` : `${ctx.parsed.y}% accuracy` }
       }
     },
@@ -757,8 +755,8 @@ function baseChartOpts(color, showAxes, mode) {
         grid: { color: 'rgba(255,255,255,0.05)' },
         border: { display: false },
         ticks: {
-          color: '#6b7280',
-          font: { family: "'IBM Plex Mono', monospace", size: 10 },
+          color: '#8f998b',
+          font: { family: "'DM Mono', monospace", size: 10 },
           maxTicksLimit: 8,
           maxRotation: 0,
         }
@@ -770,8 +768,8 @@ function baseChartOpts(color, showAxes, mode) {
         grid: { color: 'rgba(255,255,255,0.05)' },
         border: { display: false },
         ticks: {
-          color: '#6b7280',
-          font: { family: "'IBM Plex Mono', monospace", size: 10 },
+          color: '#8f998b',
+          font: { family: "'DM Mono', monospace", size: 10 },
           callback: v => isScore ? v : v + '%',
           ...(isScore ? {} : { stepSize: 25 }),
         }
@@ -792,7 +790,7 @@ function makeDataset(ctx, dayData, color, tension, pointRadius) {
     pointRadius,
     pointHoverRadius: pointRadius > 0 ? pointRadius + 2 : 3,
     pointBackgroundColor: color,
-    pointBorderColor: '#0a0b0d',
+    pointBorderColor: '#101511',
     pointBorderWidth: 2,
     tension,
     fill: true,
@@ -822,8 +820,8 @@ function drawOverallChart(scores) {
 
   chartRegistry['overall'] = new Chart(ctx, {
     type: 'line',
-    data: { labels, datasets: [makeDataset(ctx, dayData, '#8892ff', 0.35, pr)] },
-    options: baseChartOpts('#8892ff', true, chartMode),
+    data: { labels, datasets: [makeDataset(ctx, dayData, '#efc06a', 0.35, pr)] },
+    options: baseChartOpts('#efc06a', true, chartMode),
   });
 }
 
@@ -837,13 +835,13 @@ function miniChartOpts(color, mode) {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#13151a',
+        backgroundColor: '#161d18',
         borderColor: 'rgba(255,255,255,0.14)',
         borderWidth: 1,
-        titleColor: '#6b7280',
-        bodyColor: '#dde2ee',
-        titleFont: { family: "'IBM Plex Mono', monospace", size: 9 },
-        bodyFont: { family: "'IBM Plex Mono', monospace", size: 11, weight: '600' },
+        titleColor: '#8f998b',
+        bodyColor: '#ece6d3',
+        titleFont: { family: "'DM Mono', monospace", size: 9 },
+        bodyFont: { family: "'DM Mono', monospace", size: 11, weight: '600' },
         callbacks: { label: ctx => isScore ? `${ctx.parsed.y} pts` : `${ctx.parsed.y}% accuracy` }
       }
     },
@@ -853,8 +851,8 @@ function miniChartOpts(color, mode) {
         grid: { display: false },
         border: { display: false },
         ticks: {
-          color: '#6b7280',
-          font: { family: "'IBM Plex Mono', monospace", size: 9 },
+          color: '#8f998b',
+          font: { family: "'DM Mono', monospace", size: 9 },
           maxTicksLimit: 4,
           maxRotation: 0,
         }
@@ -866,8 +864,8 @@ function miniChartOpts(color, mode) {
         grid: { color: 'rgba(255,255,255,0.04)' },
         border: { display: false },
         ticks: {
-          color: '#6b7280',
-          font: { family: "'IBM Plex Mono', monospace", size: 9 },
+          color: '#8f998b',
+          font: { family: "'DM Mono', monospace", size: 9 },
           maxTicksLimit: 3,
           callback: v => isScore ? v : v + '%',
           ...(isScore ? {} : { stepSize: 50 }),
@@ -1050,7 +1048,7 @@ function renderStats() {
 
   // Draw per-game sparklines (after HTML is set)
   sortedGames.forEach(g => {
-    drawGameChart(`chart-${g}`, byGame[g], GAME_COLORS[g] || '#8892ff');
+    drawGameChart(`chart-${g}`, byGame[g], GAME_COLORS[g] || '#efc06a');
   });
 
   // Last played — games for current filter, played first sorted by recency
@@ -1098,7 +1096,7 @@ function buildGameCard(game, rows) {
     ? Math.round(scored.reduce((s, r) => s + r.round_score, 0) / scored.length)
     : null;
   const col      = accColor(accPct);
-  const color    = GAME_COLORS[game] || '#8892ff';
+  const color    = GAME_COLORS[game] || '#efc06a';
   const hasChart = getDayData(rows).length >= 2;
 
   return `

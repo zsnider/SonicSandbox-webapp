@@ -11,29 +11,26 @@
 
 <title>Signal Chain Ear Training — Learn Signal Chain Order by Ear | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="../daw-ui.css">
 <style>
   /* Signal Chain Architect identity — patchbay green */
-  body { --accent: #39d353; --accent2: #7ce88f; --correct: #3ecf8e; --wrong: #f45b69;
-         --eq-c:#00d4ff; --comp-c:#f0a862; --rev-c:#a78bfa; --sat-c:#f45b69; }
+  body { --accent: #8aa64a; --accent2: #adc672; --correct: #8fbf7f; --wrong: #e07b62;
+         --eq-c:#4fa3a5; --comp-c:#f0a862; --rev-c:#a78bfa; --sat-c:#e07b62; }
 
   .main { max-width: 1060px; }
 
   /* per-effect toggle pills */
-  .eff-toggle-btn[data-eff="eq"].active         { border-color: var(--eq-c);   color: var(--eq-c);   background: rgba(0,212,255,0.1); box-shadow:0 0 0 1px var(--eq-c) inset; }
+  .eff-toggle-btn[data-eff="eq"].active         { border-color: var(--eq-c);   color: var(--eq-c);   background: rgba(79,163,165,0.1); box-shadow:0 0 0 1px var(--eq-c) inset; }
   .eff-toggle-btn[data-eff="compressor"].active { border-color: var(--comp-c); color: var(--comp-c); background: rgba(240,168,98,0.1); box-shadow:0 0 0 1px var(--comp-c) inset; }
   .eff-toggle-btn[data-eff="reverb"].active     { border-color: var(--rev-c);  color: var(--rev-c);  background: rgba(167,139,250,0.1); box-shadow:0 0 0 1px var(--rev-c) inset; }
-  .eff-toggle-btn[data-eff="saturation"].active { border-color: var(--sat-c);  color: var(--sat-c);  background: rgba(244,91,105,0.1); box-shadow:0 0 0 1px var(--sat-c) inset; }
+  .eff-toggle-btn[data-eff="saturation"].active { border-color: var(--sat-c);  color: var(--sat-c);  background: rgba(224,123,98,0.1); box-shadow:0 0 0 1px var(--sat-c) inset; }
   .pill:disabled { opacity: 0.3; cursor: not-allowed; }
 
   .monitor-hint { font-size: 11px; color: var(--muted); font-style: italic; }
 
   /* ── Idle ── */
   .idle-card { text-align: center; align-items: center; gap: 12px; padding: 40px 28px; }
-  .idle-title { font-family: 'IBM Plex Mono', monospace; font-size: 16px; font-weight: 700; color: var(--accent2); letter-spacing: 0.04em; }
+  .idle-title { font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700; color: var(--accent2); letter-spacing: 0.04em; }
   .idle-text { font-size: 13.5px; color: var(--muted); max-width: 460px; line-height: 1.7; }
   .idle-text strong { color: var(--text); }
 
@@ -59,8 +56,8 @@
     box-shadow: 0 2px 8px rgba(0,0,0,0.4) inset;
   }
   .term svg { width: 26px; height: 26px; display: block; }
-  .term-io { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent2); }
-  .term-sub { font-family: 'IBM Plex Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+  .term-io { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent2); }
+  .term-sub { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
 
   .cable { flex: 0 0 40px; align-self: center; height: 24px; position: relative; }
   .cable::before {
@@ -84,24 +81,24 @@
     gap: 6px; padding: 14px 10px 12px; position: relative; transition: all 0.15s; align-self: stretch;
     overflow: hidden;
   }
-  .slot-num { position: absolute; top: 7px; left: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); }
-  .slot-check { position: absolute; top: 6px; right: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; font-weight: 700; }
+  .slot-num { position: absolute; top: 7px; left: 10px; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600; color: var(--muted); }
+  .slot-check { position: absolute; top: 6px; right: 10px; font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 700; }
   .fx-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--eff-color, var(--accent)); }
   .fx-icon { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
   .fx-icon svg { width: 100%; height: 100%; }
-  .slot-eff-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; }
+  .slot-eff-name { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; }
   .slot-eff-sub { font-size: 10.5px; color: var(--muted); text-align: center; line-height: 1.4; }
 
   .slot.droppable { cursor: copy; }
-  .slot.droppable:hover { border-color: rgba(57,211,83,0.55); background: rgba(57,211,83,0.05); }
-  .slot.awaiting { border-color: rgba(57,211,83,0.65); animation: awaitPulse 1.2s ease-in-out infinite; }
-  @keyframes awaitPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(57,211,83,0); } 50% { box-shadow: 0 0 0 4px rgba(57,211,83,0.12); } }
-  .slot.drag-over { border-color: var(--accent) !important; background: rgba(57,211,83,0.12) !important; transform: scale(1.03); }
+  .slot.droppable:hover { border-color: rgba(138,166,74,0.55); background: rgba(138,166,74,0.05); }
+  .slot.awaiting { border-color: rgba(138,166,74,0.65); animation: awaitPulse 1.2s ease-in-out infinite; }
+  @keyframes awaitPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(138,166,74,0); } 50% { box-shadow: 0 0 0 4px rgba(138,166,74,0.12); } }
+  .slot.drag-over { border-color: var(--accent) !important; background: rgba(138,166,74,0.12) !important; transform: scale(1.03); }
   .slot.filled { border-style: solid; cursor: grab; }
   .slot.filled:active { cursor: grabbing; }
   .slot.answered { cursor: default !important; }
-  .slot.reveal-correct { border-color: var(--correct) !important; background: rgba(62,207,142,0.08) !important; }
-  .slot.reveal-wrong   { border-color: var(--wrong)   !important; background: rgba(244,91,105,0.08) !important; }
+  .slot.reveal-correct { border-color: var(--correct) !important; background: rgba(143,191,127,0.08) !important; }
+  .slot.reveal-wrong   { border-color: var(--wrong)   !important; background: rgba(224,123,98,0.08) !important; }
   .slot-ghost { color: var(--border2); display: flex; }
   .slot-ghost svg { width: 26px; height: 26px; }
   .slot-drop-hint { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
@@ -122,13 +119,13 @@
   .effect-block.in-slot { opacity: 0.28; cursor: default; pointer-events: none; }
   .effect-block .fx-icon { width: 34px; height: 34px; flex-shrink: 0; }
   .fx-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .eff-name { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; }
+  .eff-name { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; }
   .eff-sub  { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
   /* ── Actions ── */
   .action-row { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; }
   .submit-btn {
-    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700;
+    font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700;
     padding: 11px 34px; background: linear-gradient(180deg, var(--accent2), var(--accent)); color: #06210d;
     border: none; border-radius: 10px; cursor: pointer; transition: all 0.15s;
     box-shadow: 0 6px 20px -8px var(--accent), inset 0 1px 0 rgba(255,255,255,0.35);
@@ -136,7 +133,7 @@
   .submit-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
   .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
   .skip-round-btn {
-    font-family: 'IBM Plex Mono', monospace; font-size: 12px; padding: 11px 20px;
+    font-family: 'DM Mono', monospace; font-size: 12px; padding: 11px 20px;
     background: transparent; border: 1px solid var(--border2); border-radius: 10px;
     color: var(--muted); cursor: pointer; transition: all 0.15s;
   }
@@ -146,15 +143,15 @@
   /* ── Result ── */
   .result-area { background: var(--well); border: 1px solid var(--well-edge); border-radius: 12px; padding: 18px 20px; display: none; flex-direction: column; gap: 14px; }
   .result-area.visible { display: flex; }
-  .result-hdr { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .result-hdr { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .result-hdr.perfect { color: var(--correct); } .result-hdr.partial { color: var(--comp-c); } .result-hdr.miss { color: var(--wrong); }
   .result-chains { display: flex; gap: 28px; flex-wrap: wrap; }
   .result-col { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 160px; }
-  .result-col-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .result-col-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
   .result-row { display: flex; align-items: center; gap: 9px; }
-  .rpos { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+  .rpos { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 700; flex-shrink: 0; }
   .rpos.c { background: var(--correct); color: #06210d; } .rpos.w { background: var(--wrong); color: #fff; } .rpos.n { background: var(--surface3); color: var(--muted); }
-  .reff { font-family: 'IBM Plex Mono', monospace; font-size: 12px; } .reff.c { color: var(--correct); } .reff.w { color: var(--wrong); } .reff.n { color: var(--muted); }
+  .reff { font-family: 'DM Mono', monospace; font-size: 12px; } .reff.c { color: var(--correct); } .reff.w { color: var(--wrong); } .reff.n { color: var(--muted); }
 
   .next-bar-wrap { display: none; height: 3px; background: var(--well); border-radius: 99px; overflow: hidden; }
   .next-bar-fill { height: 100%; background: var(--accent2); border-radius: 99px; box-shadow: 0 0 8px var(--accent); }
@@ -167,7 +164,7 @@
   .hist-dot.c { background: var(--correct); box-shadow: 0 0 7px -1px var(--correct); }
   .hist-dot.w { background: var(--wrong); }
 
-  .btn-mono { font-family:'IBM Plex Mono',monospace; }
+  .btn-mono { font-family:'DM Mono',monospace; }
 
   @media (max-width: 600px) {
     .slot { min-width: 104px; min-height: 100px; }
@@ -213,6 +210,7 @@
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -413,7 +411,7 @@ function toggleHelp() { const b=document.getElementById('helpToggle'), s=documen
 // ── Constants ──
 const EFFECT_NAMES  = ['eq', 'compressor', 'reverb', 'saturation'];
 const EFFECT_LABELS = { eq: 'EQ', compressor: 'Compressor', reverb: 'Reverb', saturation: 'Saturation' };
-const EFFECT_COLORS = { eq: '#00d4ff', compressor: '#f0a862', reverb: '#a78bfa', saturation: '#f45b69' };
+const EFFECT_COLORS = { eq: '#4fa3a5', compressor: '#f0a862', reverb: '#a78bfa', saturation: '#e07b62' };
 
 // distinct icon per effect
 function iconSVG(name) {
@@ -428,8 +426,8 @@ function iconSVG(name) {
   return `<svg viewBox="0 0 32 32" fill="none"><path d="M2 16 C5 16 5 7 9 7 H13 C17 7 17 25 21 25 H25 C29 25 29 16 30 16" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 const TERM_ICON = {
-  in:  `<svg viewBox="0 0 32 32" fill="none"><path d="M3 16h16" stroke="#7ce88f" stroke-width="2" stroke-linecap="round"/><path d="M14 9l7 7-7 7" stroke="#7ce88f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="16" r="3" stroke="#7ce88f" stroke-width="2"/></svg>`,
-  out: `<svg viewBox="0 0 32 32" fill="none"><path d="M5 12h4l5-4v16l-5-4H5z" stroke="#7ce88f" stroke-width="2" stroke-linejoin="round"/><path d="M19 11c2 2 2 8 0 10M23 8c4 4 4 12 0 16" stroke="#7ce88f" stroke-width="2" stroke-linecap="round"/></svg>`
+  in:  `<svg viewBox="0 0 32 32" fill="none"><path d="M3 16h16" stroke="#adc672" stroke-width="2" stroke-linecap="round"/><path d="M14 9l7 7-7 7" stroke="#adc672" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="16" r="3" stroke="#adc672" stroke-width="2"/></svg>`,
+  out: `<svg viewBox="0 0 32 32" fill="none"><path d="M5 12h4l5-4v16l-5-4H5z" stroke="#adc672" stroke-width="2" stroke-linejoin="round"/><path d="M19 11c2 2 2 8 0 10M23 8c4 4 4 12 0 16" stroke="#adc672" stroke-width="2" stroke-linecap="round"/></svg>`
 };
 
 const PARAMS = {
@@ -957,13 +955,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navi
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
     .bhud-you .bhud-score { color: #facc15; }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
     .bhud-timer-fill { height: 100%; border-radius: 2px; background: #facc15; transition: width 1s linear, background 0.3s; }
@@ -991,7 +989,7 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navi
     <div class="bhud-score" id="bhudOppScore">0</div>
   </div>
 </div>
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <button onclick="location.href='/battle/'" style="margin-top:8px;padding:12px 28px;background:#facc15;color:#08090e;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;">Back to Lobby</button>
@@ -1023,7 +1021,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 10) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 10) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1050,7 +1048,7 @@ function _showBattleResult() {
   const won = myScore > opScore;
   const tied = myScore === opScore;
   document.getElementById('brOutcome').textContent  = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
     `${myName}: <strong style="color:#facc15">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   document.getElementById('battleResult').style.display = 'flex';
@@ -1216,14 +1214,14 @@ function _showBattleResult() {
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
       `${myName}: <strong style="color:#facc15">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>

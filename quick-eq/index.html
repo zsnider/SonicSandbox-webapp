@@ -12,9 +12,6 @@
 <title>QuickEQ — Fast EQ Ear Training Game | SonicSandbox</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../daw-ui.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
 <style>
 
 :root {
@@ -22,23 +19,23 @@
   --surface:#111520; --surface2:#181e2e; --surface3:#1f2638;
   --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.13);
   --text:#e8edf8; --muted:#5a6480;
-  --accent:#818cf8; --accent2:#a5b4fc;
-  --correct:#3ecf8e; --wrong:#f45b69;
+  --accent:#7c8fb0; --accent2:#a3b3cd;
+  --correct:#8fbf7f; --wrong:#e07b62;
   --eq-a:#22d3ee; --eq-b:#f4a259;
   /* DAW faceplate tokens */
-  --metal-1:#20242c; --metal-2:#161922;
-  --well:#07080a; --well-edge:rgba(0,0,0,0.6);
+  --metal-1:#1b231d; --metal-2:#141a16;
+  --well:#0a0d0b; --well-edge:rgba(0,0,0,0.6);
   --panel-hi:rgba(255,255,255,0.05);
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body {
-  font-family:'IBM Plex Sans', sans-serif;
+  font-family:'DM Sans', sans-serif;
   background:
-    radial-gradient(1200px 600px at 50% -200px, #14161c 0%, transparent 60%),
+    radial-gradient(1200px 600px at 50% -200px, #18211b 0%, transparent 60%),
     var(--bg);
   color:var(--text); min-height:100vh;
   display:flex; flex-direction:column; align-items:center;
-  --accent:#818cf8; --accent2:#a5b4fc;
+  --accent:#7c8fb0; --accent2:#a3b3cd;
   user-select:none;
 }
 
@@ -57,14 +54,14 @@ nav.site-nav { width:100%; padding:14px 32px; display:flex; align-items:center; 
   display:flex; align-items:center; justify-content:center; flex-shrink:0;
   box-shadow:0 2px 10px -2px var(--accent), inset 0 1px 0 rgba(255,255,255,0.25);
 }
-.brand-name { font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600; color:var(--text); letter-spacing:0.02em; }
+.brand-name { font-family:'DM Mono', monospace; font-size:14px; font-weight:600; color:var(--text); letter-spacing:0.02em; }
 .game-bar-right { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
 .score-row { display:flex; align-items:center; gap:18px; }
 .stat { text-align:center; }
-.stat-val { font-family:'IBM Plex Mono', monospace; font-size:19px; font-weight:700; color:var(--accent2); line-height:1; }
+.stat-val { font-family:'DM Mono', monospace; font-size:19px; font-weight:700; color:var(--accent2); line-height:1; }
 .stat-label { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:0.1em; margin-top:3px; }
 .vdiv { width:1px; height:22px; background:var(--border2); }
-.mult-badge { font-family:'IBM Plex Mono', monospace; font-size:9px; color:var(--muted); letter-spacing:0.06em; opacity:0.75; }
+.mult-badge { font-family:'DM Mono', monospace; font-size:9px; color:var(--muted); letter-spacing:0.06em; opacity:0.75; }
 
 /* ── Main ────────────────────────────────────────────────────── */
 main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-direction:column; gap:14px; }
@@ -85,7 +82,7 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
 }
 .btn-group { display:flex; gap:6px; }
 .seg-btn {
-  font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:500;
+  font-family:'DM Mono', monospace; font-size:12px; font-weight:500;
   padding:6px 13px; background:rgba(255,255,255,0.025);
   border:1px solid var(--border2); border-radius:8px;
   color:var(--muted); cursor:pointer; transition:all 0.15s;
@@ -99,7 +96,7 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
 .seg-btn:disabled { opacity:0.35; cursor:not-allowed; }
 .src-btn {
   display:flex; align-items:center; gap:7px;
-  font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:500;
+  font-family:'DM Mono', monospace; font-size:12px; font-weight:500;
   padding:6px 14px; background:rgba(255,255,255,0.025);
   border:1px solid var(--border2); border-radius:8px;
   color:var(--muted); cursor:pointer; transition:all 0.15s;
@@ -112,7 +109,7 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
 .src-btn.loading { opacity:0.6; cursor:wait; }
 .new-round-btn {
   margin-left:auto;
-  font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em;
+  font-family:'DM Sans', sans-serif; font-size:13px; font-weight:700; letter-spacing:0.02em;
   padding:9px 20px; border:none; border-radius:10px; cursor:pointer; transition:all 0.15s;
   background:linear-gradient(180deg, var(--accent2), var(--accent)); color:#15131f;
   box-shadow:0 6px 20px -8px var(--accent), inset 0 1px 0 rgba(255,255,255,0.35);
@@ -130,11 +127,11 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
   background:transparent; border:1px solid transparent; border-radius:9px;
   padding:9px 22px; min-width:96px; cursor:pointer; transition:all 0.15s; color:var(--muted);
-  font-family:'IBM Plex Mono', monospace; font-size:11px; font-weight:700;
+  font-family:'DM Mono', monospace; font-size:11px; font-weight:700;
   letter-spacing:0.08em; text-transform:uppercase;
 }
 .monitor-btn:hover:not(:disabled) { background:rgba(255,255,255,0.04); color:var(--text); }
-.monitor-btn.active-target { background:rgba(91,127,255,0.16); border-color:rgba(91,127,255,0.55); color:var(--accent2); box-shadow:0 0 14px -4px var(--accent); }
+.monitor-btn.active-target { background:rgba(127,165,138,0.16); border-color:rgba(127,165,138,0.55); color:var(--accent2); box-shadow:0 0 14px -4px var(--accent); }
 .monitor-btn.active-dry    { background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.28); color:var(--text); }
 .monitor-btn:disabled { opacity:0.35; cursor:not-allowed; }
 .listen-bars { display:flex; align-items:flex-end; gap:2.5px; height:15px; }
@@ -150,7 +147,7 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
 
 .player-controls { display:flex; gap:8px; align-items:center; }
 .transport-btn {
-  font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:500;
+  font-family:'DM Sans', sans-serif; font-size:13px; font-weight:500;
   padding:10px 16px; border-radius:10px; display:flex; align-items:center; gap:7px;
   cursor:pointer; transition:all 0.15s; white-space:nowrap;
   border:1px solid var(--border2); background:rgba(255,255,255,0.03); color:var(--text);
@@ -164,7 +161,7 @@ main { width:100%; max-width:960px; padding:22px 24px 0; display:flex; flex-dire
 @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
 .monitor-hint { font-size:11px; color:var(--muted); font-style:italic; }
 .kbd-legend { flex-basis:100%; font-size:11px; color:var(--muted); display:flex; align-items:center; flex-wrap:wrap; gap:2px; }
-kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--surface2); border:1px solid var(--border2); border-radius:4px; padding:1px 5px; color:var(--muted); }
+kbd { font-family:'DM Mono', monospace; font-size:10px; background:var(--surface2); border:1px solid var(--border2); border-radius:4px; padding:1px 5px; color:var(--muted); }
 
 .shortcuts-wrap { position:relative; }
 .shortcuts-btn {
@@ -188,7 +185,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 
 /* ── Idle ────────────────────────────────────────────────────── */
 .idle-card { padding:34px 28px; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; border-radius:16px; }
-.idle-title { font-family:'IBM Plex Mono', monospace; font-size:15px; font-weight:700; letter-spacing:0.04em; color:var(--accent2); }
+.idle-title { font-family:'DM Mono', monospace; font-size:15px; font-weight:700; letter-spacing:0.04em; color:var(--accent2); }
 .idle-text { font-size:14px; color:var(--muted); max-width:480px; line-height:1.65; }
 
 /* ── Game area ───────────────────────────────────────────────── */
@@ -269,14 +266,14 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 .panel-hdr { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:22px; }
 .panel-label {
   display:flex; align-items:center; gap:9px;
-  font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:700;
+  font-family:'DM Mono', monospace; font-size:14px; font-weight:700;
   letter-spacing:0.14em; color:var(--card);
 }
 .panel-dot { width:9px; height:9px; border-radius:50%; background:var(--card); box-shadow:0 0 10px var(--card); flex-shrink:0; }
-.panel-key { font-family:'IBM Plex Mono', monospace; font-size:10px; font-weight:600; color:var(--muted); background:rgba(255,255,255,0.04); border:1px solid var(--border2); border-radius:5px; padding:1px 6px; letter-spacing:0; }
+.panel-key { font-family:'DM Mono', monospace; font-size:10px; font-weight:600; color:var(--muted); background:rgba(255,255,255,0.04); border:1px solid var(--border2); border-radius:5px; padding:1px 6px; letter-spacing:0; }
 .panel-result {
   display:flex; align-items:center; gap:6px;
-  font-family:'IBM Plex Mono', monospace; font-size:12px; font-weight:700; letter-spacing:0.03em;
+  font-family:'DM Mono', monospace; font-size:12px; font-weight:700; letter-spacing:0.03em;
   opacity:0; transform:translateX(10px);
   transition:opacity 0.4s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
 }
@@ -297,7 +294,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
   background:repeating-linear-gradient(45deg, rgba(255,255,255,0.014) 0 10px, transparent 10px 20px), var(--well);
 }
-.hidden-label { font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; }
+.hidden-label { font-family:'DM Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:0.06em; text-transform:uppercase; }
 
 /* band readout deck */
 .band-params { display:flex; flex-direction:column; gap:9px; min-height:96px; }
@@ -308,24 +305,24 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 }
 .knob-band-label { display:flex; align-items:center; gap:8px; }
 .knob-band-num {
-  font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:700; letter-spacing:0.1em;
+  font-family:'DM Mono', monospace; font-size:9px; font-weight:700; letter-spacing:0.1em;
   color:var(--card); background:color-mix(in srgb,var(--card) 13%,transparent);
   border:1px solid color-mix(in srgb,var(--card) 35%,transparent);
   border-radius:5px; padding:2px 7px;
 }
 .knob-type-badge {
-  font-family:'IBM Plex Mono', monospace; font-size:9px; font-weight:600;
+  font-family:'DM Mono', monospace; font-size:9px; font-weight:600;
   letter-spacing:0.1em; text-transform:uppercase; color:var(--muted);
   background:rgba(255,255,255,0.04); border:1px solid var(--border);
   padding:3px 9px; border-radius:6px;
 }
 .knob-row { display:flex; justify-content:space-around; align-items:flex-start; gap:6px; }
-.params-hidden { font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); font-style:italic; padding:24px 4px; text-align:center; }
+.params-hidden { font-family:'DM Mono', monospace; font-size:11px; color:var(--muted); font-style:italic; padding:24px 4px; text-align:center; }
 
 /* footer pick button */
 .panel-footer { display:flex; }
 .pick-btn {
-  flex:1; font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:700; letter-spacing:0.03em;
+  flex:1; font-family:'DM Sans', sans-serif; font-size:13px; font-weight:700; letter-spacing:0.03em;
   padding:11px; border-radius:11px; cursor:pointer; transition:all 0.15s;
   color:var(--card);
   background:color-mix(in srgb,var(--card) 10%,transparent);
@@ -344,13 +341,13 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 .next-bar-fill { height:100%; background:linear-gradient(90deg, var(--accent2), var(--accent)); border-radius:99px; }
 
 /* score delta (optional readout) */
-.score-delta { font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600; opacity:0; transition:opacity 0.25s; }
+.score-delta { font-family:'DM Mono', monospace; font-size:13px; font-weight:600; opacity:0; transition:opacity 0.25s; }
 .score-delta.good { opacity:1; color:var(--correct); }
 .score-delta.bad  { opacity:1; color:var(--wrong); }
 
 /* ── History ─────────────────────────────────────────────────── */
 .history-card { padding:12px 20px; display:flex; flex-direction:column; gap:8px; }
-.history-label { font-family:'IBM Plex Mono', monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; }
+.history-label { font-family:'DM Mono', monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; }
 .history-row { display:flex; gap:5px; flex-wrap:wrap; padding:2px 0; }
 .hist-dot { width:10px; height:10px; border-radius:50%; }
 .hist-dot.c { background:var(--correct); box-shadow:0 0 8px -2px var(--correct); }
@@ -360,7 +357,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 .toast {
   position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(12px);
   background:var(--metal-1); border:1px solid var(--border2);
-  color:var(--text); font-family:'IBM Plex Mono', monospace;
+  color:var(--text); font-family:'DM Mono', monospace;
   font-size:13px; padding:10px 18px; border-radius:10px;
   opacity:0; transition:all 0.22s; pointer-events:none; white-space:nowrap; z-index:999;
   box-shadow:0 16px 40px -16px #000;
@@ -371,7 +368,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 .help-toggle {
   display:flex; align-items:center; gap:8px;
   background:none; border:1px solid var(--border); border-radius:10px; color:var(--muted);
-  font-family:'IBM Plex Sans', sans-serif; font-size:13px;
+  font-family:'DM Sans', sans-serif; font-size:13px;
   padding:10px 16px; cursor:pointer; transition:all 0.15s; margin-top:4px; margin-left:24px; width:fit-content;
 }
 .help-toggle:hover { border-color:var(--border2); color:var(--text); }
@@ -394,7 +391,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
   border-radius:10px; padding:13px 16px; display:flex; flex-direction:column; gap:4px;
 }
 .help-freq-card .freq-label { font-size:12px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; }
-.help-freq-card .freq-range { font-size:11px; color:var(--muted); font-family:'IBM Plex Mono', monospace; }
+.help-freq-card .freq-range { font-size:11px; color:var(--muted); font-family:'DM Mono', monospace; }
 .help-freq-card .freq-desc { font-size:12.5px; color:var(--muted); line-height:1.55; margin-top:2px; }
 .help-divider { border:none; border-top:1px solid var(--border); }
 
@@ -456,6 +453,7 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 .discord-btn { color:#7289da; border-color:#7289da44; }
 .discord-btn:hover { background:#7289da18; }
 </style>
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -700,13 +698,13 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#5b6aff;">Bass</span>
+        <span class="freq-label" style="color:#e3a83f;">Bass</span>
         <span class="freq-range">60 – 250 Hz</span>
         <span class="freq-desc">Provides the fundamental rhythm and power of a song. Houses the primary body of bass guitars and drum shells. Build-up here often makes a track sound bloated.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#3ecf8e;">Low-Midrange</span>
+        <span class="freq-label" style="color:#8fbf7f;">Low-Midrange</span>
         <span class="freq-range">250 – 500 Hz</span>
         <span class="freq-desc">Adds warmth and foundation to instruments and vocals. Boosts add "thickness" to a sound; cuts are often used to reduce boxiness.</span>
       </div>
@@ -718,19 +716,19 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f0b429;">Upper-Midrange</span>
+        <span class="freq-label" style="color:#d6a232;">Upper-Midrange</span>
         <span class="freq-range">2 – 4 kHz</span>
         <span class="freq-desc">Defines the attack and punch of instruments. Adjusting here helps vocals, guitars, and snares cut through a busy mix.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#f45b69;">Presence</span>
+        <span class="freq-label" style="color:#e07b62;">Presence</span>
         <span class="freq-range">4 – 6 kHz</span>
         <span class="freq-desc">Dictates the clarity and definition of a sound. Boosting here makes elements feel closer and more upfront to the listener.</span>
       </div>
 
       <div class="help-freq-card">
-        <span class="freq-label" style="color:#60e8ff;">Brilliance / Air</span>
+        <span class="freq-label" style="color:#7fc6c4;">Brilliance / Air</span>
         <span class="freq-range">6 – 20 kHz</span>
         <span class="freq-desc">Provides "sparkle," "sheen," and "air." Controls the crispness of cymbals, acoustic guitar strings, and vocal breath. Over-boosting quickly leads to harshness or listener fatigue.</span>
       </div>
@@ -746,28 +744,28 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
     #battleHUD {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: rgba(8,10,14,0.93); backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(129,140,248,0.3);
+      border-bottom: 1px solid rgba(124,143,176,0.3);
       padding: 10px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'DM Mono', monospace;
     }
     .bhud-player { display: flex; flex-direction: column; align-items: center; min-width: 120px; }
     .bhud-name   { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
     .bhud-score  { font-size: 22px; font-weight: 700; color: var(--text); }
     .bhud-you .bhud-score { color: var(--accent2); }
-    .bhud-opp.ahead .bhud-score { color: #f45b69; }
+    .bhud-opp.ahead .bhud-score { color: #e07b62; }
     .bhud-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
     .bhud-vs     { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
     .bhud-round  { font-size: 11px; color: var(--muted); }
     .bhud-round strong { color: var(--text); }
-    .bhud-timer  { font-family: 'IBM Plex Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
-    .bhud-timer.urgent { color: #f45b69; animation: timerPulse 0.5s ease-in-out infinite; }
+    .bhud-timer  { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); min-width: 36px; text-align: center; line-height: 1; }
+    .bhud-timer.urgent { color: #e07b62; animation: timerPulse 0.5s ease-in-out infinite; }
     @keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
     .bhud-timer-bar  { width: 60px; height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
     .bhud-timer-fill { height: 100%; border-radius: 2px; background: var(--accent2); transition: width 1s linear, background 0.3s; }
     .battle-guest-locked { pointer-events: none !important; opacity: 0.35 !important; }
     /* Opponent's choice highlight */
-    .eq-panel.opp-answer { outline: 2px solid #c084fc; outline-offset: 2px; }
+    .eq-panel.opp-answer { outline: 2px solid #9a7fc0; outline-offset: 2px; }
     @media (max-width: 500px) {
       #battleHUD { padding: 8px 12px; }
       .bhud-score { font-size: 18px; }
@@ -793,12 +791,12 @@ kbd { font-family:'IBM Plex Mono', monospace; font-size:10px; background:var(--s
 </div>
 
 <!-- Battle result overlay -->
-<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'IBM Plex Mono',monospace;text-align:center;padding:24px;">
+<div id="battleResult" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(8,10,14,0.96);align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:'DM Mono',monospace;text-align:center;padding:24px;">
   <div id="brOutcome" style="font-size:clamp(28px,6vw,52px);font-weight:700;"></div>
   <div id="brScores" style="font-size:16px;color:var(--muted);line-height:2;"></div>
   <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap;justify-content:center;">
-    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
-    <button onclick="window.location.href='/quick-eq/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:14px;">Solo Practice</button>
+    <button onclick="window.location.href='/battle/'" style="padding:12px 24px;border-radius:10px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:'DM Mono',monospace;font-weight:700;font-size:14px;">⚔ Rematch Lobby</button>
+    <button onclick="window.location.href='/quick-eq/'" style="padding:12px 24px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.15);color:var(--text);cursor:pointer;font-family:'DM Mono',monospace;font-size:14px;">Solo Practice</button>
   </div>
 </div>
 
@@ -911,7 +909,7 @@ function drawEQCanvas(canvasEl, bands, color, hidden) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
     if (db !== 0) {
       ctx.fillStyle = 'rgba(255,255,255,0.18)';
-      ctx.font = `9px 'IBM Plex Mono', monospace`;
+      ctx.font = `9px 'DM Mono', monospace`;
       ctx.textAlign = 'left';
       ctx.fillText(`${db > 0 ? '+' : ''}${db}`, 3, y - 3);
     }
@@ -919,7 +917,7 @@ function drawEQCanvas(canvasEl, bands, color, hidden) {
 
   // Freq labels
   ctx.fillStyle = 'rgba(255,255,255,0.22)';
-  ctx.font = `9px 'IBM Plex Mono', monospace`;
+  ctx.font = `9px 'DM Mono', monospace`;
   ctx.textAlign = 'center';
   [[100,'100'],[500,'500'],[1000,'1k'],[5000,'5k'],[10000,'10k']].forEach(([f, label]) => {
     ctx.fillText(label, freqToX(f, W), H - 3);
@@ -979,7 +977,7 @@ function drawEQCanvas(canvasEl, bands, color, hidden) {
 
 function redrawCanvases() {
   if (!roundActive) return;
-  drawEQCanvas(document.getElementById('canvasA'), eqA, '#00d4ff', !showCurves);
+  drawEQCanvas(document.getElementById('canvasA'), eqA, '#4fa3a5', !showCurves);
   drawEQCanvas(document.getElementById('canvasB'), eqB, '#f0a862', !showCurves);
 }
 
@@ -1185,7 +1183,7 @@ function setCurvesVisible(v) {
   if (roundActive) {
     updateOverlays();
     redrawCanvases();
-    renderKnobs(eqA, 'paramsA', '#00d4ff');
+    renderKnobs(eqA, 'paramsA', '#4fa3a5');
     renderKnobs(eqB, 'paramsB', '#f0a862');
   }
 }
@@ -1259,7 +1257,7 @@ function renderGame() {
   setTimeout(redrawCanvases, 90);
 
   // Band knobs
-  renderKnobs(eqA, 'paramsA', '#00d4ff');
+  renderKnobs(eqA, 'paramsA', '#4fa3a5');
   renderKnobs(eqB, 'paramsB', '#f0a862');
 
   // Buttons
@@ -1312,8 +1310,8 @@ function makeKnobSVG(value, min, max, label, color, unit, logScale) {
     <circle cx="${cx}" cy="${cy}" r="${R+5}" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
     <path d="${track}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4.5" stroke-linecap="round"/>
     ${fillStr}
-    <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="${color}" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="700">${disp}</text>
-    <text x="${cx}" y="${size+13}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="IBM Plex Mono,monospace" font-size="12" font-weight="600">${unit}</text>
+    <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="${color}" font-family="DM Mono,monospace" font-size="11" font-weight="700">${disp}</text>
+    <text x="${cx}" y="${size+13}" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="DM Mono,monospace" font-size="12" font-weight="600">${unit}</text>
   </svg>`;
 }
 
@@ -1715,7 +1713,7 @@ function submitAnswer(choice) {
     document.getElementById('overlayA').style.display = 'none';
     document.getElementById('overlayB').style.display = 'none';
     redrawCanvases();
-    renderKnobs(eqA, 'paramsA', '#00d4ff');
+    renderKnobs(eqA, 'paramsA', '#4fa3a5');
     renderKnobs(eqB, 'paramsB', '#f0a862');
   }
 
@@ -1840,7 +1838,7 @@ function _startBattleTimer() {
       const pct = (_battleTimerRemaining / BATTLE_ROUND_SECS) * 100;
       fillEl.style.transition = 'width 1s linear';
       fillEl.style.width = pct + '%';
-      if (_battleTimerRemaining <= 5) fillEl.style.background = '#f45b69';
+      if (_battleTimerRemaining <= 5) fillEl.style.background = '#e07b62';
     }
     if (_battleTimerRemaining <= 0) {
       _stopBattleTimer();
@@ -1882,9 +1880,9 @@ function _showBattleResult() {
   const won = myScore > opScore;
   const tied = myScore === opScore;
   document.getElementById('brOutcome').textContent  = tied ? '🤝 Tied!' : won ? '🏆 You Win!' : '💀 You Lose';
-  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#3ecf8e' : '#f45b69';
+  document.getElementById('brOutcome').style.color  = tied ? '#f59e0b' : won ? '#8fbf7f' : '#e07b62';
   document.getElementById('brScores').innerHTML =
-    `${myName}: <strong style="color:#60e8ff">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
+    `${myName}: <strong style="color:#7fc6c4">${myScore}</strong><br>${opName}: <strong>${opScore}</strong>`;
   const overlay = document.getElementById('battleResult');
   overlay.style.display = 'flex';
   BattleRoom.leave();
@@ -2066,14 +2064,14 @@ function _showBattleToast(msg) { showToast(msg); }
     if (botTimeout) clearTimeout(botTimeout);
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
     let outcome, color;
-    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#3ecf8e'; }
-    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#f45b69'; }
+    if (playerBattleScore > botScore)      { outcome = '🏆 You Win!'; color = '#8fbf7f'; }
+    else if (playerBattleScore < botScore) { outcome = '💀 You Lose'; color = '#e07b62'; }
     else                                   { outcome = '🤝 Tied!';    color = '#f59e0b'; }
     document.getElementById('brOutcome').textContent = outcome;
     document.getElementById('brOutcome').style.color = color;
     document.getElementById('brScores').innerHTML =
-      `${myName}: <strong style="color:#60e8ff">${playerBattleScore} pts</strong><br>` +
-      `${BOT_NAME}: <strong style="color:#ff8a94">${botScore} pts</strong>`;
+      `${myName}: <strong style="color:#7fc6c4">${playerBattleScore} pts</strong><br>` +
+      `${BOT_NAME}: <strong style="color:#eba096">${botScore} pts</strong>`;
     document.getElementById('battleResult').style.display = 'flex';
     document.querySelector('#battleResult button').textContent = '🤖 Play Again vs Bot';
     document.querySelector('#battleResult button').onclick = () =>
