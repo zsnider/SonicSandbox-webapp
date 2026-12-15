@@ -654,6 +654,10 @@ kbd { font-family:'DM Mono', monospace; font-size:10px; background:var(--surface
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['quick-eq'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="help-block help-about">
     <h1>QuickEQ: fast EQ curve matching game</h1>
     <p>Short rounds where you shape an EQ curve to match the target by ear. Add more bands and raise the difficulty as you improve.</p>
@@ -2250,7 +2254,8 @@ function _showBattleToast(msg) { showToast(msg); }
     }
   });
 </script>
-<script src="/demo-kit.js?v=1"></script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/quick-eq.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
 <script>
 // ── Daily Training mode (/quick-eq/?daily=1) ─────────────────────────────────

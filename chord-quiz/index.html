@@ -514,6 +514,10 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['chord-quiz'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="how-about">
     <h1>Chord Quiz: chord recognition ear training</h1>
     <p>A chord plays in a random key. Name the quality: major, minor, dominant 7th, major 7th, diminished, and more. The notation is revealed on the grand staff after each answer.</p>
@@ -1732,5 +1736,7 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/chord-quiz.js?v=1"></script>
 </body>
 </html>

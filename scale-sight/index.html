@@ -406,6 +406,10 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['scale-sight'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="how-about">
     <h1>Scale Sight: key identification from staff notation</h1>
     <p>A scale is shown on the grand staff. Read the accidentals and identify its key.</p>
@@ -1406,5 +1410,7 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/scale-sight.js?v=1"></script>
 </body>
 </html>

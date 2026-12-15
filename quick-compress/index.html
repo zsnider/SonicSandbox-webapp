@@ -629,6 +629,10 @@ button.ctrl {
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['quick-compress'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="help-block help-about">
     <h1>Quick Compress: hear the compression A/B game</h1>
     <p>Two versions play: one compressed, one dry. Flip between A and B and pick the compressed one. Each tier makes the compression subtler.</p>
@@ -1879,7 +1883,8 @@ function _showBattleResult() {
     }
   });
 </script>
-<script src="/demo-kit.js?v=1"></script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/quick-compress.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
 <script>
 // ── Daily Training mode (/quick-compress/?daily=1) ───────────────────────────

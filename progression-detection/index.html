@@ -523,6 +523,10 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['progression-detection'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="how-about">
     <h1>Progression Detection: chord progression ear training</h1>
     <p>Four chords play in a random key. Identify the Roman numeral pattern, such as I–V–vi–IV or ii–V–I.</p>
@@ -1696,5 +1700,7 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/progression-detection.js?v=1"></script>
 </body>
 </html>

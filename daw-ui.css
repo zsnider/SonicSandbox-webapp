@@ -628,9 +628,15 @@ button {
   display: flex; align-items: center; justify-content: center;
   background: var(--accent); color: #101511; font-size: 9px; padding-left: 2px;
 }
+.help-section .help-about h1 { padding-right: 96px; }
+/* Theory games: same pill in the How to Play panel */
+.how-panel { position: relative; }
+.how-panel .demo-launch { top: 14px; right: 16px; }
+.how-panel .how-about h1 { padding-right: 96px; }
 /* Narrow screens: sit above the heading instead of on top of it */
 @media (max-width: 700px) {
-  .demo-launch { position: static; width: fit-content; }
+  .demo-launch { position: static; width: fit-content; margin-bottom: 10px; }
+  .help-section .help-about h1, .how-panel .how-about h1 { padding-right: 0; }
 }
 
 .forgot-pw-link {

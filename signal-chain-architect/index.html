@@ -374,6 +374,10 @@
   <span class="toggle-arrow">▶</span> How to play
 </button>
 <div class="help-section" id="helpSection">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['signal-chain-architect'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="help-block help-about">
     <h1>Signal Chain Architect: effects order ear training</h1>
     <p>A hidden chain of EQ, compression, reverb, and saturation is applied. Work out the order of the effects by ear and arrange the modules to match.</p>
@@ -1401,5 +1405,7 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/signal-chain-architect.js?v=1"></script>
 </body>
 </html>

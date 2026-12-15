@@ -503,6 +503,10 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['scale-quiz'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="how-about">
     <h1>Scale Quiz: scale and mode ear training</h1>
     <p>An ascending scale plays from a random root. Name the scale: major, minor, pentatonic, the modes, and beyond.</p>
@@ -1792,5 +1796,7 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/scale-quiz.js?v=1"></script>
 </body>
 </html>

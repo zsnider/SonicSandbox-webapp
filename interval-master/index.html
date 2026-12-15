@@ -485,6 +485,10 @@
 
   <!-- How to Play (collapsible) -->
   <div class="how-panel" id="howPanel">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['interval-master'])" title="Watch a short demo of how to play">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Demo</span>
+  </button>
   <div class="how-about">
     <h1>Interval Master: interval ear training game</h1>
     <p>Hear two notes, melodic or harmonic, ascending or descending, and name the interval: unison, 3rds, 5ths, octaves, and more. Choose from piano, guitar, strings, marimba, or synth.</p>
@@ -1601,5 +1605,7 @@ window.toggleHow = function toggleHow() {
 }
 </script>
 
+<script src="/demo-kit.js?v=2"></script>
+<script src="/game-demos/interval-master.js?v=1"></script>
 </body>
 </html>
