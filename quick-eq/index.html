@@ -2250,5 +2250,21 @@ function _showBattleToast(msg) { showToast(msg); }
     }
   });
 </script>
+<script src="/daily.js?v=2"></script>
+<script>
+// ── Daily Training mode (/quick-eq/?daily=1) ─────────────────────────────────
+DailyTraining.attach({
+  gameId: 'quick-eq',
+  roundFn: 'newRound',
+  answerFns: ['submitAnswer'],
+  getScore: () => scoreTotal, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
+  lock() { setSource('loop'); setNumBands(1); setDifficulty('easy'); setCurvesVisible(true); },
+  hideSelectors: ['.settings-card'],   // settings shown in the Daily Training bar instead
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  beforeRound() { if (loopFileNames.length > 1) { let n; do { n = Math.floor(Math.random() * loopFileNames.length); } while (n === loopIdx % loopFileNames.length); loopIdx = n; } },
+  start() { newRound(); },
+  stop() { clearTimeout(nextTimeout); stopPlayback(); },
+});
+</script>
 </body>
 </html>

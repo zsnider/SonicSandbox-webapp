@@ -1,5 +1,5 @@
 // ── Freq Quiz Service Worker ──────────────────────────────────────────────────
-const CACHE_NAME = 'freq-quiz-v3';
+const CACHE_NAME = 'freq-quiz-v4';
 
 const ASSETS = [
   './',

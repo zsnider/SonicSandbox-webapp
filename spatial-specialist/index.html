@@ -1340,5 +1340,21 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/daily.js?v=2"></script>
+<script>
+// ── Daily Training mode (/spatial-specialist/?daily=1) ───────────────────────
+DailyTraining.attach({
+  gameId: 'spatial-specialist',
+  roundFn: 'startRound',
+  answerFns: ['submitAnswer'],
+  getScore: () => totalScore, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
+  lock() { setSource('loop'); setGameMode('panning', document.getElementById('modePanning')); },
+  lockSelectors: ['#modePanning', '#modeWidth', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+  hideSelectors: ['button[onclick="startRound()"]'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { startRound(); },
+  stop() { clearTimeout(window._nextTimeout); stopAudio(); },
+});
+</script>
 </body>
 </html>
