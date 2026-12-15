@@ -17,9 +17,11 @@
   const SUPABASE_KEY = 'sb_publishable_C36QQ0xF6HUcnGVliS4dnw_eRc0VKfb';
 
   // ── Internal Supabase client (separate from SonicSandbox auth client) ────
-  const _sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  // Shared page-wide client (see supabase-client.js). One client per page
+  // prevents competing token refreshes that can sign users out.
+  const _sb = window.__ssSupabase || (window.__ssSupabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
     realtime: { params: { eventsPerSecond: 10 } },
-  });
+  }));
 
   // ── Module state ─────────────────────────────────────────────────────────
   let _roomCode    = null;   // 6-char code

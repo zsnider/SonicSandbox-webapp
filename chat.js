@@ -30,9 +30,11 @@
   // Separate client so chat state is independent of auth + multiplayer clients.
   // All three clients share the same underlying session (same URL+key → same
   // localStorage slot), so auth tokens are automatically available here too.
-  const _sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    realtime: { params: { eventsPerSecond: 5 } },
-  });
+  // Shared page-wide client (see supabase-client.js). One client per page
+  // prevents competing token refreshes that can sign users out.
+  const _sb = global.__ssSupabase || (global.__ssSupabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    realtime: { params: { eventsPerSecond: 10 } },
+  }));
 
   let _forumSub = null;
   let _dmSub    = null;

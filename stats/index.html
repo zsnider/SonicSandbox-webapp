@@ -547,10 +547,6 @@ function syncChartModeUI(isScore) {
   if (scoreLbl) scoreLbl.classList.toggle('active',  isScore);
 }
 
-// Run on load
-initWeightedToggle();
-initChartModeToggle();
-initFilterPills();
 
 // ── Chart registry (destroy before redraw) ────────────────
 const chartRegistry = {};
@@ -1066,14 +1062,30 @@ function renderStats() {
     [...playedGames, ...unplayedGames].map(g => buildLastPlayedRow(g, byGame)).join('');
 }
 
-async function loadStats(user) {
-  document.getElementById('loadingState').style.display = 'none';
-  document.getElementById('mainContent').style.display  = 'block';
-  document.getElementById('subheader').textContent = user.email;
+// ── Score loading: cached first, then fresh ──────────────────────
+// Renders instantly from the copy saved on this device last visit, then
+// downloads only the columns the page uses and re-renders if anything changed.
+const STATS_COLUMNS = 'game,correct,round_score,created_at';
+const statsCacheKey = uid => `ss:stats-cache:${uid}`;
+let _loadSeq = 0;
 
-  const scores = await SonicSandbox.getScores();
+function readStatsCache(uid) {
+  try {
+    const c = JSON.parse(localStorage.getItem(statsCacheKey(uid)) || 'null');
+    if (!c || !Array.isArray(c.rows)) return null;
+    // rows are stored compactly as [game, correct(0/1), round_score, created_at]
+    return c.rows.map(r => ({ game: r[0], correct: !!r[1], round_score: r[2], created_at: r[3] }));
+  } catch { return null; }
+}
+function writeStatsCache(uid, scores) {
+  try {
+    const rows = scores.map(s => [s.game, s.correct ? 1 : 0, s.round_score, s.created_at]);
+    localStorage.setItem(statsCacheKey(uid), JSON.stringify({ savedAt: Date.now(), rows }));
+    localStorage.setItem('ss:stats-last-uid', uid);
+  } catch { /* storage full or disabled: fine, just no cache */ }
+}
 
-  // Store at module level for filter/toggle redraws
+function applyScores(scores) {
   _allScores = scores;
   const byGame = {};
   scores.forEach(s => { (byGame[s.game] = byGame[s.game] || []).push(s); });
@@ -1087,8 +1099,25 @@ async function loadStats(user) {
     document.getElementById('activityList').innerHTML = '';
     return;
   }
-
   renderStats();
+}
+
+async function loadStats(user) {
+  const seq = ++_loadSeq;
+  document.getElementById('loadingState').style.display = 'none';
+  document.getElementById('mainContent').style.display  = 'block';
+  document.getElementById('subheader').textContent = user.email;
+
+  const cached = readStatsCache(user.id);
+  if (cached) applyScores(cached);
+
+  const scores = await SonicSandbox.getScores(null, { columns: STATS_COLUMNS });
+  if (seq !== _loadSeq) return;            // a newer load started; drop this one
+
+  const same = cached && cached.length === scores.length &&
+               (scores.length === 0 || cached[0].created_at === scores[0].created_at);
+  if (!same) applyScores(scores);
+  writeStatsCache(user.id, scores);
 }
 
 function buildGameCard(game, rows) {
@@ -1164,6 +1193,25 @@ async function resetGame(game, btn) {
   await loadStats(user);
 }
 
+// Run on load (after all state variables above are declared;
+// calling these earlier threw a TDZ error that stopped the whole script)
+initWeightedToggle();
+initChartModeToggle();
+initFilterPills();
+
+// Paint cached stats immediately on return visits (before auth finishes).
+(function earlyPaint() {
+  try {
+    if (!localStorage.getItem('sb-aolaxmmrmvovbzumlybe-auth-token')) return;
+    const uid = localStorage.getItem('ss:stats-last-uid');
+    const cached = uid && readStatsCache(uid);
+    if (!cached) return;
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('mainContent').style.display  = 'block';
+    applyScores(cached);
+  } catch {}
+})();
+
 // Wait for auth to initialize
 document.addEventListener('ss:authchange', e => {
   const user = e.detail;
@@ -1171,6 +1219,7 @@ document.addEventListener('ss:authchange', e => {
   if (user) {
     loadStats(user);
   } else {
+    document.getElementById('mainContent').style.display = 'none';
     document.getElementById('authWall').style.display = 'block';
     document.getElementById('subheader').textContent  = 'Sign in to view your stats';
   }

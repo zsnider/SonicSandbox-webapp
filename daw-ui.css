@@ -646,3 +646,13 @@ button {
 .how-about p:last-child { margin-bottom: 0; }
 .how-about strong { color: var(--text); font-weight: 500; }
 #howPanel.open { max-height: 640px; }
+
+/* ── Help: frequency reference cards (shared by EQ Match, Freq Quiz, QuickEQ) ── */
+.help-freq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 4px; }
+.help-freq-card {
+  background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+  border-radius: 10px; padding: 13px 16px; display: flex; flex-direction: column; gap: 4px;
+}
+.help-freq-card .freq-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.help-freq-card .freq-range { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.help-freq-card .freq-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
