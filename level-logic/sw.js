@@ -1,5 +1,5 @@
 // ── Level Logic Service Worker ─────────────────────────────────────────────────
-const CACHE_NAME = 'level-logic-v4';
+const CACHE_NAME = 'level-logic-v5';
 
 const ASSETS = [
   './',
@@ -12,7 +12,7 @@ const ASSETS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(ASSETS);
+      return cache.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })));
     })
   );
   // Activate immediately without waiting for existing tabs to close
@@ -33,36 +33,39 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
-// ── Fetch: serve from cache, fall back to network ────────────────────────────
+// ── Fetch ────────────────────────────────────────────────────────────────────
 self.addEventListener('fetch', event => {
-  // Don't intercept non-GET requests or audio file uploads (they come from
-  // the local filesystem via FileReader, not a network request)
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  // Leave other sites alone (Supabase, analytics, CDNs): never serve their
+  // responses from this cache, or scores and stats could come back stale.
+  if (url.origin !== self.location.origin) return;
 
+  // Pages, scripts, styles and JSON: network first, so site updates show up
+  // on the next load. Falls back to the cached copy when offline.
+  const fresh = req.mode === 'navigate' || /\.(html|js|css|json)$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (fresh) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' }).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then(c => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined)))
+    );
+    return;
+  }
+
+  // Everything else (audio, fonts, images): cache first.
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        // Only cache valid same-origin or CORS responses
-        if (
-          !response ||
-          response.status !== 200 ||
-          (response.type !== 'basic' && response.type !== 'cors')
-        ) {
-          return response;
-        }
-
-        // Clone because the response body can only be consumed once
-        const toCache = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, toCache));
-        return response;
-      }).catch(() => {
-        // Offline fallback — return the cached index if a navigation fails
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
+    caches.match(req).then(cached => cached || fetch(req).then(res => {
+      if (res && res.status === 200 && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(c => c.put(req, copy));
+      }
+      return res;
+    }))
   );
 });
