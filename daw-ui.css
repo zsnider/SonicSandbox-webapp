@@ -611,6 +611,23 @@ button {
 .help-block { display: flex; flex-direction: column; gap: 8px; }
 .help-divider { border: none; border-top: 1px solid var(--border); }
 
+/* "Watch the demo" launcher at the top of How to play (opens /game-demos/<game>.js) */
+.demo-launch {
+  display: flex; align-items: center; gap: 12px; width: fit-content;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 12px; padding: 12px 18px 12px 12px; cursor: pointer;
+  color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.demo-launch:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); border-color: var(--accent); }
+.demo-launch-icon {
+  width: 34px; height: 34px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); color: #101511; font-size: 12px; padding-left: 2px;
+}
+.demo-launch-sub { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+
 .forgot-pw-link {
   display: block; width: 100%; text-align: center;
   margin-top: 12px; font-size: 12px; color: var(--muted);

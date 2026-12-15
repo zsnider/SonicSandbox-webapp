@@ -513,6 +513,10 @@
 
 <!-- Help Section -->
 <div class="help-section" id="helpSection">
+  <button class="demo-launch" onclick="DemoKit.open(SSDemos['freq-quiz'])">
+    <span class="demo-launch-icon">&#9654;</span>
+    <span>Watch the demo<span class="demo-launch-sub">About 50 seconds, with pink noise: every setting explained</span></span>
+  </button>
   <div class="help-block help-about">
     <h1>Freq Quiz: frequency recognition ear training</h1>
     <p>A single frequency band is boosted or cut. Pick the right frequency from the grid. Start with big ±12 dB boosts and work down to subtle cuts.</p>
@@ -2085,7 +2089,9 @@ function _showBattleToast(msg) {
     }
   });
 </script>
-<script src="/daily.js?v=4"></script>
+<script src="/demo-kit.js?v=1"></script>
+<script src="/game-demos/freq-quiz.js?v=1"></script>
+<script src="/daily.js?v=5"></script>
 <script>
 // ── Daily Training mode (/freq-quiz/?daily=1) ────────────────────────────────
 DailyTraining.attach({
