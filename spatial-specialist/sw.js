@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spatial-specialist-v4';
+const CACHE_NAME = 'spatial-specialist-v5';
 const ASSETS = [
   './',
   './index.html',

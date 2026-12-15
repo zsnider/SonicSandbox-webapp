@@ -2085,7 +2085,7 @@ function _showBattleToast(msg) {
     }
   });
 </script>
-<script src="/daily.js?v=2"></script>
+<script src="/daily.js?v=3"></script>
 <script>
 // ── Daily Training mode (/freq-quiz/?daily=1) ────────────────────────────────
 DailyTraining.attach({
@@ -2094,11 +2094,11 @@ DailyTraining.attach({
   answerFns: ['submitAnswer'],
   skipFns: ['skipRound'],
   getScore: () => score, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
-  lock() {
+  lock(p) {
     setSource('loop');
     const sel = document.getElementById('gainSelect'); sel.value = '12'; setGainAmount(12);
     setDirection('boost', document.getElementById('dirBoost'));
-    activeFreqs = new Set([125, 500, 2000, 8000]);
+    activeFreqs = new Set(p.freqs);
     FREQS.forEach(f => {
       const p = document.getElementById('ftog-' + f); if (!p) return;
       p.classList.toggle('active', activeFreqs.has(f)); p.classList.toggle('inactive', !activeFreqs.has(f));

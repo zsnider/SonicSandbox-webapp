@@ -1,5 +1,5 @@
 // ── Level Logic Service Worker ─────────────────────────────────────────────────
-const CACHE_NAME = 'level-logic-v3';
+const CACHE_NAME = 'level-logic-v4';
 
 const ASSETS = [
   './',

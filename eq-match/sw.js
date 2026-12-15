@@ -1,7 +1,7 @@
 // ── EQ Match Service Worker ─────────────────────────────────────────────────
 // Bump CACHE_NAME whenever you deploy an updated version of the app.
 // This forces old caches to be cleared and the new files to be fetched.
-const CACHE_NAME = 'eq-mirror-v4';
+const CACHE_NAME = 'eq-mirror-v5';
 const ASSETS = [
   './',
   './index.html',

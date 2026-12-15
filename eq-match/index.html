@@ -641,6 +641,8 @@ function toggleAdvanced() {
   const sec = document.getElementById('advancedSettings');
   const open = sec.classList.toggle('open');
   btn.classList.toggle('open', open);
+  // The panel sits near the bottom of the page; bring it into view when opened
+  if (open) requestAnimationFrame(() => sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
 }
 
 // ── Help Section ──────────────────────────────────────────────────────────────
@@ -2338,6 +2340,42 @@ function _showEqBattleResult(myName, oppName) {
       document.getElementById('openAuthBtn').addEventListener('click', () => authModal.classList.add('open'));
     }
   });
+</script>
+<script src="/daily.js?v=3"></script>
+<script>
+// ── Daily Training mode (/eq-match/?daily=1) ─────────────────────────────────
+(function () {
+  const nextBtn = document.querySelector('button[onclick="newRound()"]');
+  DailyTraining.attach({
+    gameId: 'eq-match',
+    roundFn: 'newRound',
+    answerFns: ['checkAnswer'],
+    getScore: () => totalScore, getStreak: () => streak, getRounds: () => round, isAnswered: () => answered,
+    lock(p) {
+      setSource('loop');
+      difficulty = 1;
+      document.querySelectorAll('#bandsGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.diff === '1'));
+      gainThreshold = 10; document.getElementById('gainThresholdSelect').value = '10';
+      gainDirection = p.dir;
+      ['dirBoth', 'dirBoost', 'dirCut'].forEach(id => document.getElementById(id).classList.toggle('active', id === (p.dir === 'cut' ? 'dirCut' : 'dirBoost')));
+      enabledFilters = p.types.slice();
+      document.querySelectorAll('#filterSelection .pill').forEach(el => el.classList.toggle('active', enabledFilters.includes(el.dataset.type)));
+      freqMin = 100; freqMax = 10000;
+      document.getElementById('freqMinInput').value = 100; document.getElementById('freqMaxInput').value = 10000; updateFreqHint();
+      // Peaks: a moderate, fixed Q (wider than the game's default 8) so beginners can hear it
+      if (p.types.includes('peaking')) { fixedQ = false; qMin = qMax = 1.4; } else { fixedQ = true; }
+      updateMultBadge(); drawEQ();
+    },
+    hideSelectors: ['.main > .settings-bar', '#advancedToggle', '#advancedSettings', 'button[onclick="newRound()"]'],
+    lockSelectors: ['#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+    // EQ Match doesn't auto-advance: show a Next button once each round is checked
+    beforeRound() { nextBtn.classList.add('dt-hidden'); },
+    afterAnswer(i) { nextBtn.textContent = i.last ? 'See results →' : 'Next round →'; nextBtn.classList.remove('dt-hidden'); },
+    start() { newRound(); },
+    stop() { stopNoise(); },
+  });
+})();
 </script>
 </body>
 </html>

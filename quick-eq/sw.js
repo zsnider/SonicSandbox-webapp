@@ -1,5 +1,5 @@
 // ── QuickEQ Service Worker ────────────────────────────────────────────────────
-const CACHE_NAME = 'quick-eq-v4';
+const CACHE_NAME = 'quick-eq-v5';
 
 const ASSETS = [
   './',

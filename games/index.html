@@ -398,7 +398,7 @@
         <div class="game-name">Daily Training</div>
         <span class="game-cat" style="background:rgba(227,168,63,0.08);color:var(--accent2);border:1px solid rgba(227,168,63,0.25)">5 min</span>
       </div>
-      <div class="game-desc">Three short games a day: Quick EQ, Freq Quiz and Spatial Specialist with beginner settings. <span id="dailyRowStatus"></span></div>
+      <div class="game-desc">Three short games a day. <span id="dailyRowStatus"></span></div>
     </div>
     <div class="game-play" id="dailyRowBtn">Start</div>
   </a>
@@ -976,15 +976,15 @@
     }
   });
 </script>
-<script src="/daily.js?v=2"></script>
+<script src="/daily.js?v=3"></script>
 <script>
 (function () {
   if (!window.DailyTraining) return;
   const D = DailyTraining, s = D.load(), streak = D.currentStreak(s);
-  const done = D.PLAN.filter(g => s.results[g.id]).length;
+  const todays = D.plan(s), done = todays.filter(d => s.results[d.id]).length;
   const st = document.getElementById('dailyRowStatus'), btn = document.getElementById('dailyRowBtn');
   if (D.isComplete(s)) { st.textContent = 'Done today' + (streak ? ` · ${streak}-day streak` : ''); btn.textContent = 'View'; }
-  else if (done) { st.textContent = `${done}/${D.PLAN.length} done today`; btn.textContent = 'Continue'; }
+  else if (done) { st.textContent = `${done}/${todays.length} done today`; btn.textContent = 'Continue'; }
   else if (streak) { st.textContent = `${streak}-day streak`; }
 })();
 </script>

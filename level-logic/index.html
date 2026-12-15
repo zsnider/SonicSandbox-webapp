@@ -1809,5 +1809,25 @@ function _showBattleResult() {
     }
   });
 </script>
+<script src="/daily.js?v=3"></script>
+<script>
+// ── Daily Training mode (/level-logic/?daily=1) ──────────────────────────────
+DailyTraining.attach({
+  gameId: 'level-logic',
+  roundFn: 'newRound',
+  answerFns: ['submitAnswer'],
+  skipFns: ['skipRound'],
+  getScore: () => score, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
+  lock(p) {
+    setSource('loop');
+    document.getElementById('diffSelect').value = p.difficulty; setDifficulty(p.difficulty);
+    setDirection(p.direction, document.getElementById({ up: 'dirUp', down: 'dirDown' }[p.direction] || 'dirBoth'));
+  },
+  lockSelectors: ['#diffSelect', '#dirBoth', '#dirUp', '#dirDown', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { newRound(); },
+  stop() { clearTimeout(nextTimeout); stopPlayback(); },
+});
+</script>
 </body>
 </html>

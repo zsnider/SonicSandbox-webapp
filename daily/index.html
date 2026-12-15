@@ -54,7 +54,7 @@
   <header class="dh-head">
     <p class="dh-eyebrow" id="dhDate">Daily Training</p>
     <h1 class="dh-title">Today&rsquo;s training</h1>
-    <p class="dh-sub">Three short audio processing games, about five minutes. Settings are locked and every round plays a different loop. Each game opens with a quick pink-noise demo.</p>
+    <p class="dh-sub">A new mix of three short audio processing games every day, about five minutes. Settings are locked and every round plays a different loop. Each game opens with a quick pink-noise demo.</p>
   </header>
 
   <section class="dh-stats" aria-live="polite">
@@ -94,6 +94,7 @@
   .dh-game.done .dh-num { background:var(--green); border-color:var(--green); color:#101511; }
   .dh-info { flex:1; min-width:0; }
   .dh-name { font-weight:600; font-size:16px; margin-bottom:3px; }
+  .dh-var { font-family:'DM Mono',monospace; font-size:11px; font-weight:500; color:var(--g2); border:1px solid color-mix(in srgb,var(--g) 40%,transparent); border-radius:999px; padding:2px 8px; margin-left:6px; vertical-align:2px; }
   .dh-meta { font-size:12px; color:var(--muted); }
   .dh-meta .dh-set { font-family:'DM Mono',monospace; color:var(--g2); }
   .dh-status { text-align:right; flex:none; }
@@ -118,26 +119,26 @@
   @media (max-width:600px) { .dh { padding:28px 18px 56px; } .dh-stat { padding:12px 14px; } .dh-stat b { font-size:22px; } .dh-game { gap:12px; padding:14px; } .dh-meta .dh-set { display:none; } }
 </style>
 
-<script src="/daily.js?v=2"></script>
+<script src="/daily.js?v=3"></script>
 <script>
 (function () {
   const D = window.DailyTraining, s = D.load(), $ = id => document.getElementById(id);
   const now = new Date();
   $('dhDate').textContent = 'Daily Training · ' + D.TRACK.name + ' · ' + now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
 
-  const t = D.totals(s), next = D.nextGame(s), any = D.PLAN.some(g => s.results[g.id]);
+  const todays = D.plan(s), t = D.totals(s), next = D.nextDrill(s), any = todays.some(d => s.results[d.id]);
   $('dhStreak').textContent = D.currentStreak(s);
   $('dhBest').textContent = s.best || 0;
   $('dhScore').textContent = any ? t.score : '—';
 
-  $('dhGames').innerHTML = D.PLAN.map((g, i) => {
+  $('dhGames').innerHTML = todays.map((g, i) => {
     const r = s.results[g.id], isNext = next && next.id === g.id;
     const status = r
       ? `<b>${r.score}</b><small>${r.correct}/${r.total} correct</small><div class="dh-dots">${(r.rounds || []).map(c => `<i class="${c ? 'c' : ''}"></i>`).join('')}</div>`
       : (isNext ? '<span class="dh-tag">Up next</span>' : `<small>${g.rounds} rounds</small>`);
     return `<a class="dh-game${r ? ' done' : ''}${isNext ? ' next' : ''}" href="${D.gameUrl(g)}" style="--g:${g.accent};--g2:${g.accent2}">
       <div class="dh-num">${r ? '&#10003;' : i + 1}</div>
-      <div class="dh-info"><div class="dh-name">${g.name}</div><div class="dh-meta">${g.skill} &nbsp;·&nbsp; <span class="dh-set">${g.settings}</span></div></div>
+      <div class="dh-info"><div class="dh-name">${g.name} <span class="dh-var">${g.variant}</span></div><div class="dh-meta">${g.skill} &nbsp;·&nbsp; <span class="dh-set">${g.settings}</span></div></div>
       <div class="dh-status">${status}</div></a>`;
   }).join('');
 
@@ -148,7 +149,7 @@
   } else {
     btn.textContent = 'Done for today ✓';
     btn.classList.add('done'); btn.removeAttribute('href');
-    const again = $('dhAgain'); again.style.display = ''; again.href = D.gameUrl(D.PLAN[0]);
+    const again = $('dhAgain'); again.style.display = ''; again.href = D.gameUrl(todays[0]);
   }
 
   const done = new Set((s.history || []).map(h => h.date));
