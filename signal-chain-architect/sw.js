@@ -1,5 +1,6 @@
 // ── Signal Chain Architect Service Worker ─────────────────────────────────────
-const CACHE_NAME = 'signal-chain-architect-v4';
+const CACHE_NAME = 'signal-chain-architect-v5';
+const NETWORK_FIRST_SINCE = 4;   // first network-first version
 
 const ASSETS = [
   './',
@@ -19,17 +20,21 @@ self.addEventListener('install', event => {
 });
 
 // ── Activate: delete old caches ───────────────────────────────────────────────
+// Versions below NETWORK_FIRST_SINCE served everything cache-first, so pages
+// open under them can be running months-old scripts. When upgrading from one
+// of those, reload open pages once so they pick up the current code.
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key.startsWith('signal-chain-architect-') && key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const prefix = CACHE_NAME.replace(/-v\d+$/, '-v');
+    const old = (await caches.keys()).filter(k => k.startsWith(prefix) && k !== CACHE_NAME);
+    const fromCacheFirst = old.some(k => parseInt(k.slice(prefix.length), 10) < NETWORK_FIRST_SINCE);
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    if (fromCacheFirst) {
+      const pages = await self.clients.matchAll({ type: 'window' });
+      pages.forEach(c => c.navigate(c.url).catch(() => {}));
+    }
+  })());
 });
 
 // ── Fetch: cache-first, fall back to network ──────────────────────────────────

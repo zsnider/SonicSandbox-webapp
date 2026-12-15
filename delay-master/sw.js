@@ -1,5 +1,6 @@
 // ── Delay Master Service Worker ───────────────────────────────────────────────
-const CACHE_NAME = 'delay-master-v4';
+const CACHE_NAME = 'delay-master-v5';
+const NETWORK_FIRST_SINCE = 4;   // first network-first version
 
 const ASSETS = [
   './',
@@ -13,13 +14,22 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
+// ── Activate: delete old caches ───────────────────────────────────────────────
+// Versions below NETWORK_FIRST_SINCE served everything cache-first, so pages
+// open under them can be running months-old scripts. When upgrading from one
+// of those, reload open pages once so they pick up the current code.
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k.startsWith('delay-master-') && k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+  event.waitUntil((async () => {
+    const prefix = CACHE_NAME.replace(/-v\d+$/, '-v');
+    const old = (await caches.keys()).filter(k => k.startsWith(prefix) && k !== CACHE_NAME);
+    const fromCacheFirst = old.some(k => parseInt(k.slice(prefix.length), 10) < NETWORK_FIRST_SINCE);
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    if (fromCacheFirst) {
+      const pages = await self.clients.matchAll({ type: 'window' });
+      pages.forEach(c => c.navigate(c.url).catch(() => {}));
+    }
+  })());
 });
 
 self.addEventListener('fetch', event => {

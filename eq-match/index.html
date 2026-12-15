@@ -130,7 +130,7 @@
   .seg-divider { width: 1px; height: 20px; background: var(--border2); margin: 0 4px; }
 
   /* ── Rack settings (filters + ranges) ────────────────────────── */
-  .adv-toggle {
+  .rack-toggle {
     display: flex; align-items: center; gap: 8px;
     background: rgba(255,255,255,0.03); border: 1px solid var(--border2);
     border-radius: 10px; color: var(--muted);
@@ -138,18 +138,18 @@
     text-transform: uppercase; letter-spacing: 0.1em;
     padding: 10px 14px; cursor: pointer; transition: all 0.15s; width: 100%;
   }
-  .adv-toggle:hover { border-color: var(--accent); color: var(--text); }
-  .adv-toggle .collapse-arrow { font-size: 9px; transition: transform 0.2s; }
-  .adv-toggle.open .collapse-arrow { transform: rotate(90deg); }
+  .rack-toggle:hover { border-color: var(--accent); color: var(--text); }
+  .rack-toggle .collapse-arrow { font-size: 9px; transition: transform 0.2s; }
+  .rack-toggle.open .collapse-arrow { transform: rotate(90deg); }
 
-  .advanced-settings {
+  .rack-panel {
     display: none; flex-direction: column; gap: 10px;
     background: linear-gradient(180deg, var(--metal-1), var(--metal-2));
     border: 1px solid var(--border); border-radius: 12px; padding: 14px;
   }
-  .advanced-settings.open { display: flex; }
-  .adv-block { display: flex; flex-direction: column; gap: 8px; }
-  .adv-block-label {
+  .rack-panel.open { display: flex; }
+  .rack-block { display: flex; flex-direction: column; gap: 8px; }
+  .rack-block-label {
     font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
     text-transform: uppercase; color: var(--muted);
   }
@@ -165,15 +165,15 @@
     padding: 5px 8px; font-family: 'DM Mono', monospace; font-size: 12px; outline: none;
   }
   .num-input:focus { border-color: var(--accent); }
-  .adv-mini-btn {
+  .rack-mini-btn {
     font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 600;
     background: rgba(255,255,255,0.03); color: var(--text);
     border: 1px solid var(--border2); border-radius: 7px;
     padding: 6px 12px; cursor: pointer; transition: all 0.15s;
   }
-  .adv-mini-btn:hover { border-color: var(--accent); color: var(--accent2); }
+  .rack-mini-btn:hover { border-color: var(--accent); color: var(--accent2); }
   .range-hint { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
-  .adv-divider { height: 1px; background: var(--border); margin: 2px 0; }
+  .rack-divider { height: 1px; background: var(--border); margin: 2px 0; }
   .tier-select { width: 100%; }
 
   .fix-q-btn {
@@ -410,13 +410,13 @@
   </div>
 
   <!-- Filters & ranges -->
-  <button class="adv-toggle" id="advancedToggle" onclick="toggleAdvanced()">
+  <button class="rack-toggle" id="rackToggle" onclick="toggleAdvanced()">
     <span class="collapse-arrow">▶</span> Filters &amp; Ranges
   </button>
-  <div class="advanced-settings" id="advancedSettings">
+  <div class="rack-panel" id="rackPanel">
 
-    <div class="adv-block">
-      <span class="adv-block-label">Filter Types</span>
+    <div class="rack-block">
+      <span class="rack-block-label">Filter Types</span>
       <div class="filter-pills" id="filterSelection">
         <div class="pill active" data-type="peaking"   onclick="toggleFilterType('peaking', this)">Peaking</div>
         <div class="pill"        data-type="lowshelf"  onclick="toggleFilterType('lowshelf', this)">Low Shelf</div>
@@ -427,10 +427,10 @@
       </div>
     </div>
 
-    <div class="adv-divider"></div>
+    <div class="rack-divider"></div>
 
-    <div class="adv-block">
-      <span class="adv-block-label">Hz Range</span>
+    <div class="rack-block">
+      <span class="rack-block-label">Hz Range</span>
       <div class="range-line">
         <span class="mini-label">Min</span>
         <input class="num-input" type="number" id="freqMinInput" min="20" max="20000" step="1" value="20"
@@ -440,15 +440,15 @@
         <input class="num-input" type="number" id="freqMaxInput" min="20" max="20000" step="1" value="20000"
           onblur="syncFreqFromInput('max')"
           onkeydown="if(event.key==='Enter'){syncFreqFromInput('max');this.blur();}">
-        <button onclick="resetFreqRange()" class="adv-mini-btn">Reset</button>
+        <button onclick="resetFreqRange()" class="rack-mini-btn">Reset</button>
       </div>
       <span class="range-hint" id="freqRangeHint">20 Hz – 20 kHz</span>
     </div>
 
-    <div class="adv-divider"></div>
+    <div class="rack-divider"></div>
 
-    <div class="adv-block">
-      <span class="adv-block-label">Q Range</span>
+    <div class="rack-block">
+      <span class="rack-block-label">Q Range</span>
       <div class="range-line">
         <span class="mini-label">Min</span>
         <input class="num-input" type="number" id="qMinInput" min="0" max="20" step="0.1" value="0.5" oninput="updateQRange()">
@@ -637,8 +637,8 @@ document.addEventListener('click', () => {
 
 // ── Advanced settings toggle ──────────────────────────────────────────────────
 function toggleAdvanced() {
-  const btn = document.getElementById('advancedToggle');
-  const sec = document.getElementById('advancedSettings');
+  const btn = document.getElementById('rackToggle');
+  const sec = document.getElementById('rackPanel');
   const open = sec.classList.toggle('open');
   btn.classList.toggle('open', open);
   // The panel sits near the bottom of the page; bring it into view when opened
@@ -2366,7 +2366,7 @@ function _showEqBattleResult(myName, oppName) {
       if (p.types.includes('peaking')) { fixedQ = false; qMin = qMax = 1.4; } else { fixedQ = true; }
       updateMultBadge(); drawEQ();
     },
-    hideSelectors: ['.main > .settings-bar', '#advancedToggle', '#advancedSettings', 'button[onclick="newRound()"]'],
+    hideSelectors: ['.main > .settings-bar', '#rackToggle', '#rackPanel', 'button[onclick="newRound()"]'],
     lockSelectors: ['#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
     ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
     // EQ Match doesn't auto-advance: show a Next button once each round is checked
