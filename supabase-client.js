@@ -415,24 +415,21 @@ window.SonicSandbox = {
   },
 
   // Delete the current user's account and all associated data.
-  // Requires the `delete_user` SQL function in Supabase (run once in SQL Editor):
-  //
-  //   CREATE OR REPLACE FUNCTION delete_user()
-  //   RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public
-  //   AS $$
-  //   BEGIN
-  //     DELETE FROM scores WHERE user_id = auth.uid();
-  //     DELETE FROM auth.users WHERE id = auth.uid();
-  //   END;
-  //   $$;
-  //
+  // Uses the `delete_user` SQL function from
+  // supabase/migrations/20261216_account_deletion.sql (login, profile, scores,
+  // Dynamic levels, forum content and reports). Also clears this browser's caches.
   async deleteAccount() {
+    const uid = _currentUser?.id;
     if (!_currentUser) return { error: { message: 'Not signed in.' } };
     const { error } = await _sb.rpc('delete_user');
     if (error) {
       console.warn('[SonicSandbox] deleteAccount failed:', error.message);
       return { error };
     }
+    try {
+      if (uid) localStorage.removeItem('ss:stats-cache:' + uid);
+      if (localStorage.getItem('ss:stats-last-uid') === uid) localStorage.removeItem('ss:stats-last-uid');
+    } catch {}
     await _sb.auth.signOut();
     return { error: null };
   },

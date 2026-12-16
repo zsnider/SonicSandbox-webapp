@@ -171,7 +171,7 @@
   <div class="page-header">
     <p class="eyebrow">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: May 26, 2026 &nbsp;·&nbsp; Last updated: May 26, 2026</p>
+    <p class="meta">Effective date: May 26, 2026 &nbsp;·&nbsp; Last updated: December 16, 2026</p>
   </div>
 
   <div class="prose">
@@ -179,7 +179,10 @@
     <section>
       <div class="info-box">
         <p>
-          <strong>The short version:</strong> SonicSandbox collects only what's needed to run the site — your email address if you create an account, and your game scores if you play while signed in. We don't sell data, run ads, or share your information with anyone except the infrastructure providers that power the site.
+          <strong>The short version:</strong> you can play every game without an account, and we don't ask for anything to do so. If you create an account,
+          we store your email, your username if you choose one, and your scores and levels so your stats follow you. Your username, Ear Score, Daily Training
+          totals and forum posts can be seen by other visitors. We don't sell data, run ads or use tracking cookies, and you can delete your account
+          and its data at any time.
         </p>
       </div>
     </section>
@@ -187,7 +190,8 @@
     <section>
       <h2>1. Who we are</h2>
       <p>
-        SonicSandbox (<a href="https://sonicsandbox.app">sonicsandbox.app</a>) is an independent project providing interactive ear training games for music producers and audio engineers. If you have questions about this policy, contact us at <strong>contact@sonicsandbox.app</strong>.
+        SonicSandbox (<a href="https://sonicsandbox.app">sonicsandbox.app</a>) is an independent project providing free ear training games and lessons for
+        music producers, audio engineers and musicians. If you have questions about this policy, contact us at <strong>contact@sonicsandbox.app</strong>.
       </p>
     </section>
 
@@ -196,22 +200,36 @@
 
       <p><strong>If you create an account:</strong></p>
       <ul>
-        <li><strong>Email address</strong> — used to sign you in, send password reset emails, and identify your account. We don't send marketing emails.</li>
-        <li><strong>Password</strong> — stored as a salted hash by our authentication provider (Supabase). We never see or store your plaintext password.</li>
-        <li><strong>Username</strong> — optional. You can choose a display name that appears on stats and leaderboards. You can change or omit it at any time.</li>
+        <li><strong>Email address</strong>: used to sign you in, send password reset emails and identify your account. We don't send marketing emails.</li>
+        <li><strong>Password</strong>: if you sign up with email, your password is stored as a salted hash by our authentication provider (Supabase). We never see or store your plain-text password.</li>
+        <li><strong>Google or Discord sign-in</strong>: if you sign in this way, that service shares your email address and basic profile details (such as your name and avatar) with our authentication provider. We use your email to identify your account. We don't receive your Google or Discord password.</li>
+        <li><strong>Username</strong>: optional. It appears next to your forum posts, on leaderboards and on share cards you create. You can change it at any time.</li>
+        <li><strong>Leaderboard setting</strong>: whether you've chosen to appear on the leaderboards.</li>
       </ul>
 
-      <p><strong>If you play games while signed in:</strong></p>
+      <p><strong>If you play while signed in:</strong></p>
       <ul>
-        <li><strong>Game scores</strong> — the game name, whether you answered correctly, your round score, and a timestamp are saved to your account. This is what powers your personal stats page.</li>
+        <li><strong>Game rounds</strong>: the game, whether you answered correctly, your score, the settings you played with (such as difficulty, Dynamic level or Daily Training date) and a timestamp. This powers your stats page, Ear Score and leaderboards.</li>
+        <li><strong>Dynamic levels</strong>: your current and best level in each game, so your progress follows you between devices.</li>
+      </ul>
+
+      <p><strong>If you use the Community pages:</strong></p>
+      <ul>
+        <li><strong>Leaderboards</strong>: if you have a username, your username, Ear Score and Daily Training totals are shown publicly. You can hide yourself with the "Show me on leaderboards" toggle on the Community page.</li>
+        <li><strong>Forum</strong>: topics and replies you post are public, along with your username and the time you posted. If you report a post, we store the report and your reason so moderators can review it. Moderators can see who made a report.</li>
+        <li><strong>Battle Mode</strong>: you don't need an account to battle. A battle room stores the display names you and your opponent use, the game, round results and scores. Battle room details can be read by other visitors, which is how opponents find and join rooms. Battle rooms aren't linked to your account. The "online now" counts are worked out from live connections and aren't stored.</li>
       </ul>
 
       <p><strong>From all visitors (no account required):</strong></p>
       <ul>
-        <li><strong>Browser storage preferences</strong> — a handful of keys are stored in your browser's <code>localStorage</code> and <code>sessionStorage</code> to remember UI state (e.g. whether you prefer the desktop version, or have dismissed a banner). These never leave your device.</li>
+        <li><strong>Data kept in your browser</strong>: we use your browser's <code>localStorage</code> and <code>sessionStorage</code> to remember things like your settings, Dynamic levels, a cached copy of your stats and username (so pages load faster), your battle display name and whether you've dismissed a prompt. This stays on your device. If you're signed in, your Dynamic levels are also saved to your account.</li>
+        <li><strong>Your own audio files</strong>: if you load your own music into a game, it's processed entirely in your browser. Your files are never uploaded.</li>
+        <li><strong>Anonymous usage statistics</strong>: see Umami in Section 3.</li>
       </ul>
 
-      <p>We do <strong>not</strong> collect IP addresses directly, serve advertisements, or sell your data. We use a privacy-focused analytics tool (Umami) to measure aggregate page traffic — see Section 3 for details.</p>
+      <p><strong>Sharing:</strong> share cards and invite links are only created when you tap Share. When you send one to another app (such as WhatsApp, email or Instagram), that app's own privacy policy applies. Shared links include a short tag showing which app they were shared to, so we can count which ones bring visitors.</p>
+
+      <p>We do <strong>not</strong> serve advertisements, use tracking cookies or sell your data.</p>
     </section>
 
     <section>
@@ -219,80 +237,81 @@
       <p>SonicSandbox uses a small number of third-party services to operate:</p>
       <ul>
         <li>
-          <strong>Supabase</strong> (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">privacy policy</a>) — our backend database and authentication provider. Your account data and game scores are stored on Supabase's infrastructure, which is hosted on AWS in the United States. Supabase is SOC 2 Type II certified.
+          <strong>Supabase</strong> (<a href="https://supabase.com/privacy" target="_blank" rel="noopener">privacy policy</a>): our database and authentication provider. Your account, scores, levels and forum posts are stored on Supabase's cloud infrastructure.
         </li>
         <li>
-          <strong>Google Fonts</strong> (<a href="https://fonts.google.com/about" target="_blank" rel="noopener">privacy policy</a>) — fonts used for the site's typography are loaded from Google's CDN. Google may log the request (including your IP address) in accordance with their own privacy policy.
+          <strong>Google and Discord</strong>: only if you choose to sign in with them. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a> and <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's privacy policy</a>.
         </li>
         <li>
-          <strong>jsDelivr CDN</strong> — the Supabase JavaScript library is loaded from jsDelivr's CDN. No personal data is shared with jsDelivr; it serves only static files.
+          <strong>GitHub Pages</strong>: hosts the site's files. GitHub may keep basic server logs, which include IP addresses. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.
         </li>
         <li>
-          <strong>GitHub Pages</strong> — the site's static files are hosted on GitHub Pages (Microsoft). GitHub may collect basic server logs. See <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.
+          <strong>jsDelivr and cdnjs</strong>: public file servers that deliver the Supabase library and, on the Stats page, the Chart.js charting library. Like any web request, they receive your IP address to deliver the file. We don't send them any personal data.
         </li>
         <li>
-          <strong>Umami</strong> (<a href="https://umami.is/privacy" target="_blank" rel="noopener">privacy policy</a>) — a privacy-focused, open-source analytics platform used to measure aggregate page traffic (e.g. page views, referrers). Umami does not use cookies, does not track individual users across sessions, and does not share data with third parties. No personally identifiable information is collected.
+          <strong>Umami</strong> (<a href="https://umami.is/privacy" target="_blank" rel="noopener">privacy policy</a>): privacy-focused analytics that counts page views, referrers and a few anonymous actions (such as tapping Share or finishing a Dynamic round). Umami doesn't use cookies, doesn't build profiles of individual visitors and doesn't collect personal information.
         </li>
       </ul>
-      <p>We do not use any advertising networks, social media tracking pixels, or data brokers.</p>
+      <p>We don't use advertising networks, social media tracking pixels or data brokers.</p>
     </section>
 
     <section>
       <h2>4. How your data is stored and protected</h2>
       <p>
-        Account data (email, hashed password, username) and game scores are stored in a Supabase PostgreSQL database. Row-Level Security (RLS) is enforced on all tables, meaning each user can only read and write their own data.
+        Account data, scores, levels and forum content are stored in a Supabase PostgreSQL database. Row-level security is enabled on every table, so you can
+        only change your own data, and private data (like your email and individual rounds) can only be read by you. Public features such as leaderboards
+        and the forum only expose what's described in Section 2.
       </p>
       <p>
-        Authentication tokens are stored in your browser's <code>localStorage</code> by the Supabase client library. They are never sent to any server other than Supabase's authentication endpoints.
-      </p>
-      <p>
-        All traffic between your browser and Supabase is encrypted via TLS.
+        Sign-in tokens are stored in your browser's <code>localStorage</code> by the Supabase library and are only sent to Supabase.
+        All traffic between your browser and Supabase is encrypted with TLS.
       </p>
     </section>
 
     <section>
-      <h2>5. Data retention</h2>
-      <p>
-        Your data is retained for as long as you have an account. If you delete your account, your email address, username, and all game scores are permanently deleted from our database. This action is immediate and irreversible.
-      </p>
-      <p>
-        You can delete your account at any time from the <a href="/account/">Account</a> page.
-      </p>
+      <h2>5. Data retention and deleting your account</h2>
+      <p>We keep your account data for as long as you have an account. You can delete your account at any time from the <a href="/account/">Account page</a>. Deletion is immediate and can't be undone. It removes:</p>
+      <ul>
+        <li>your login, email address, username and leaderboard setting</li>
+        <li>all your scores and Dynamic levels</li>
+        <li>your forum replies and any reports you made</li>
+        <li>your forum topics. If other people have replied to a topic you started, the topic's title and text are replaced with "[deleted]" and your name is removed, so their replies stay readable.</li>
+      </ul>
+      <p>Battle rooms aren't linked to accounts. They hold only the display names and scores from that battle, and we may remove old ones at any time. Data kept in your browser stays there until you clear it; deleting your account clears the cached copy of your stats.</p>
     </section>
 
     <section>
       <h2>6. Your rights</h2>
       <p>Depending on where you live, you may have certain rights regarding your personal data:</p>
       <ul>
-        <li><strong>Access</strong> — request a copy of the data we hold about you.</li>
-        <li><strong>Correction</strong> — update your username or email address via the Account page.</li>
-        <li><strong>Deletion</strong> — delete your account and all associated data via the Account page, or by contacting us.</li>
-        <li><strong>Portability</strong> — request an export of your game score data.</li>
+        <li><strong>Access</strong>: ask for a copy of the data we hold about you. Your stats page also shows your scores at any time.</li>
+        <li><strong>Correction</strong>: change your username on the Account page. To change your email address, contact us.</li>
+        <li><strong>Deletion</strong>: delete your account and its data on the Account page, or contact us.</li>
+        <li><strong>Portability</strong>: ask for an export of your score data.</li>
+        <li><strong>Visibility</strong>: hide yourself from the leaderboards on the Community page, and edit or delete your own forum posts.</li>
       </ul>
-      <p>
-        To exercise any of these rights, use the self-service tools on the <a href="/account/">Account</a> page or contact us at <strong>contact@sonicsandbox.app</strong>. We'll respond within 30 days.
-      </p>
+      <p>To use any of these rights, use the tools on the site or contact us at <strong>contact@sonicsandbox.app</strong>. We'll respond within 30 days.</p>
     </section>
 
     <section>
       <h2>7. Children's privacy</h2>
       <p>
-        SonicSandbox is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has created an account, please contact us and we will delete it promptly.
+        SonicSandbox is not directed at children under 13, and we don't knowingly collect personal information from them. If you believe a child under 13
+        has created an account, contact us and we'll delete it promptly.
       </p>
     </section>
 
     <section>
       <h2>8. Changes to this policy</h2>
       <p>
-        If we make material changes to this policy, we'll update the "Last updated" date at the top of this page. We won't reduce your rights under this policy without providing reasonable notice.
+        When we make changes to this policy, we'll update the "Last updated" date at the top of this page. We won't reduce your rights under this policy
+        without reasonable notice.
       </p>
     </section>
 
     <section>
       <h2>9. Contact</h2>
-      <p>
-        Questions about this privacy policy? Reach us at <strong>contact@sonicsandbox.app</strong> or via the <a href="/about/">About page</a>.
-      </p>
+      <p>Questions about this privacy policy? Email <strong>contact@sonicsandbox.app</strong>.</p>
     </section>
 
   </div>
