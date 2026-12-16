@@ -383,13 +383,30 @@ body {
     <a class="nav-link" href="/games/">Games</a>
     <a class="nav-link" href="/learn/">Learn</a>
     <a class="nav-link" href="/stats/">Stats</a>
-    <a class="nav-link battle-active" href="/battle/">Battle</a>
-    <a class="nav-link" href="/community/">Community</a>
+    <a class="nav-link active" href="/community/">Community</a>
   </div>
   <div class="nav-right">
     <div id="authArea"></div>
   </div>
 </nav>
+
+<!-- Community tabs (Battle lives under Community) -->
+<style>
+  .cm-tabs-wrap { width: 100%; border-bottom: 1px solid var(--border); }
+  .cm-tabs { max-width: 1000px; margin: 0 auto; padding: 14px 28px 0; display: flex; gap: 26px; }
+  .cm-tab { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 0 2px 12px; border-bottom: 2px solid transparent; }
+  .cm-tab:hover { color: var(--text); }
+  .cm-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .cm-tab .soon { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
+  @media (max-width: 600px) { .cm-tabs { padding: 14px 18px 0; } }
+</style>
+<div class="cm-tabs-wrap">
+  <div class="cm-tabs">
+    <a class="cm-tab" href="/community/">Leaderboards</a>
+    <a class="cm-tab active" href="/battle/">Battle</a>
+    <a class="cm-tab" href="/community/#forum">Forum<span class="soon">Soon</span></a>
+  </div>
+</div>
 
 <!-- Hero -->
 <div class="battle-hero">

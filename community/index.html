@@ -40,6 +40,7 @@
     font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none;
     padding: 0 2px 12px; border-bottom: 2px solid transparent; cursor: pointer;
     background: none; border-top: 0; border-left: 0; border-right: 0; font-family: inherit;
+    text-decoration: none;
   }
   .tab:hover { color: var(--text); }
   .tab.active { color: var(--text); border-bottom-color: var(--accent); }
@@ -126,7 +127,6 @@
     <a class="nav-link" href="/games/">Games</a>
     <a class="nav-link" href="/learn/">Learn</a>
     <a class="nav-link" href="/stats/">Stats</a>
-    <a class="nav-link" href="/battle/">Battle</a>
     <a class="nav-link active" href="/community/">Community</a>
   </div>
   <div class="nav-right">
@@ -137,9 +137,10 @@
 <header class="page-header">
   <div class="page-header-inner">
     <h1>Community</h1>
-    <p>See how your ears stack up against everyone else's.</p>
+    <p>See how your ears stack up against everyone else's, or challenge someone head-to-head.</p>
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="leaderboards" role="tab">Leaderboards</button>
+      <a class="tab" href="/battle/">Battle</a>
       <button class="tab" data-tab="forum" role="tab">Forum<span class="soon">Soon</span></button>
     </div>
   </div>
@@ -204,11 +205,11 @@
 
   // ── Tabs (Leaderboards | Forum), remembered in the URL hash ──
   function showTab(name) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.querySelectorAll('.tab[data-tab]').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
     document.getElementById('tab-leaderboards').hidden = name !== 'leaderboards';
     document.getElementById('tab-forum').hidden = name !== 'forum';
   }
-  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab[data-tab]').forEach(t => t.addEventListener('click', () => {
     history.replaceState(null, '', t.dataset.tab === 'forum' ? '#forum' : location.pathname + location.search);
     showTab(t.dataset.tab);
   }));
