@@ -261,23 +261,39 @@ body {
   </div>
 </nav>
 
-<!-- Community tabs (Battle lives under Community) -->
+<!-- Community header (same as /community/; Battle is one of its tabs) -->
 <style>
-  .cm-tabs-wrap { width: 100%; border-bottom: 1px solid var(--border); }
-  .cm-tabs { max-width: 1000px; margin: 0 auto; padding: 14px 28px 0; display: flex; gap: 26px; }
+  /* Site amber here, so the top of the page matches the other Community tabs;
+     the battle content below keeps its own coral accent. */
+  nav { width: 100%; padding: 20px 32px; display: flex; align-items: center; }
+  nav .nav-logo span { color: #e3a83f; }
+  .cm-header {
+    width: 100%; align-self: stretch; padding: 36px 0 0;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .cm-header-inner { max-width: 1000px; margin: 0 auto; padding: 0 28px; }
+  .cm-header h1 { font-size: clamp(22px, 3vw, 34px); margin-bottom: 6px; color: var(--text); }
+  .cm-header p { font-size: 14px; color: var(--muted); }
+  .cm-tabs { display: flex; gap: 26px; margin-top: 26px; }
   .cm-tab { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 0 2px 12px; border-bottom: 2px solid transparent; }
   .cm-tab:hover { color: var(--text); }
-  .cm-tab.active { color: var(--text); border-bottom-color: var(--accent); }
-  .cm-tab .soon { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-left: 6px; }
-  @media (max-width: 600px) { .cm-tabs { padding: 14px 18px 0; } }
+  .cm-tab.active { color: var(--text); border-bottom-color: #e3a83f; }
+  @media (max-width: 600px) { .cm-header { padding-left: 18px; padding-right: 18px; } .cm-header-inner { padding: 0; } }
+  .battle-hero { padding-top: 40px; }
 </style>
-<div class="cm-tabs-wrap">
-  <div class="cm-tabs">
-    <a class="cm-tab" href="/community/">Leaderboards</a>
-    <a class="cm-tab active" href="/battle/">Battle</a>
-    <a class="cm-tab" href="/community/#forum">Forum</a>
+<header class="cm-header">
+  <div class="cm-header-inner">
+    <h1>Community</h1>
+    <p>See how your ears stack up against everyone else's, or challenge someone head-to-head.</p>
+    <div class="cm-tabs">
+      <a class="cm-tab" href="/community/">Leaderboards</a>
+      <a class="cm-tab active" href="/battle/">Battle</a>
+      <a class="cm-tab" href="/community/#forum">Forum</a>
+    </div>
   </div>
-</div>
+</header>
 
 <!-- Hero -->
 <div class="battle-hero">
