@@ -173,7 +173,7 @@
     save(s);
     if (justCompleted) {
       const t = totals(s);
-      try { if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'daily-training', correct: true, roundScore: t.score }); } catch (e) {}
+      try { if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'daily-training', correct: true, roundScore: t.score, settings: { date: today(), plan: s.plan.slice() } }); } catch (e) {}
       try { if (window.umami) umami.track('daily-training-complete', { score: t.score, streak: s.streak, plan: s.plan.join(',') }); } catch (e) {}
     }
     return { state: s, justCompleted };
@@ -495,10 +495,16 @@
       window[name] = function () {
         if (finished || results.length >= G.rounds) return;
         const s0 = cfg.getScore(), r0 = cfg.getRounds();
+        lastRound = null;
         const ret = orig.apply(this, arguments);
         const resolved = cfg.isAnswered ? cfg.isAnswered() : true;
         if (resolved && r0 > results.length) {
-          const points = Math.max(0, cfg.getScore() - s0);
+          // Use the weighted round score the game reports (ss:round), so the
+          // Daily total doesn't depend on the "weighted scoring" display toggle
+          // and is the same for everyone on the leaderboard. Fall back to the
+          // on-screen score change if a game didn't report one.
+          const reported = lastRound && Number.isFinite(lastRound.roundScore) ? lastRound.roundScore : null;
+          const points = Math.max(0, reported !== null ? reported : cfg.getScore() - s0);
           const correct = !isSkip && cfg.getStreak() > 0;
           results.push({ correct, points });
           paintDots();
@@ -507,6 +513,8 @@
         return ret;
       };
     };
+    let lastRound = null;
+    document.addEventListener('ss:round', e => { lastRound = e.detail || null; });
     (cfg.answerFns || ['submitAnswer']).forEach(n => wrap(n, false));
     (cfg.skipFns || []).forEach(n => wrap(n, true));
 

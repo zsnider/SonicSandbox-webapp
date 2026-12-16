@@ -89,6 +89,14 @@ body {
   justify-content: flex-end; gap: 12px;
 }
 
+/* Six links: tighten spacing before the phone breakpoint so nothing collides */
+@media (max-width: 900px) { .nav-center { gap: 18px; } }
+@media (max-width: 720px) {
+  .nav-center { gap: 13px; margin: 0 12px; }
+  .nav-link   { font-size: 12.5px; }
+  nav { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
 /* Mobile nav — collapse centre links on small screens */
 @media (max-width: 600px) {
   nav { padding: 16px 20px !important; }

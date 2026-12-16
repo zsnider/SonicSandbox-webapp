@@ -161,6 +161,27 @@ window.SonicSandbox = {
     return data;
   },
 
+  // ── Community leaderboards (SQL functions in 20261216_leaderboards.sql) ──
+  // kind: 'ear' → overall Ear Score; 'daily' → Daily Training for `date`
+  // (YYYY-MM-DD, the player's local plan date) over `days` days ending then.
+  // Works signed out (anon); signed in, the caller's own row is flagged is_me.
+  async getLeaderboard(kind, { date = null, days = 1, limit = 50 } = {}) {
+    const { data, error } = kind === 'daily'
+      ? await _sb.rpc('leaderboard_daily', { p_date: date, p_days: days, p_limit: limit })
+      : await _sb.rpc('leaderboard_ear_score', { p_limit: limit });
+    if (error) { console.warn('[SonicSandbox] leaderboard load failed:', error.message); throw error; }
+    return data || [];
+  },
+
+  // Show or hide the signed-in player on every leaderboard
+  async setLeaderboardHidden(hidden) {
+    if (!_currentUser) return { error: { message: 'Not signed in.' } };
+    const { error } = await _sb.from('profiles')
+      .update({ leaderboard_hidden: !!hidden }).eq('id', _currentUser.id);
+    if (!error) _profileCache = null;
+    return { error };
+  },
+
   // Every game's row for the signed-in player (for the Ear Score / skill profile)
   async getAllDynamicProgress() {
     if (!_currentUser) return [];

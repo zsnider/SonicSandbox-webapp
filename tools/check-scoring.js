@@ -47,3 +47,20 @@ console.log('OK: EQ Match is the highest, next is',rows[1][0],rows[1][2].m.toFix
   if (bad) process.exit(1);
   console.log('OK: ear-score.js matches the Dynamic ladders and multiplier maxima');
 }
+
+// ── The leaderboard SQL must use the same Ear Score table ──
+{
+  const fs=require('fs'), path=require('path');
+  const sql=fs.readFileSync(path.join(__dirname,'..','supabase','migrations','20261216_leaderboards.sql'),'utf8');
+  const block=sql.split('EAR_SCORE_WEIGHTS_START')[1].split('EAR_SCORE_WEIGHTS_END')[0];
+  const rowsSql=[...block.matchAll(/\('([a-z-]+)',\s*(\d+),\s*([\d.]+)\)/g)].map(m=>({id:m[1],levels:+m[2],weight:+m[3]}));
+  let bad=0;
+  for (const g of window.EarScore.GAMES) {
+    const r=rowsSql.find(x=>x.id===g.id);
+    if (!r) { console.log('FAIL: leaderboard SQL is missing',g.id); bad++; continue; }
+    if (r.levels!==g.levels || Math.abs(r.weight-g.weight)>1e-9) { console.log(`FAIL: leaderboard SQL ${g.id} = ${r.levels}/${r.weight}, ear-score.js = ${g.levels}/${g.weight}`); bad++; }
+  }
+  if (rowsSql.length!==window.EarScore.GAMES.length) { console.log('FAIL: leaderboard SQL has',rowsSql.length,'games'); bad++; }
+  if (bad) process.exit(1);
+  console.log('OK: leaderboard SQL matches ear-score.js');
+}
