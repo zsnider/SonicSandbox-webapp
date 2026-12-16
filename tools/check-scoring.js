@@ -7,7 +7,7 @@ const D3=['easy','medium','hard'], D4=['easy','medium','hard','pro','custom'];
 const G={
  'eq-match':{gainThreshold:[10,8,6,4,2,0,-1],difficulty:[1,2,3]},
  'freq-quiz':{gainAmount:[12,9,6,4,3,2],numBands:[2,3,4,5,6,7,8,9],direction:['boost','both','cut']},
- 'level-logic':{difficulty:['easy','medium','hard','expert']},
+ 'level-logic':{difficulty:['easy','medium','hard','expert'],direction:['up','both']},
  'quick-eq':{difficulty:D3,numBands:[1,2,3]},
  'signal-chain-architect':{difficulty:D3,chainLength:[2,3,4]},
  'compressor':{difficulty:D4,numParams:[1,2,3,4,5,6]},

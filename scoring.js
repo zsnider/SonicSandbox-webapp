@@ -44,8 +44,10 @@ window.ScoringEngine = (() => {
     return 1 + 0.15 * Math.log2(n / min);
   }
 
-  // Level Logic — keyed by difficulty string
-  const LEVEL_LOGIC = { easy: 1.0, medium: 1.5, hard: 2.5, expert: 4.0 };
+  // Level Logic — keyed by difficulty string, × direction
+  // "Both" doubles the answer choices (4 → 8) and adds louder/quieter uncertainty
+  const LEVEL_LOGIC     = { easy: 1.0, medium: 1.5, hard: 2.5, expert: 4.0 };
+  const LEVEL_LOGIC_DIR = { up: 1.0, down: 1.0, both: 1.15 };
 
   // Quick Compress — keyed by tier name
   // Subtle compression is hardest; easy (20:1) is very obvious
@@ -124,7 +126,7 @@ window.ScoringEngine = (() => {
       }
 
       case 'level-logic':
-        return LEVEL_LOGIC[settings.difficulty] ?? 1.0;
+        return (LEVEL_LOGIC[settings.difficulty] ?? 1.0) * (LEVEL_LOGIC_DIR[settings.direction] ?? 1.0);
 
       case 'quick-compress':
         return QUICK_COMPRESS[settings.tier] ?? 1.0;

@@ -682,6 +682,10 @@ kbd { font-family:'DM Mono', monospace; font-size:10px; background:var(--surface
       Use <kbd>Space</kbd> or <kbd>D</kbd> to toggle between
       the Target and a dry, unfiltered signal in real time. Trust your ears, not just your eyes.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as you get more answers right.
+    </p>
   </div>
 
   <hr class="help-divider">
@@ -1187,9 +1191,15 @@ function setDifficulty(d) {
   updateMultBadge();
 }
 
+// Settings that affect scoring (see /scoring.js); tagged with the level in Dynamic mode
+function qeSettings() {
+  const dyn = window.DynamicTraining ? DynamicTraining.tag('quick-eq') : {};
+  return { difficulty, numBands, ...dyn };
+}
+
 function updateMultBadge() {
   const el = document.getElementById('multBadge');
-  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('quick-eq', { difficulty, numBands });
+  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('quick-eq', qeSettings());
 }
 function setCurvesVisible(v) {
   showCurves = v;
@@ -1663,12 +1673,12 @@ function submitAnswer(choice) {
   stopPlayback();
 
   const isCorrect = choice === correctChoice;
-  const pts = window.ScoringEngine ? ScoringEngine.points('quick-eq', { difficulty, numBands }) : 100;
+  const pts = window.ScoringEngine ? ScoringEngine.points('quick-eq', qeSettings()) : 100;
   if (isCorrect) { correctCount++; streak++; scoreTotal += pts; }
   else { streak = 0; }
 
   if (window.SonicSandbox) {
-    SonicSandbox.saveScore({ game: 'quick-eq', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: { difficulty, numBands } });
+    SonicSandbox.saveScore({ game: 'quick-eq', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: qeSettings() });
   }
 
   // Battle mode: stop timer, submit answer, advance/end
@@ -1696,7 +1706,7 @@ function submitAnswer(choice) {
   updateScoreDisplay();
   addHistory(isCorrect);
   const _sd = document.getElementById('scoreDelta');
-  const _ml = window.ScoringEngine ? ScoringEngine.label('quick-eq', { difficulty, numBands }) : '×1.0';
+  const _ml = window.ScoringEngine ? ScoringEngine.label('quick-eq', qeSettings()) : '×1.0';
   if (_sd) { _sd.textContent = isCorrect ? `+${pts} pts  ${_ml}` : _ml; _sd.className = `score-delta ${isCorrect ? 'good' : 'bad'}`; }
 
   // Visual reveal
@@ -2257,6 +2267,7 @@ function _showBattleToast(msg) { showToast(msg); }
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/quick-eq.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=3"></script>
 <script>
 // ── Daily Training mode (/quick-eq/?daily=1) ─────────────────────────────────
 DailyTraining.attach({
@@ -2266,6 +2277,24 @@ DailyTraining.attach({
   getScore: () => scoreTotal, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
   lock() { setSource('loop'); setNumBands(1); setDifficulty('easy'); setCurvesVisible(true); },
   hideSelectors: ['.settings-card'],   // settings shown in the Daily Training bar instead
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  beforeRound() { if (loopFileNames.length > 1) { let n; do { n = Math.floor(Math.random() * loopFileNames.length); } while (n === loopIdx % loopFileNames.length); loopIdx = n; } },
+  start() { newRound(); },
+  stop() { clearTimeout(nextTimeout); stopPlayback(); },
+});
+</script>
+<script>
+// ── Dynamic mode (/quick-eq/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+DynamicTraining.attach({
+  gameId: 'quick-eq',
+  roundFn: 'newRound',
+  answerFns: ['submitAnswer'],
+  getScore: () => scoreTotal, getStreak: () => streak, isAnswered: () => answered,
+  apply(p) { setSource('loop'); setNumBands(p.numBands); setDifficulty(p.difficulty); setCurvesVisible(true); },
+  lockSelectors: ['#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom', '#showCurvesBtn', '#hideCurvesBtn',
+                  '#bands1', '#bands2', '#bands3', '#diffEasy', '#diffMedium', '#diffHard'],
+  hideSelectors: ['.new-round-btn'],
   ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
   beforeRound() { if (loopFileNames.length > 1) { let n; do { n = Math.floor(Math.random() * loopFileNames.length); } while (n === loopIdx % loopFileNames.length); loopIdx = n; } },
   start() { newRound(); },

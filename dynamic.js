@@ -48,6 +48,39 @@
   });
   const ALL9 = [63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
+  // Level Logic — 4 answer choices (8 with up + down). Rounds of 5.
+  const LL_STEPS = { easy: '3, 6, 9 or 12 dB', medium: '2, 3, 6 or 9 dB', hard: '1, 2, 3 or 6 dB', expert: '0.5, 1, 2 or 3 dB' };
+  const llLevel = (difficulty, direction, unlock) => ({
+    params: { difficulty, direction },
+    chips: [direction === 'up' ? 'B is louder' : 'B is louder or quieter', LL_STEPS[difficulty]],
+    unlock,
+  });
+
+  // Quick EQ — 2 choices. Rounds of 8.
+  const QE_GAIN = { easy: '±9–14 dB bands', medium: '±5–9 dB bands', hard: '±3–6 dB bands' };
+  const qeLevel = (difficulty, numBands, unlock) => ({
+    params: { difficulty, numBands },
+    chips: [numBands === 1 ? '1 band' : `${numBands} bands`, QE_GAIN[difficulty]],
+    unlock,
+  });
+
+  // Quick Compress — 2 choices. Rounds of 8.
+  const qcLevel = (tier, ratio, thresh, unlock) => ({
+    params: { tier },
+    chips: [`Ratio ${ratio}:1`, `Threshold −${thresh} dB`],
+    unlock,
+  });
+
+  // Two-choice games: a guesser gets 50%, so use longer rounds and a higher bar.
+  // Up: 7+ of 8 (a pure guesser passes ~3.5% of rounds). Down: 4 or fewer (chance level).
+  const TWO_CHOICE = {
+    rounds: 8,
+    up:   r => r.correct >= 7,
+    down: r => r.correct <= 4,
+    rule: 'Get 7 of 8 right to level up. Get 4 or fewer right and you drop a level.',
+    upHint: 'Get 7 of 8 right to level up.',
+  };
+
   const LADDERS = {
     'freq-quiz': {
       name: 'Freq Quiz', accent: '#4fa3a5', accent2: '#7fc6c4',
@@ -69,6 +102,50 @@
         fqLevel(ALL9,                             3, 'both',  'Very subtle: ±3 dB.'),
         fqLevel(ALL9,                             2, 'both',  'Expert: ±2 dB.'),
         fqLevel(ALL9,                             2, 'cut',   'Cuts only at −2 dB: the hardest to hear.'),
+      ],
+    },
+
+    'level-logic': {
+      name: 'Level Logic', accent: '#d6a232', accent2: '#e9c26b',
+      rounds: 5,
+      up:   r => r.correct >= 4,
+      down: r => r.correct <= 1,
+      rule: 'Get 4 of 5 right to level up. Get 1 or fewer right and you drop a level.',
+      upHint: 'Get 4 of 5 right to level up.',
+      levels: [
+        llLevel('easy',   'up',   'B is always louder. Name how many dB.'),
+        llLevel('easy',   'both', 'B can now be quieter than A, too.'),
+        llLevel('medium', 'up',   'Smaller steps (2–9 dB). B is louder.'),
+        llLevel('medium', 'both', 'Smaller steps, louder or quieter.'),
+        llLevel('hard',   'up',   'Small steps (1–6 dB). B is louder.'),
+        llLevel('hard',   'both', 'Small steps, louder or quieter.'),
+        llLevel('expert', 'up',   'Tiny steps, down to 0.5 dB. B is louder.'),
+        llLevel('expert', 'both', 'Tiny steps, louder or quieter.'),
+      ],
+    },
+
+    'quick-eq': {
+      name: 'Quick EQ', accent: '#7c8fb0', accent2: '#a3b3cd',
+      ...TWO_CHOICE,
+      levels: [
+        qeLevel('easy',   1, 'One big EQ band. Pick the curve you hear.'),
+        qeLevel('easy',   2, 'Two bands in each curve.'),
+        qeLevel('medium', 1, 'Smaller boosts and cuts (±5–9 dB), one band.'),
+        qeLevel('medium', 2, 'Smaller boosts and cuts, two bands.'),
+        qeLevel('hard',   1, 'Subtle boosts and cuts (±3–6 dB), one band.'),
+        qeLevel('hard',   2, 'Subtle, two bands.'),
+        qeLevel('hard',   3, 'Subtle, three bands.'),
+      ],
+    },
+
+    'quick-compress': {
+      name: 'Quick Compress', accent: '#7fae7a', accent2: '#a6cb9f',
+      ...TWO_CHOICE,
+      levels: [
+        qcLevel('easy',   20,  30, 'Heavy compression. Pick the compressed version.'),
+        qcLevel('medium', 8,   24, 'Medium compression: 8:1.'),
+        qcLevel('hard',   4,   18, 'Lighter compression: 4:1.'),
+        qcLevel('subtle', 2.5, 14, 'Subtle compression: 2.5:1.'),
       ],
     },
   };
@@ -153,8 +230,8 @@
   function dynamicUrl() { return location.pathname + '?dynamic=1'; }
 
   // ── Mode switch (Free play | Dynamic) at the start of the settings bar ──
-  function injectModeSwitch(dynamicOn) {
-    const row = document.querySelector('.settings-bar .settings-row');
+  function injectModeSwitch(dynamicOn, rowSel) {
+    const row = document.querySelector(rowSel || '.settings-bar .settings-row, .settings-card .settings-row');
     if (!row || row.querySelector('.dyn-mode')) return;
     const wrap = document.createElement('span');
     wrap.className = 'dyn-mode';
@@ -189,6 +266,9 @@
    *   getRaw(),                  // optional: raw 0–100 of the last answer (accuracy games)
    *   apply(params, level),      // set the game to this level's settings
    *   lockSelectors: [...],      // controls the ladder decides
+   *   hideSelectors: [...],      // controls to hide (e.g. "New Round", which would skip for free)
+   *   modeSwitchRow: 'selector', // optional: where the Free play | Dynamic switch goes
+   *   beforeRound(),             // optional, runs before every question
    *   ready(),                   // optional promise awaited before start
    *   start(),                   // begin the first question (called from a click)
    *   stop(),                    // silence the game's audio
@@ -198,7 +278,7 @@
     const L = LADDERS[cfg.gameId];
     if (!L) return null;
     const on = isDynamicMode();
-    if (on || isPlainPage()) injectModeSwitch(on);
+    if (on || isPlainPage()) injectModeSwitch(on, cfg.modeSwitchRow);
     if (!on) return null;
 
     injectCSS();
@@ -214,6 +294,7 @@
     }
     applyLevel();
     lockControls(cfg, true);
+    (cfg.hideSelectors || []).forEach(sel => document.querySelectorAll(sel).forEach(el => el.classList.add('dt-hidden')));
 
     // HUD strip under the game bar
     const hud = document.createElement('div');
@@ -246,6 +327,7 @@
           const correct = !isSkip && cfg.getStreak() > 0;
           const raw = isSkip ? 0 : (cfg.getRaw ? cfg.getRaw() : (correct ? 100 : 0));
           results.push({ correct, points, raw });
+          questionOpen = false;
           paintHud();
         }
         return ret;
@@ -257,14 +339,23 @@
     // Wrap the question function: after the last question, score the round
     const roundName = cfg.roundFn || 'newRound';
     const origRound = window[roundName];
+    let questionOpen = false;
     window[roundName] = function () {
       if (finished) return;
+      // Moving on from an unanswered question (New Round, Enter…) counts as a miss
+      if (questionOpen && cfg.isAnswered && !cfg.isAnswered()) {
+        results.push({ correct: false, points: 0, raw: 0 });
+        questionOpen = false;
+        paintHud();
+      }
       if (results.length >= L.rounds) { finishRound(); return; }
+      try { cfg.beforeRound && cfg.beforeRound(); } catch (e) {}
+      questionOpen = true;
       return origRound.apply(this, arguments);
     };
 
     function startRound() {
-      results = [];
+      results = []; questionOpen = false;
       levelAtStart = prog.level;
       applyLevel();
       finished = false; inRound = true;

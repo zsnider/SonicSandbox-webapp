@@ -466,6 +466,10 @@
       your ear on subtler level differences. Enable <strong>Both</strong> directions once you're
       comfortable identifying boosts — cuts require the same skill but in reverse.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as you get more answers right.
+    </p>
   </div>
 
   <hr class="help-divider">
@@ -634,9 +638,15 @@ function setDifficulty(d) {
   if (roundActive && !answered) newRound();
 }
 
+// Settings that affect scoring (see /scoring.js); tagged with the level in Dynamic mode
+function llSettings() {
+  const dyn = window.DynamicTraining ? DynamicTraining.tag('level-logic') : {};
+  return { difficulty, direction, ...dyn };
+}
+
 function updateMultBadge() {
   const el = document.getElementById('multBadge');
-  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('level-logic', { difficulty });
+  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('level-logic', llSettings());
 }
 
 function updateRangeBadge() {
@@ -648,6 +658,7 @@ function updateRangeBadge() {
 
 function setDirection(d, el) {
   direction = d;
+  updateMultBadge();
   ['dirBoth','dirUp','dirDown'].forEach(id => document.getElementById(id).classList.remove('active'));
   el.classList.add('active');
   buildDbGrid();
@@ -1018,9 +1029,9 @@ function submitAnswer(clickedDb) {
   drawMeter(targetDb, true);
 
   const isCorrect = (parseFloat(clickedDb) === parseFloat(targetDb));
-  const pts = window.ScoringEngine ? ScoringEngine.points('level-logic', { difficulty }) : 100;
+  const pts = window.ScoringEngine ? ScoringEngine.points('level-logic', llSettings()) : 100;
   if (isCorrect) { score += pts; streak++; correctCount++; } else streak = 0;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'level-logic', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: { difficulty } });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'level-logic', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: llSettings() });
 
   // Battle mode
   if (_battleMode && window.BattleRoom) {
@@ -1063,7 +1074,7 @@ function submitAnswer(clickedDb) {
 
   document.getElementById('promptCard').classList.add(isCorrect ? 'correct-flash' : 'wrong-flash');
   const ri = document.getElementById('resultInline');
-  const _multLbl = window.ScoringEngine ? ScoringEngine.label('level-logic', { difficulty }) : '×1.0';
+  const _multLbl = window.ScoringEngine ? ScoringEngine.label('level-logic', llSettings()) : '×1.0';
   ri.textContent = isCorrect ? `✓ Correct   +${pts} pts  ${_multLbl}` : `✗ Incorrect — ${fmtDb(targetDb)} dB`;
   ri.className   = `result-msg-inline ${isCorrect ? 'show-correct' : 'show-wrong'}`;
 
@@ -1816,6 +1827,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/level-logic.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=3"></script>
 <script>
 // ── Daily Training mode (/level-logic/?daily=1) ──────────────────────────────
 DailyTraining.attach({
@@ -1825,6 +1837,26 @@ DailyTraining.attach({
   skipFns: ['skipRound'],
   getScore: () => score, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
   lock(p) {
+    setSource('loop');
+    document.getElementById('diffSelect').value = p.difficulty; setDifficulty(p.difficulty);
+    setDirection(p.direction, document.getElementById({ up: 'dirUp', down: 'dirDown' }[p.direction] || 'dirBoth'));
+  },
+  lockSelectors: ['#diffSelect', '#dirBoth', '#dirUp', '#dirDown', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { newRound(); },
+  stop() { clearTimeout(nextTimeout); stopPlayback(); },
+});
+</script>
+<script>
+// ── Dynamic mode (/level-logic/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+DynamicTraining.attach({
+  gameId: 'level-logic',
+  roundFn: 'newRound',
+  answerFns: ['submitAnswer'],
+  skipFns: ['skipRound'],
+  getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+  apply(p) {
     setSource('loop');
     document.getElementById('diffSelect').value = p.difficulty; setDifficulty(p.difficulty);
     setDirection(p.direction, document.getElementById({ up: 'dirUp', down: 'dirDown' }[p.direction] || 'dirBoth'));

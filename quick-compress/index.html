@@ -651,6 +651,10 @@ button.ctrl {
     <p>
       As you get more accurate, move to harder tiers where the compression becomes subtler and harder to detect.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as you get more answers right.
+    </p>
   </div>
 
   <hr class="help-divider">
@@ -712,6 +716,11 @@ const TIERS = {
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let currentTier    = 'easy';
+// Settings that affect scoring (see /scoring.js); tagged with the level in Dynamic mode
+function qcSettings() {
+  const dyn = window.DynamicTraining ? DynamicTraining.tag('quick-compress') : {};
+  return { tier: currentTier, ...dyn };
+}
 let compressedSide = null;   // 'A' or 'B'
 let listeningTo    = 'A';
 let roundActive    = false;
@@ -773,7 +782,7 @@ function setTier(t) {
 
 function updateMultBadge() {
   const el = document.getElementById('multBadge');
-  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('quick-compress', { tier: currentTier });
+  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('quick-compress', qcSettings());
 }
 
 // ── Round ─────────────────────────────────────────────────────────────────────
@@ -830,10 +839,10 @@ function selectAnswer(side) {
   answered = true;
 
   const correct = (side === compressedSide);
-  const pts = window.ScoringEngine ? ScoringEngine.points('quick-compress', { tier: currentTier }) : 100;
+  const pts = window.ScoringEngine ? ScoringEngine.points('quick-compress', qcSettings()) : 100;
   if (correct) { totalScore += pts; streak++; correctCount++; }
   else streak = 0;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'quick-compress', correct, rawScore: correct ? 100 : 0, settings: { tier: currentTier } });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'quick-compress', correct, rawScore: correct ? 100 : 0, settings: qcSettings() });
 
   document.getElementById('scoreVal').textContent    = totalScore;
   document.getElementById('streakVal').textContent   = streak;
@@ -865,7 +874,7 @@ function selectAnswer(side) {
 
   document.getElementById('promptBar').classList.add(correct ? 'correct-flash' : 'wrong-flash');
   const ri = document.getElementById('resultInline');
-  const _multLbl = window.ScoringEngine ? ScoringEngine.label('quick-compress', { tier: currentTier }) : '×1.0';
+  const _multLbl = window.ScoringEngine ? ScoringEngine.label('quick-compress', qcSettings()) : '×1.0';
   ri.textContent = correct ? `✓ Correct   +${pts} pts  ${_multLbl}` : `✗ Incorrect — it was ${compressedSide}`;
   ri.className   = `result-inline ${correct ? 'good' : 'bad'}`;
 
@@ -1886,6 +1895,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/quick-compress.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=3"></script>
 <script>
 // ── Daily Training mode (/quick-compress/?daily=1) ───────────────────────────
 DailyTraining.attach({
@@ -1896,6 +1906,22 @@ DailyTraining.attach({
   lock(p) { setSource('loop'); document.getElementById('tierSelect').value = p.tier; setTier(p.tier); },
   lockSelectors: ['#tierSelect', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
   hideSelectors: ['button[onclick="newRound()"]'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { newRound(); },
+  stop() { clearTimeout(window._nextTimeout); stopAudio(); },
+});
+</script>
+<script>
+// ── Dynamic mode (/quick-compress/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+DynamicTraining.attach({
+  gameId: 'quick-compress',
+  roundFn: 'newRound',
+  answerFns: ['selectAnswer'],
+  getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
+  apply(p) { setSource('loop'); document.getElementById('tierSelect').value = p.tier; setTier(p.tier); },
+  lockSelectors: ['#tierSelect', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+  hideSelectors: ['.new-round-btn'],
   ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
   start() { newRound(); },
   stop() { clearTimeout(window._nextTimeout); stopAudio(); },
