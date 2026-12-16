@@ -23,3 +23,12 @@ npm-debug.log*
 # Build output
 dist/
 build/
+
+# Local scratch / tooling (not part of the site)
+Claude outputs/
+supabase/.temp/
+Demos/recordings/
+Demos/.venv/
+.venv/
+__pycache__/
+*.pyc
