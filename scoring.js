@@ -16,11 +16,16 @@
 // round_score is always rawScore × rawMultiplier (the weighted toggle only changes
 // what is displayed in-game).
 //
+// VERSION is saved with every score (settings.v). v1 is archived at
+// /archive/scoring/scoring-v1.js; rows with settings = NULL were scored with v1.
+//
 // Conventions: the easiest settings of every game are ×1.0. Games keep different
-// ceilings on purpose (the hardest EQ Match is much harder than the hardest Spatial).
+// ceilings on purpose. EQ Match at max (3 bands, 0 dB tier, ×6.4) is the hardest
+// thing on the site and must stay the highest multiplier of any game.
 
 window.ScoringEngine = (() => {
 
+  const VERSION = 2;
   const LS_KEY = 'ss_weighted_scoring';
 
   // ── Multiplier tables ────────────────────────────────────────────────────────
@@ -28,14 +33,15 @@ window.ScoringEngine = (() => {
   // Freq Quiz — three axes multiplied together:
   //   gainAmount (dB): smaller boost/cut = harder to detect
   //   numBands: active answer choices (min 2). More choices = lower guess rate.
-  //     factor = 1 + 0.35 × log2(numBands / 2) → 2: 1.0, 3: 1.2, 4: 1.35, 5: 1.46, 7: 1.63, 9: 1.76
+  //     factor = 1 + 0.15 × log2(numBands / 2) → 2: 1.0, 4: 1.15, 6: 1.24, 9: 1.33
   //   direction: cuts are harder to hear than boosts; "both" adds uncertainty
-  const FREQ_QUIZ     = { 12: 1.0, 9: 1.2, 6: 1.5, 4: 2.0, 3: 2.5, 2: 3.5 };
-  const FREQ_QUIZ_DIR = { boost: 1.0, both: 1.15, cut: 1.25 };
+  // Ceiling: ±2 dB · 9 bands · cut = ×3.8 (well below EQ Match's ×6.4)
+  const FREQ_QUIZ     = { 12: 1.0, 9: 1.15, 6: 1.4, 4: 1.75, 3: 2.1, 2: 2.6 };
+  const FREQ_QUIZ_DIR = { boost: 1.0, both: 1.05, cut: 1.1 };
   const FREQ_QUIZ_MIN_BANDS = 2;
   function choiceFactor(n, min) {
     if (!n || n <= min) return 1.0;
-    return 1 + 0.35 * Math.log2(n / min);
+    return 1 + 0.15 * Math.log2(n / min);
   }
 
   // Level Logic — keyed by difficulty string
@@ -280,6 +286,6 @@ window.ScoringEngine = (() => {
     return fmt(multiplier(game, settings));
   }
 
-  return { multiplier, rawMultiplier, points, label, effectiveLabel, weightedEnabled, setWeighted };
+  return { VERSION, multiplier, rawMultiplier, points, label, effectiveLabel, weightedEnabled, setWeighted };
 
 })();

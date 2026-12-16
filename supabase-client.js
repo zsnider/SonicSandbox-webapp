@@ -175,6 +175,7 @@ window.SonicSandbox = {
   async saveScore({ game, correct, roundScore = null, rawScore = null, settings = null }) {
     if (rawScore !== null && settings && window.ScoringEngine) {
       roundScore = Math.round(rawScore * ScoringEngine.rawMultiplier(game, settings));
+      settings = { ...settings, v: ScoringEngine.VERSION };  // which scoring version produced round_score
     }
     // Let page features (e.g. share cards) count rounds, signed in or not.
     try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore } })); } catch {}
