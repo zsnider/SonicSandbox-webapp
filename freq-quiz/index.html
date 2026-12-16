@@ -701,7 +701,10 @@ function setGainAmount(v) {
 }
 
 // Settings that affect scoring: gain, number of active bands, boost/cut/both
-function fqSettings() { return { gainAmount, numBands: activeFreqs.size, direction }; }
+function fqSettings() {
+  const dyn = window.DynamicTraining ? DynamicTraining.tag('freq-quiz') : {};
+  return { gainAmount, numBands: activeFreqs.size, direction, ...dyn };
+}
 
 function updateMultBadge() {
   const el = document.getElementById('multBadge');
@@ -2097,6 +2100,7 @@ function _showBattleToast(msg) {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/freq-quiz.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=1"></script>
 <script>
 // ── Daily Training mode (/freq-quiz/?daily=1) ────────────────────────────────
 DailyTraining.attach({
@@ -2113,6 +2117,33 @@ DailyTraining.attach({
     FREQS.forEach(f => {
       const p = document.getElementById('ftog-' + f); if (!p) return;
       p.classList.toggle('active', activeFreqs.has(f)); p.classList.toggle('inactive', !activeFreqs.has(f));
+    });
+    applyFreqVisibility();
+  },
+  lockSelectors: ['#gainSelect', '#dirBoth', '#dirBoost', '#dirCut', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom', '#freqTogglesRow'],
+  ready: () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); }),
+  start() { newRound(); },
+  stop() { clearTimeout(nextTimeout); stopPlayback(); },
+});
+</script>
+<script>
+// ── Dynamic mode (/freq-quiz/?dynamic=1) ─────────────────────────────────────
+// Ladder lives in /dynamic.js. Each level sets gain, direction and active bands.
+DynamicTraining.attach({
+  gameId: 'freq-quiz',
+  roundFn: 'newRound',
+  answerFns: ['submitAnswer'],
+  skipFns: ['skipRound'],
+  getScore: () => score, getStreak: () => streak, getRounds: () => totalRounds, isAnswered: () => answered,
+  apply(p) {
+    setSource('loop');
+    const sel = document.getElementById('gainSelect'); sel.value = String(p.gain); setGainAmount(p.gain);
+    const dirEl = { boost: 'dirBoost', cut: 'dirCut', both: 'dirBoth' }[p.direction];
+    setDirection(p.direction, document.getElementById(dirEl));
+    activeFreqs = new Set(p.freqs);
+    FREQS.forEach(f => {
+      const pill = document.getElementById('ftog-' + f); if (!pill) return;
+      pill.classList.toggle('active', activeFreqs.has(f)); pill.classList.toggle('inactive', !activeFreqs.has(f));
     });
     applyFreqVisibility();
   },
