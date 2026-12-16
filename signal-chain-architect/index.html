@@ -394,6 +394,10 @@
       in the order you think they appear. Press <strong>Submit</strong> to check.
     </p>
     <p>Increase the chain length to identify more effects at once. Harder difficulties make each effect more subtle.</p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as your accuracy improves.
+    </p>
   </div>
   <hr class="help-divider">
   <div class="help-block">
@@ -540,7 +544,9 @@ function generateRound() {
   roundParams={}; chosen.forEach(n=>{ roundParams[n]=PARAMS[difficulty][n](); });
   targetEffects=chosen.map(n=>({name:n,params:roundParams[n]}));
   userSlots=new Array(effectiveLength).fill(null);
-  let pal; do { pal=shuffle(chosen); } while (pal.every((v,i)=>v===chosen[i]) && chosen.length>1);
+  // Fully random palette: excluding the correct order would give the answer away
+  // (with 2 effects, the answer would always be the palette reversed).
+  const pal=shuffle(chosen);
   paletteOrder=pal;
   answered=false; roundActive=true; currentMonitor='target'; selectedBlock=null; dragSrc=null;
   totalRounds++;
@@ -870,7 +876,7 @@ function finaliseRound(skipped) {
   const weightedScore=Math.round(roundScore*mult);
   if (isPerfect){ correctCount++; streak++; } else { streak=0; }
   scoreTotal+=weightedScore;
-  if (window.SonicSandbox) SonicSandbox.saveScore({game:'signal-chain-architect',correct:isPerfect,rawScore:roundScore,settings:{difficulty,chainLength}});
+  if (window.SonicSandbox) SonicSandbox.saveScore({game:'signal-chain-architect',correct:isPerfect,rawScore:roundScore,settings:{difficulty,chainLength,...(window.DynamicTraining ? DynamicTraining.tag('signal-chain-architect') : {})}});
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
@@ -1406,6 +1412,34 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=5"></script>
 <script src="/game-demos/signal-chain-architect.js?v=1"></script>
+<script>
+// ── Dynamic mode (/signal-chain-architect/?dynamic=1) ────────────────────────
+// Ladder lives in /dynamic.js. All four effects stay enabled; the level sets
+// how heavy the effects are and how many are in the chain.
+(function () {
+  const loopsReady = () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); });
+  DynamicTraining.attach({
+    gameId: 'signal-chain-architect',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    skipFns: ['skipRound'],
+    getScore: () => scoreTotal, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      setSource('loop');
+      enabledEffects = EFFECT_NAMES.slice();
+      document.querySelectorAll('.eff-toggle-btn').forEach(b => b.classList.add('active'));
+      setDifficulty(p.difficulty);
+      setChainLength(p.chain);
+    },
+    lockSelectors: ['.eff-toggle-btn', '#chain2', '#chain3', '#chain4', '#diffEasy', '#diffMedium', '#diffHard', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['button[onclick="newRound()"]'],
+    ready: loopsReady,
+    start() { newRound(); },
+    stop() { clearTimeout(nextTimeout); stopPlayback(); },
+  });
+})();
+</script>
 </body>
 </html>

@@ -112,17 +112,21 @@
   // Compressor — only threshold, ratio and knee change the scored curve
   const coLevel = (active, ranges, chips, unlock) => ({ params: { active, ...ranges }, chips, unlock });
 
+  // Signal Chain Architect
+  const SCA_DIFF = { easy: 'Heavy settings', medium: 'Moderate settings', hard: 'Subtle settings' };
+  const scaLevel = (difficulty, chain, unlock) => ({ params: { difficulty, chain }, chips: [`${chain} effects`, SCA_DIFF[difficulty]], unlock });
+
   // Reverb / Distortion — parameter sets; Delay — parameters × range width
   const pLevel = (difficulty, active, chips, unlock) => ({ params: { difficulty, active }, chips, unlock });
 
-  // Two-choice games: a guesser gets 50%, so use longer rounds and a higher bar.
-  // Up: 7+ of 8 (a pure guesser passes ~3.5% of rounds). Down: 4 or fewer (chance level).
+  // Two-choice games: a guesser gets 50%, so use longer rounds.
+  // Up: 6+ of 8 (a pure guesser passes ~14% of rounds). Down: 3 or fewer.
   const TWO_CHOICE = {
     rounds: 8,
-    up:   r => r.correct >= 7,
-    down: r => r.correct <= 4,
-    rule: 'Get 7 of 8 right to level up. Get 4 or fewer right and you drop a level.',
-    upHint: 'Get 7 of 8 right to level up.',
+    up:   r => r.correct >= 6,
+    down: r => r.correct <= 3,
+    rule: 'Get 6 of 8 right to level up. Get 3 or fewer right and you drop a level.',
+    upHint: 'Get 6 of 8 right to level up.',
   };
 
   const LADDERS = {
@@ -245,9 +249,26 @@
       levels: [
         coLevel(['threshold'],                  { threshold: [-40, -10], ratio: [4, 20] },  ['Match: threshold', 'Ratio 4:1 or higher'], 'Find the threshold. The ratio is strong, so it’s easy to hear.'),
         coLevel(['ratio'],                      { threshold: [-40, -20], ratio: [1.5, 20] }, ['Match: ratio', 'Threshold −40 to −20 dB'], 'Find the ratio. Everything else already matches.'),
+        coLevel(['knee'],                       { threshold: [-40, -20], ratio: [4, 20] },  ['Match: knee', 'Ratio 4:1 or higher'], 'Find the knee: a hard corner or a soft, gradual one.'),
         coLevel(['threshold', 'ratio'],         { threshold: [-40, -10], ratio: [2, 20] },  ['Match: threshold + ratio', 'Threshold −40 to −10 dB'], 'Threshold and ratio together.'),
         coLevel(['threshold', 'ratio'],         { threshold: [-60, 0],   ratio: [1.5, 20] }, ['Match: threshold + ratio', 'Full ranges'], 'Full ranges: gentle ratios and extreme thresholds.'),
         coLevel(['threshold', 'ratio', 'knee'], { threshold: [-60, 0],   ratio: [1.5, 20] }, ['Match: threshold + ratio + knee', 'Full ranges'], 'The knee joins in: hard or soft corners.'),
+      ],
+    },
+
+    // Signal Chain Architect — put 2–4 effects in the order you hear.
+    // Each answer scores the share of slots in the right place (0–100).
+    'signal-chain-architect': {
+      name: 'Signal Chain Architect', accent: '#8aa64a', accent2: '#adc672',
+      ...avgRules(80, 40, 6),
+      levels: [
+        scaLevel('easy',   2, 'Two effects, set heavy so they’re easy to hear. Which comes first?'),
+        scaLevel('easy',   3, 'Three effects in the chain.'),
+        scaLevel('medium', 2, 'Moderate settings, two effects.'),
+        scaLevel('medium', 3, 'Moderate settings, three effects.'),
+        scaLevel('hard',   2, 'Subtle settings, two effects.'),
+        scaLevel('hard',   3, 'Subtle settings, three effects.'),
+        scaLevel('hard',   4, 'Subtle settings, all four effects.'),
       ],
     },
 
