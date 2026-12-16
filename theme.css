@@ -79,21 +79,15 @@ h1, h2,
 .auth-btn { background: transparent; }
 
 /* ── Home page ───────────────────────────────────────────────────── */
-.hero-title { line-height: 1.04 !important; font-size: clamp(38px, 5.2vw, 62px) !important; }
+.hero-title { line-height: 1.04 !important; font-size: clamp(34px, 4.4vw, 54px) !important; }
 .hero-eyebrow, .track-label {
   font-family: 'DM Sans', sans-serif !important;
   text-transform: none !important; letter-spacing: 0.02em !important;
   font-size: 13px !important;
 }
-.hero-eyebrow::before {
-  content: ''; display: inline-block; width: 22px; height: 1.5px;
-  background: var(--accent); vertical-align: middle; margin-right: 10px;
-}
-.hero-proof { font-family: 'DM Sans', sans-serif !important; letter-spacing: 0 !important; font-size: 13px !important; }
 .start .section-title { font-size: 34px !important; }
 .more-name { font-size: 20px !important; font-family: 'Gloock', Georgia, serif !important; font-weight: 400 !important; }
-.track { border-top: 2px solid var(--accent) !important; border-radius: 10px !important; }
-.track.theory { border-top-color: var(--theory-accent2) !important; }
+.track { border-radius: 10px !important; }
 .track.theory .track-label { color: var(--theory-accent2) !important; }
 .game-name { font-family: 'DM Sans', sans-serif !important; font-size: 15px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
 .viz-caption { color: var(--muted) !important; }

@@ -86,19 +86,6 @@
     text-decoration: none; transition: border-color 0.15s;
   }
   .cta-secondary:hover { border-color: rgba(255,255,255,0.3); }
-  .hero-proof {
-    margin-top: 22px; font-size: 12px; color: var(--muted);
-    font-family: 'DM Mono', monospace; letter-spacing: 0.02em;
-  }
-  .viz-wrap {
-    background: #0c100d;
-    border: 1px solid var(--border);
-    border-radius: 12px; overflow: hidden;
-  }
-  .viz-caption {
-    font-size: 12px; color: rgba(255,255,255,0.28);
-    text-align: center; margin-top: 10px;
-  }
 
   /* ── Stats strip (signed-in only) ─────────────────────── */
   .stats-section {
@@ -166,7 +153,6 @@
     transition: background 0.15s;
   }
   .game-row:hover { background: var(--surface2); }
-  .game-row:hover .game-arrow { color: var(--text); transform: translateX(2px); }
   .game-icon {
     width: 36px; height: 36px; border-radius: 9px;
     display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -178,7 +164,6 @@
     margin-bottom: 2px;
   }
   .game-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.45; }
-  .game-arrow { color: var(--muted); font-size: 16px; transition: color 0.15s, transform 0.15s; }
 
   /* ── More row ─────────────────────────────────────────── */
   .more {
@@ -198,8 +183,57 @@
     font-family: 'DM Mono', monospace;
     font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px;
   }
-  .more-name span { color: var(--muted); font-weight: 400; }
   .more-desc { font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.5; }
+
+  /* ── Hero A/B ear test ────────────────────────────────── */
+  .ab {
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); padding: 14px 16px;
+    margin-bottom: 28px; max-width: 480px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .ab-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+  .ab button {
+    font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    border-radius: 6px; padding: 8px 14px;
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border2); transition: background 0.15s, border-color 0.15s;
+  }
+  .ab button:hover { border-color: rgba(236,230,211,0.4); }
+  .ab .ab-play { background: var(--text); color: var(--bg); border-color: var(--text); min-width: 76px; }
+  .ab-switch { display: inline-flex; }
+  .ab-switch .ab-opt { border-radius: 0; min-width: 44px; }
+  .ab-switch .ab-opt:first-child { border-radius: 6px 0 0 6px; }
+  .ab-switch .ab-opt:last-child  { border-radius: 0 6px 6px 0; margin-left: -1px; }
+  .ab .ab-opt.active { background: var(--surface2); border-color: var(--accent); color: var(--accent); }
+  .ab-hint { font-size: 13px; }
+  .ab-guess .ab-g { padding: 6px 14px; }
+  .ab-result { color: var(--text); }
+  .ab-result button { padding: 4px 10px; font-size: 13px; font-weight: 500; margin-left: 6px; }
+
+  /* ── Hero screenshot ──────────────────────────────────── */
+  .shot { margin: 0; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border-radius: 10px; border: 1px solid var(--border);
+  }
+  .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* ── Personal note ────────────────────────────────────── */
+  .note {
+    width: 100%; max-width: 1180px;
+    padding: 8px 28px 80px;
+  }
+  .note p {
+    font-family: 'Gloock', Georgia, serif;
+    font-size: 24px; line-height: 1.4; color: var(--text);
+    max-width: 620px;
+  }
+  .note .note-sig {
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--muted); margin-top: 10px;
+  }
+  @media (max-width: 600px) { .note { padding: 0 20px 56px; } .note p { font-size: 20px; } }
 </style>
 
   <!-- Open Graph / Social -->
@@ -291,74 +325,36 @@
 <!-- Hero -->
 <section class="hero">
   <div class="hero-left">
-    <p class="hero-eyebrow">Ear training for producers, engineers &amp; musicians</p>
-    <h1 class="hero-title">Train your ears.<br>Hear the difference.</h1>
-    <p class="hero-sub">Short games that teach you to hear EQ, compression, reverb, and stereo space &mdash; plus chords, intervals, and scales.</p>
+    <p class="hero-eyebrow">Audio ear training for producers, engineers &amp; musicians</p>
+    <h1 class="hero-title">Can you hear a 3&nbsp;dB boost at 4&nbsp;kHz?</h1>
+    <p class="hero-sub">Short games that teach you to hear EQ, compression, reverb, and stereo space, plus chords, intervals, and scales.</p>
+    <div class="ab" id="abTest">
+      <div class="ab-row">
+        <button type="button" class="ab-play" id="abPlay">Play</button>
+        <div class="ab-switch" role="group" aria-label="Version">
+          <button type="button" class="ab-opt active" data-v="A" aria-pressed="true">A</button>
+          <button type="button" class="ab-opt" data-v="B" aria-pressed="false">B</button>
+        </div>
+        <span class="ab-hint">Flip between A and B while it plays.</span>
+      </div>
+      <div class="ab-row ab-guess">
+        <span>Which one has the boost?</span>
+        <button type="button" class="ab-g" data-g="A">A</button>
+        <button type="button" class="ab-g" data-g="B">B</button>
+        <span class="ab-result" id="abResult" aria-live="polite"></span>
+      </div>
+    </div>
     <div class="hero-ctas">
-      <a class="cta-primary" href="/daily/">Start Daily Training</a>
+      <a class="cta-primary" href="/freq-quiz/">Start training</a>
       <a class="cta-secondary" href="/games/">Browse all games</a>
     </div>
-    <p class="hero-proof">18 games &nbsp;·&nbsp; Free &nbsp;·&nbsp; Runs in your browser</p>
   </div>
   <div class="hero-right">
-    <div class="viz-wrap">
-      <svg viewBox="0 0 400 200" width="100%" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="200" fill="#0c100d"/>
-        <!-- grid horizontals -->
-        <line x1="0" y1="60"  x2="400" y2="60"  stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
-        <line x1="0" y1="100" x2="400" y2="100" stroke="rgba(255,255,255,0.09)" stroke-width="0.5"/>
-        <line x1="0" y1="140" x2="400" y2="140" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
-        <!-- grid verticals -->
-        <line x1="50"  y1="0" x2="50"  y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <line x1="100" y1="0" x2="100" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <line x1="160" y1="0" x2="160" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <line x1="200" y1="0" x2="200" y2="200" stroke="rgba(255,255,255,0.05)" stroke-width="0.5"/>
-        <line x1="260" y1="0" x2="260" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <line x1="320" y1="0" x2="320" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <line x1="370" y1="0" x2="370" y2="200" stroke="rgba(255,255,255,0.04)" stroke-width="0.5"/>
-        <!-- freq labels -->
-        <text x="50"  y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">60</text>
-        <text x="100" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">120</text>
-        <text x="160" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">500</text>
-        <text x="200" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">1k</text>
-        <text x="260" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">4k</text>
-        <text x="320" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">10k</text>
-        <text x="370" y="192" font-size="8" fill="rgba(255,255,255,0.22)" text-anchor="middle" font-family="monospace">20k</text>
-        <!-- dB labels -->
-        <text x="6" y="63"  font-size="8" fill="rgba(255,255,255,0.2)" font-family="monospace">+12</text>
-        <text x="7" y="103" font-size="8" fill="rgba(255,255,255,0.2)" font-family="monospace">0</text>
-        <text x="4" y="143" font-size="8" fill="rgba(255,255,255,0.2)" font-family="monospace">-12</text>
-        <!-- target curve (cyan) -->
-        <defs>
-          <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4fa3a5" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#4fa3a5" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="ug" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e3a83f" stop-opacity="0.28"/>
-            <stop offset="100%" stop-color="#e3a83f" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 100 C25 100 40 100 65 83 C82 70 95 55 112 50 C128 45 140 62 158 88 C174 108 184 100 200 100 C216 100 228 90 246 76 C262 63 278 58 304 67 C322 74 350 88 400 100"
-              fill="url(#tg)" stroke="#4fa3a5" stroke-width="1.5" stroke-opacity="0.7"/>
-        <!-- user curve (purple) -->
-        <path d="M0 100 C25 100 42 100 68 88 C86 77 98 62 116 56 C132 50 143 66 160 86 C177 104 187 100 203 100 C220 100 232 94 250 82 C266 70 282 63 308 72 C326 78 352 91 400 100"
-              fill="url(#ug)" stroke="#efc06a" stroke-width="1.5"/>
-        <!-- band handles -->
-        <circle cx="116" cy="56" r="4.5" fill="#e3a83f" stroke="#0c100d" stroke-width="2"/>
-        <circle cx="246" cy="76" r="4.5" fill="#e3a83f" stroke="#0c100d" stroke-width="2"/>
-        <circle cx="308" cy="72" r="4.5" fill="#e3a83f" stroke="#0c100d" stroke-width="2"/>
-        <!-- legend -->
-        <circle cx="20" cy="16" r="3" fill="#efc06a"/>
-        <text x="27" y="20" font-size="8" fill="rgba(255,255,255,0.5)" font-family="monospace">Your curve</text>
-        <circle cx="118" cy="16" r="3" fill="#4fa3a5"/>
-        <text x="125" y="20" font-size="8" fill="rgba(255,255,255,0.5)" font-family="monospace">Target</text>
-        <!-- score badge -->
-        <rect x="314" y="7" width="74" height="18" rx="4" fill="rgba(227,168,63,0.15)" stroke="rgba(227,168,63,0.35)" stroke-width="0.5"/>
-        <text x="351" y="19" font-size="8" fill="#efc06a" text-anchor="middle" font-family="monospace" font-weight="600">Score: 74%</text>
-      </svg>
-    </div>
-    <p class="viz-caption">EQ Match &mdash; drag bands to match the hidden curve by ear</p>
+    <figure class="shot">
+      <img src="/images/eq-match-round.jpg" width="1400" height="696"
+           alt="A round of EQ Match: two boosted bands placed close to the dashed hidden target curve">
+      <figcaption>A round of EQ Match. The dashed line is the hidden target, the solid line is my guess. 81/100.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -399,7 +395,6 @@
             <rect x="18" y="12" width="2.5" height="10" rx="1" fill="#7fc6c4" opacity="0.55"/>
           </svg></div>
         <div class="game-text"><div class="game-name">Freq Quiz</div><div class="game-desc">Name the boosted or cut frequency.</div></div>
-        <span class="game-arrow">→</span>
       </a>
       <a class="game-row" href="/level-logic/">
         <div class="game-icon" style="background:rgba(214,162,50,0.1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -413,8 +408,7 @@
             <rect x="16.5" y="5" width="5" height="4" rx="1.2" stroke="#e9c26b" stroke-width="1.6" fill="none"/>
             <line x1="19" y1="9"  x2="19" y2="22" stroke="#e9c26b" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
           </svg></div>
-        <div class="game-text"><div class="game-name">Level Logic</div><div class="game-desc">Hear a gain change — up or down, and how much.</div></div>
-        <span class="game-arrow">→</span>
+        <div class="game-text"><div class="game-name">Level Logic</div><div class="game-desc">Hear a gain change. Was it up or down, and by how much?</div></div>
       </a>
       <a class="game-row" href="/spatial-specialist/">
         <div class="game-icon" style="background:rgba(143,127,192,0.1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -425,7 +419,6 @@
             <line x1="22" y1="8"  x2="22" y2="16" stroke="#b4a8dc" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
           </svg></div>
         <div class="game-text"><div class="game-name">Spatial Specialist</div><div class="game-desc">Pinpoint pan position and stereo width.</div></div>
-        <span class="game-arrow">→</span>
       </a>
     </div>
 
@@ -444,7 +437,6 @@
             <line x1="20" y1="8"  x2="20" y2="4"  stroke="var(--interval-accent2)" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
           </svg></div>
         <div class="game-text"><div class="game-name">Interval Master</div><div class="game-desc">Identify the distance between two notes.</div></div>
-        <span class="game-arrow">→</span>
       </a>
       <a class="game-row" href="/chord-quiz/">
         <div class="game-icon" style="background:rgba(224,123,98,0.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -453,7 +445,6 @@
             <circle cx="18" cy="16" r="3" stroke="var(--theory-accent2)" stroke-width="1.8" fill="none"/>
           </svg></div>
         <div class="game-text"><div class="game-name">Chord Quiz</div><div class="game-desc">Major, minor, 7th, diminished, and more.</div></div>
-        <span class="game-arrow">→</span>
       </a>
       <a class="game-row" href="/scale-quiz/">
         <div class="game-icon" style="background:rgba(63,143,138,0.12)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -463,7 +454,6 @@
             <line x1="3" y1="4"  x2="21" y2="4"  stroke="var(--scale-accent2)" stroke-width="1.1" stroke-linecap="round" opacity="0.4"/>
           </svg></div>
         <div class="game-text"><div class="game-name">Scale Quiz</div><div class="game-desc">Major, minor, modes, pentatonic, blues.</div></div>
-        <span class="game-arrow">→</span>
       </a>
     </div>
 
@@ -473,17 +463,23 @@
 <!-- More -->
 <section class="more">
   <a class="more-link" href="/learn/">
-    <div class="more-name">Learn <span>→</span></div>
+    <div class="more-name">Learn</div>
     <div class="more-desc">Short guides on the tools and theory behind each game.</div>
   </a>
   <a class="more-link" href="/stats/" id="statsLink">
-    <div class="more-name">Track progress <span>→</span></div>
+    <div class="more-name">Track progress</div>
     <div class="more-desc">Free account for daily streaks and stats across every game.</div>
   </a>
   <a class="more-link" href="/battle/">
-    <div class="more-name">Battle <span>→</span></div>
+    <div class="more-name">Battle</div>
     <div class="more-desc">Go head-to-head with a friend in real time.</div>
   </a>
+</section>
+
+<!-- Personal note -->
+<section class="note">
+  <p>Built by me, for fun. I&rsquo;m a bedroom producer and DJ who wanted to better train my ears.</p>
+  <p class="note-sig">Zach</p>
 </section>
 
 <!-- Auth modal -->
@@ -801,6 +797,68 @@
       document.getElementById('openAuthBtn').addEventListener('click', () => authModal.classList.add('open'));
     }
   });
+
+  // ── Hero A/B: 3 dB peak at 4 kHz on a short loop ─────────
+  (() => {
+    const playBtn = document.getElementById('abPlay');
+    const opts    = document.querySelectorAll('.ab-opt');
+    const guesses = document.querySelectorAll('.ab-g');
+    const result  = document.getElementById('abResult');
+    let ctx, buf, src, peq, cur = 'A', playing = false, busy = false;
+    let boosted = Math.random() < 0.5 ? 'A' : 'B';
+
+    const applyGain = () => {
+      if (peq) peq.gain.setTargetAtTime(cur === boosted ? 3 : 0, ctx.currentTime, 0.008);
+    };
+
+    async function start() {
+      if (busy) return; busy = true;
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') await ctx.resume();
+        if (!buf) {
+          playBtn.textContent = 'Loading';
+          const r = await fetch('/samples/home-ab-loop.mp3');
+          buf = await ctx.decodeAudioData(await r.arrayBuffer());
+        }
+        peq = ctx.createBiquadFilter();
+        peq.type = 'peaking'; peq.frequency.value = 4000; peq.Q.value = 1;
+        peq.gain.value = cur === boosted ? 3 : 0;
+        const out = ctx.createGain(); out.gain.value = 0.8;
+        src = ctx.createBufferSource();
+        src.buffer = buf; src.loop = true;
+        src.loopStart = 0; src.loopEnd = Math.min(16, buf.duration);
+        src.connect(peq).connect(out).connect(ctx.destination);
+        src.start();
+        playing = true; playBtn.textContent = 'Stop';
+      } catch (err) {
+        playBtn.textContent = 'Play';
+        result.textContent = 'Audio could not start in this browser.';
+      }
+      busy = false;
+    }
+    function stop() {
+      if (src) { try { src.stop(); } catch (e) {} src = null; }
+      playing = false; playBtn.textContent = 'Play';
+    }
+
+    playBtn.addEventListener('click', () => playing ? stop() : start());
+    opts.forEach(b => b.addEventListener('click', () => {
+      cur = b.dataset.v;
+      opts.forEach(o => { o.classList.toggle('active', o === b); o.setAttribute('aria-pressed', o === b); });
+      applyGain();
+    }));
+    guesses.forEach(g => g.addEventListener('click', () => {
+      const right = g.dataset.g === boosted;
+      result.innerHTML = (right ? 'Yes, it was ' : 'Not quite, it was ') + boosted + '.'
+        + ' <button type="button" id="abAgain">Again</button>';
+      document.getElementById('abAgain').addEventListener('click', () => {
+        boosted = Math.random() < 0.5 ? 'A' : 'B';
+        result.textContent = '';
+        applyGain();
+      });
+    }));
+  })();
 </script>
 </body>
 </html>
