@@ -844,6 +844,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../supabase-client.js"></script>
+<script src="../ear-score.js"></script>
 <script>
   // ── Scroll fade-in ────────────────────────────────────────
   const observer = new IntersectionObserver(entries => {
@@ -963,6 +964,7 @@
 
   document.addEventListener('ss:authchange', async e => {
     const user = e.detail;
+    if (window.EarScore) EarScore.loadProgress(user).then(p => EarScore.decorateRows(p)).catch(() => {});
     if (user) {
       authArea.innerHTML = `<div class="user-pill"><span class="username-display" style="color:var(--muted);font-size:12px;">${user.email}</span></div>`;
       const profile = await SonicSandbox.getProfile();

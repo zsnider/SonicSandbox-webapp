@@ -329,6 +329,71 @@
   .filter-pill:hover { color: var(--text); }
   .filter-pill.active { background: var(--surface3); color: var(--accent2); }
 
+
+  /* ── Ear profile ─────────────────────────────────────── */
+  .ep-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 28px; margin-bottom: 28px;
+  }
+  .ep-main {
+    display: grid; grid-template-columns: minmax(0,1fr) 260px minmax(0,1.1fr);
+    gap: 28px; align-items: center;
+  }
+  @media (max-width: 900px) { .ep-main { grid-template-columns: minmax(0,1fr) minmax(0,1fr); } .ep-radar { order: 3; grid-column: 1 / -1; justify-self: center; } }
+  @media (max-width: 600px) { .ep-card { padding: 22px 18px; } .ep-main { grid-template-columns: minmax(0,1fr); gap: 20px; } }
+  .ep-main > *, .ep-games > * { min-width: 0; }
+  .ep-eyebrow {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent2);
+  }
+  .ep-score {
+    font-family: 'DM Mono', monospace; font-weight: 600;
+    font-size: 64px; line-height: 1; letter-spacing: -0.04em;
+    color: var(--text); margin: 10px 0 6px;
+  }
+  .ep-sub { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+  .ep-note { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 14px; max-width: 300px; }
+  .ep-radar { width: 260px; max-width: 100%; }
+  .ep-radar svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .ep-cats { display: flex; flex-direction: column; gap: 13px; }
+  .ep-cat-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+  .ep-cat-name { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text); }
+  .ep-cat-meta { font-size: 11px; color: var(--muted); }
+  .ep-cat-score { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 600; color: var(--text); margin-left: 8px; }
+  .ep-bar { height: 6px; border-radius: 4px; background: var(--surface2); overflow: hidden; }
+  .ep-bar > div { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+
+  .ep-games {
+    display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 18px;
+    margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border);
+  }
+  @media (max-width: 900px) { .ep-games { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+  @media (max-width: 600px) { .ep-games { grid-template-columns: minmax(0,1fr); gap: 20px; } }
+  .ep-col-title {
+    font-family: 'DM Mono', monospace; font-size: 10px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .ep-game {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    padding: 6px 0; text-decoration: none; color: inherit;
+    border-bottom: 1px dashed rgba(255,255,255,0.05); font-size: 12.5px;
+  }
+  .ep-game:last-child { border-bottom: none; }
+  .ep-game-name { color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ep-game-lv { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .ep-game-lv small { font-weight: 400; color: var(--muted); font-size: 10.5px; margin-left: 3px; }
+  .ep-game.unrated .ep-game-name { color: var(--muted); }
+  .ep-game.unrated .ep-game-lv { color: var(--muted); font-weight: 400; font-size: 11px; }
+  .ep-game:hover .ep-game-name { color: var(--accent2); }
+  .ep-foot { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+  .ep-foot a { color: var(--accent2); text-decoration: none; }
+  .ep-foot a:hover { text-decoration: underline; }
+  .ep-empty-cta {
+    display: inline-block; margin-top: 16px; background: var(--accent); color: #101511;
+    font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 8px; text-decoration: none;
+  }
+  .ep-empty-cta:hover { opacity: 0.85; }
+
   /* ── States ──────────────────────────────────────────── */
   .loading-state, .empty-state, .auth-wall {
     text-align: center; padding: 80px 20px;
@@ -394,6 +459,23 @@
 </div>
 
 <div class="page">
+
+  <!-- Ear profile (Dynamic levels → Ear Score + skill profile; ear-score.js) -->
+  <section class="ep-card" id="earProfile" style="display:none;">
+    <div class="ep-main">
+      <div>
+        <div class="ep-eyebrow">Ear Score</div>
+        <div class="ep-score" id="epScore">0</div>
+        <div class="ep-sub" id="epSub"></div>
+        <p class="ep-note" id="epNote">Your score rises as you level up in Dynamic mode and as you train more kinds of listening.</p>
+        <a class="ep-empty-cta" id="epEmptyCta" href="/freq-quiz/?dynamic=1" style="display:none;">Start with Freq Quiz</a>
+      </div>
+      <div class="ep-radar" id="epRadar"></div>
+      <div class="ep-cats" id="epCats"></div>
+    </div>
+    <div class="ep-games" id="epGames"></div>
+    <div class="ep-foot" id="epFoot" style="display:none;"></div>
+  </section>
 
   <!-- Settings -->
   <div class="settings-card" id="settingsCard">
@@ -505,6 +587,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="../scoring.js"></script>
 <script src="../supabase-client.js"></script>
+<script src="../ear-score.js"></script>
 <script>
 // ── Module-level data (for chart redraws on toggle) ──────
 let _allScores   = [];
@@ -1222,10 +1305,61 @@ initFilterPills();
   } catch {}
 })();
 
+
+// ── Ear profile ───────────────────────────────────────────────────
+// Shown to signed-in players always, and to guests who have Dynamic levels
+// saved in this browser (as a reason to sign in).
+async function renderEarProfile(user) {
+  const card = document.getElementById('earProfile');
+  if (!window.EarScore) return;
+  let es;
+  try { es = await EarScore.load(user); } catch (e) { return; }
+  if (!user && es.rated === 0) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const empty = es.rated === 0;
+  document.getElementById('epScore').textContent = es.score;
+  document.getElementById('epSub').textContent = empty
+    ? 'Not rated yet'
+    : `Rated in ${es.rated} of ${es.total} games`;
+  document.getElementById('epNote').textContent = empty
+    ? 'Play any game in Dynamic mode and your Ear Score appears here. Difficulty adapts as you improve, and your level in each game becomes part of your score.'
+    : 'Your score rises as you level up in Dynamic mode and as you train more kinds of listening.';
+  document.getElementById('epEmptyCta').style.display = empty ? '' : 'none';
+  document.getElementById('epRadar').innerHTML = EarScore.radarSVG(es.categories);
+  document.getElementById('epCats').innerHTML = es.categories.map(c => `
+    <div>
+      <div class="ep-cat-head">
+        <span class="ep-cat-name">${c.name}</span>
+        <span><span class="ep-cat-meta">${c.rated}/${c.total} games</span><span class="ep-cat-score">${c.score}</span></span>
+      </div>
+      <div class="ep-bar"><div style="width:${c.score}%;background:${c.color}"></div></div>
+    </div>`).join('');
+  document.getElementById('epGames').innerHTML = es.categories.map(c => `
+    <div>
+      <div class="ep-col-title" style="color:${c.color}">${c.name}</div>
+      ${c.games.map(g => {
+        const p = g.progress;
+        const lv = p
+          ? `<span class="ep-game-lv" style="color:${g.accent}">Lv ${p.level}${p.best > p.level ? `<small>best ${p.best}</small>` : ''}</span>`
+          : `<span class="ep-game-lv">Get rated</span>`;
+        return `<a class="ep-game${p ? '' : ' unrated'}" href="${g.href}?dynamic=1" title="${p ? 'Keep training' : 'Play in Dynamic mode to get a level'}">
+          <span class="ep-game-name">${g.name}</span>${lv}</a>`;
+      }).join('')}
+    </div>`).join('');
+  const foot = document.getElementById('epFoot');
+  if (!user) {
+    foot.style.display = '';
+    foot.innerHTML = 'Saved in this browser only. <a href="/?signup=1&amp;next=/stats/">Create a free account</a> to keep your levels on every device.';
+  } else {
+    foot.style.display = 'none';
+  }
+}
+
 // Wait for auth to initialize
 document.addEventListener('ss:authchange', e => {
   const user = e.detail;
   document.getElementById('loadingState').style.display = 'none';
+  renderEarProfile(user);
   if (user) {
     document.getElementById('settingsCard').style.display = '';
     document.getElementById('authWall').style.display = 'none';

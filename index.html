@@ -106,6 +106,9 @@
   }
   .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; }
   .stat-box.streak .stat-num { color: var(--accent2); }
+  a.stat-box.ear { text-decoration: none; color: inherit; transition: background 0.15s; }
+  a.stat-box.ear:hover { background: var(--surface2); }
+  a.stat-box.ear .stat-lbl::after { content: ' →'; }
   @media (max-width: 600px) {
     .stats-section { padding: 0 20px 8px; }
     .stat-num { font-size: 22px; }
@@ -376,6 +379,10 @@
       <div class="stat-num" id="statStreak">—</div>
       <div class="stat-lbl">Day streak</div>
     </div>
+    <a class="stat-box ear" href="/stats/" title="Your skill profile">
+      <div class="stat-num" id="statEar">—</div>
+      <div class="stat-lbl">Ear Score</div>
+    </a>
   </div>
 </div>
 
@@ -471,7 +478,7 @@
   </a>
   <a class="more-link" href="/stats/" id="statsLink">
     <div class="more-name">Track progress</div>
-    <div class="more-desc">Free account for daily streaks and stats across every game.</div>
+    <div class="more-desc">Free account for your Ear Score, daily streaks and stats across every game.</div>
   </a>
   <a class="more-link" href="/battle/">
     <div class="more-name">Battle</div>
@@ -573,6 +580,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="./supabase-client.js"></script>
+<script src="./ear-score.js"></script>
 <script>
   // ── Auth modal refs ───────────────────────────────────────
   const authModal  = document.getElementById('authModal');
@@ -774,6 +782,12 @@
   // ── Stats strip: signed-in users only ─────────────────────
   async function loadStats(user) {
     const sec  = document.getElementById('statsSection');
+    if (window.EarScore) {
+      EarScore.load(user).then(es => {
+        EarScore.decorateRows(es.progress);
+        if (user) document.getElementById('statEar').textContent = es.rated ? es.score : '—';
+      }).catch(() => {});
+    }
     if (!user) { sec.style.display = 'none'; return; }
     sec.style.display = '';
     const stats = await SonicSandbox.getDashboardStats();

@@ -161,6 +161,16 @@ window.SonicSandbox = {
     return data;
   },
 
+  // Every game's row for the signed-in player (for the Ear Score / skill profile)
+  async getAllDynamicProgress() {
+    if (!_currentUser) return [];
+    const { data, error } = await _sb.from('dynamic_progress')
+      .select('game,level,best,rounds,updated_at')
+      .eq('user_id', _currentUser.id);
+    if (error) { console.warn('[SonicSandbox] dynamic progress load failed:', error.message); throw error; }
+    return data || [];
+  },
+
   async saveDynamicProgress(game, { level, best, rounds, updated }) {
     if (!_currentUser) return;
     const { error } = await _sb.from('dynamic_progress').upsert({

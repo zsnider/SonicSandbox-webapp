@@ -28,3 +28,22 @@ const rows=Object.entries(G).map(([g,ax])=>{let best=null,min=1e9;for(const s of
 for(const [g,min,b] of rows) console.log(g.padEnd(24),'min',min.toFixed(2),' max',b.m.toFixed(2),' ',JSON.stringify(b.s));
 const top=rows[0][0]; if(top!=='eq-match'){console.log('FAIL: top is',top);process.exit(1);} 
 console.log('OK: EQ Match is the highest, next is',rows[1][0],rows[1][2].m.toFixed(2));
+
+// ── Ear Score tables (ear-score.js) must match the ladders and these maxima ──
+{
+  global.document={readyState:'complete',querySelectorAll:()=>[],addEventListener(){}};
+  global.location={search:'',pathname:'/'}; window.addEventListener=()=>{};
+  window.DemoKit={injectCSS(){},setAccentVars(){},esc:x=>x};
+  require(require('path').join(__dirname,'..','dynamic.js'));
+  require(require('path').join(__dirname,'..','ear-score.js'));
+  const L=window.DynamicTraining.LADDERS, E=window.EarScore.GAMES, maxOf=Object.fromEntries(rows.map(([g,,b])=>[g,b.m]));
+  let bad=0;
+  for (const id of Object.keys(L)) if (!E.find(g=>g.id===id)) { console.log('FAIL: ear-score.js is missing',id); bad++; }
+  for (const g of E) {
+    if (!L[g.id]) { console.log('FAIL: no Dynamic ladder for',g.id); bad++; continue; }
+    if (L[g.id].levels.length!==g.levels) { console.log(`FAIL: ${g.id} has ${L[g.id].levels.length} levels, ear-score.js says ${g.levels}`); bad++; }
+    if (maxOf[g.id]!==undefined && Math.abs(maxOf[g.id]-g.weight)>0.01) { console.log(`FAIL: ${g.id} max ×${maxOf[g.id].toFixed(2)}, ear-score.js weight ${g.weight}`); bad++; }
+  }
+  if (bad) process.exit(1);
+  console.log('OK: ear-score.js matches the Dynamic ladders and multiplier maxima');
+}
