@@ -76,6 +76,46 @@
     };
   }
 
+  // ── Live presence: who's on the Battle page and who's in a room ─────────
+  // One shared Realtime presence channel. The Battle page joins as 'lobby';
+  // any page that opens a battle room (lobby waiting room or a game page in
+  // battle mode) is tracked as 'room' with its room code. No database needed.
+  const PRES_CHANNEL = 'battle-presence';
+  let _pres = null, _presKey = null, _presMeta = null, _presBase = null;
+  const _presCbs = [];
+  function _presCounts() {
+    const st = _pres ? _pres.presenceState() : {};
+    const rooms = {};
+    let online = 0, inRooms = 0;
+    for (const k in st) {
+      const m = (st[k] || [])[0] || {};
+      online++;
+      if (m.where === 'room' && m.room) { inRooms++; rooms[m.room] = (rooms[m.room] || 0) + 1; }
+    }
+    const sizes = Object.values(rooms);
+    const battles = sizes.filter(n => n >= 2).length;
+    return { online, lobby: online - inRooms, battles, inBattles: sizes.filter(n => n >= 2).reduce((a, n) => a + n, 0),
+             waiting: sizes.filter(n => n === 1).length };
+  }
+  function _presTrack(meta) {
+    _presMeta = meta;
+    if (!_pres) {
+      if (!_presKey) _presKey = 'p_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+      _pres = _sb.channel(PRES_CHANNEL, { config: { presence: { key: _presKey } } });
+      _pres.on('presence', { event: 'sync' }, () => {
+        const c = _presCounts();
+        _presCbs.forEach(fn => { try { fn(c); } catch (e) { console.error('[BattleRoom]', e); } });
+      });
+      _pres.subscribe(async status => { if (status === 'SUBSCRIBED' && _presMeta) await _pres.track(_presMeta); });
+    } else if (_pres.state === 'joined') {
+      _pres.track(meta);
+    }
+  }
+  function _presRelease() {
+    if (_presBase) _presTrack({ where: _presBase });
+    else if (_pres) { _pres.untrack(); }
+  }
+
   // ── Channel setup ─────────────────────────────────────────────────────────
 
   function _openChannel(code) {
@@ -84,6 +124,7 @@
     _channel = _sb.channel(`battle:${code}`, {
       config: { broadcast: { self: false } },
     });
+    _presTrack({ where: 'room', room: code });
 
     // Presence — detect opponent connecting / disconnecting
     _channel.on('presence', { event: 'join' }, ({ newPresences }) => {
@@ -425,6 +466,7 @@
     /** Disconnect from the current room. */
     async leave() {
       if (_channel) { await _channel.untrack(); _sb.removeChannel(_channel); _channel = null; }
+      _presRelease();
       await this.leaveQueue();
       _roomCode = _sessionId = _displayName = _role = _battleRow = null;
     },
@@ -456,6 +498,14 @@
 
       return { targetFreq, targetGain, gainAmount: gainAmt, isDirBoost, activeFreqs: new Set(active) };
     },
+  };
+
+  // Live counts. join('lobby') on the Battle page; onChange(fn) gets
+  // { online, lobby, battles, inBattles, waiting } whenever anyone comes or goes.
+  BattleRoom.presence = {
+    join(where = 'lobby') { _presBase = where; if (!_roomCode) _presTrack({ where }); },
+    onChange(fn) { _presCbs.push(fn); if (_pres) { try { fn(_presCounts()); } catch (e) {} } },
+    counts: _presCounts,
   };
 
   global.BattleRoom = BattleRoom;
