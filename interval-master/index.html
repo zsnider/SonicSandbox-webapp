@@ -435,17 +435,18 @@
   <div class="settings-bar">
     <div class="settings-row">
       <span class="label">Difficulty</span>
-      <button class="pill active" id="diffBeginner"     onclick="setDifficulty('beginner')">Beginner</button>
-      <button class="pill"        id="diffIntermediate" onclick="setDifficulty('intermediate')">Intermediate</button>
-      <button class="pill"        id="diffAdvanced"     onclick="setDifficulty('advanced')">Advanced</button>
+      <select id="diffSelect" onchange="setDifficulty(this.value)" title="Difficulty">
+        <option value="beginner" selected>Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
       <div style="flex:1"></div>
       <span class="label">Playback</span>
-      <button class="pill active" id="playbackMelodic"  onclick="setPlayback('melodic')">Melodic</button>
-      <button class="pill"        id="playbackHarmonic" onclick="setPlayback('harmonic')">Harmonic</button>
-      <div style="flex:1"></div>
-      <span class="label" id="dirLabel">Direction</span>
-      <button class="pill active" id="modeAscending"  onclick="setMode('ascending')">Ascending ↑</button>
-      <button class="pill"        id="modeDescending" onclick="setMode('descending')">Descending ↓</button>
+      <select id="playSelect" onchange="setPlayStyle(this.value)" title="How the two notes are played">
+        <option value="melodic-ascending" selected>Melodic ↑ (low note first)</option>
+        <option value="melodic-descending">Melodic ↓ (high note first)</option>
+        <option value="harmonic">Harmonic (together)</option>
+      </select>
       <div class="shortcuts-wrap">
         <button class="shortcuts-btn" onclick="toggleShortcuts(event)">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
@@ -501,7 +502,7 @@
     </div>
     <div class="how-item">
       <div class="how-num">2</div>
-      <div class="how-text">Name the interval between them. Use <strong>Melodic</strong> or <strong>Harmonic</strong> playback and <strong>Ascending</strong> or <strong>Descending</strong> direction to change the challenge.</div>
+      <div class="how-text">Name the interval between them. Use the <strong>Playback</strong> menu to change the challenge: melodic going up, melodic going down, or harmonic (both notes together).</div>
     </div>
     <div class="how-item">
       <div class="how-num">3</div>
@@ -1092,27 +1093,28 @@ function renderHistory() {
 // ── Settings ──────────────────────────────────────────────────────────────────
 function setDifficulty(d) {
   difficulty = d;
-  ['beginner','intermediate','advanced'].forEach(x =>
-    document.getElementById('diff' + x[0].toUpperCase() + x.slice(1)).classList.toggle('active', x === d));
+  const sel = document.getElementById('diffSelect'); if (sel) sel.value = d;
+  if (gameStarted) newRound();
+}
+// Playback and direction share one dropdown: direction only applies to melodic playback
+function syncPlaySelect() {
+  const sel = document.getElementById('playSelect');
+  if (sel) sel.value = playback === 'harmonic' ? 'harmonic' : `melodic-${playMode}`;
+}
+function setPlayStyle(v) {
+  if (v === 'harmonic') playback = 'harmonic';
+  else { playback = 'melodic'; playMode = v.split('-')[1]; }
+  syncPlaySelect();
   if (gameStarted) newRound();
 }
 function setPlayback(p) {
   playback = p;
-  document.getElementById('playbackMelodic').classList.toggle('active',  p === 'melodic');
-  document.getElementById('playbackHarmonic').classList.toggle('active', p === 'harmonic');
-  // Grey out direction pills when harmonic (direction is meaningless)
-  const dirLabel = document.getElementById('dirLabel');
-  const asc = document.getElementById('modeAscending');
-  const desc = document.getElementById('modeDescending');
-  const disabled = p === 'harmonic';
-  [asc, desc].forEach(btn => { btn.disabled = disabled; btn.style.opacity = disabled ? '0.35' : ''; });
-  dirLabel.style.opacity = disabled ? '0.35' : '';
+  syncPlaySelect();
   if (gameStarted) newRound();
 }
 function setMode(m) {
   playMode = m;
-  document.getElementById('modeAscending').classList.toggle('active',  m === 'ascending');
-  document.getElementById('modeDescending').classList.toggle('active', m === 'descending');
+  syncPlaySelect();
   if (gameStarted) newRound();
 }
 
@@ -1318,7 +1320,7 @@ function _showBattleResult() {
   window.addEventListener('resize', setTopPad);
 
   if (BattleRoom.role === 'guest') {
-    ['diffBeginner','diffIntermediate','diffAdvanced'].forEach(id =>
+    ['diffSelect'].forEach(id =>
       document.getElementById(id)?.classList.add('battle-guest-locked'));
     document.querySelectorAll('.instrument-btn').forEach(el => el.classList.add('battle-guest-locked'));
   }
@@ -1612,7 +1614,7 @@ window.toggleHow = function toggleHow() {
 </script>
 
 <script src="/demo-kit.js?v=2"></script>
-<script src="/dynamic.js?v=6"></script>
+<script src="/dynamic.js?v=7"></script>
 <script src="/game-demos/interval-master.js?v=1"></script>
 <script>
 // ── Dynamic mode (/interval-master/?dynamic=1) ─────────────────────────────────────────
@@ -1631,7 +1633,7 @@ window.toggleHow = function toggleHow() {
       setDifficulty(p.tier); setPlayback(p.playback); setMode(p.mode);
       renderAnswerGrid(DIFFICULTY_SETS[p.tier], DIFFICULTY_SETS[p.tier][0]);
     },
-    lockSelectors: ['#diffBeginner', '#diffIntermediate', '#diffAdvanced', '#playbackMelodic', '#playbackHarmonic', '#modeAscending', '#modeDescending'],
+    lockSelectors: ['#diffSelect', '#playSelect'],
     start() { handlePlayBtn(); },
   });
 })();

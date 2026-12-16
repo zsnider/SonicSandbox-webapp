@@ -449,9 +449,11 @@
   <div class="settings-bar">
     <div class="settings-row">
       <span class="label">Difficulty</span>
-      <button class="pill active" id="diffBeginner"     onclick="setDifficulty('beginner')">Beginner</button>
-      <button class="pill"        id="diffIntermediate" onclick="setDifficulty('intermediate')">Intermediate</button>
-      <button class="pill"        id="diffAdvanced"     onclick="setDifficulty('advanced')">Advanced</button>
+      <select id="diffSelect" onchange="setDifficulty(this.value)" title="Difficulty">
+        <option value="beginner" selected>Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
       <div style="flex:1"></div>
       <span class="label" id="dirLabel">Direction</span>
       <button class="pill active" id="dirAscending" onclick="setDirection('ascending')">Ascending ↑</button>
@@ -1296,10 +1298,7 @@ function renderHistory() {
 // ── Settings ──────────────────────────────────────────────────────────────────
 function setDifficulty(d) {
   difficulty = d;
-  ['beginner','intermediate','advanced'].forEach(x => {
-    document.getElementById('diff' + x[0].toUpperCase() + x.slice(1))
-            .classList.toggle('active', x === d);
-  });
+  const sel = document.getElementById('diffSelect'); if (sel) sel.value = d;
   if (gameStarted) newRound();
 }
 
@@ -1514,7 +1513,7 @@ function _showBattleResult() {
   window.addEventListener('resize', setTopPad);
 
   if (BattleRoom.role === 'guest') {
-    ['diffBeginner','diffIntermediate','diffAdvanced'].forEach(id =>
+    ['diffSelect'].forEach(id =>
       document.getElementById(id)?.classList.add('battle-guest-locked'));
     document.querySelectorAll('.instrument-btn').forEach(el => el.classList.add('battle-guest-locked'));
   }
@@ -1803,7 +1802,7 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
-<script src="/dynamic.js?v=6"></script>
+<script src="/dynamic.js?v=7"></script>
 <script src="/game-demos/scale-quiz.js?v=1"></script>
 <script>
 // ── Dynamic mode (/scale-quiz/?dynamic=1) ─────────────────────────────────────────
@@ -1822,7 +1821,7 @@ function _showBattleResult() {
       setDifficulty(p.tier); setDirection(p.direction);
       currentChoices = DIFFICULTY_SETS[p.tier].slice(0, 4); renderAnswerGrid(currentChoices);
     },
-    lockSelectors: ['#diffBeginner', '#diffIntermediate', '#diffAdvanced', '#dirAscending', '#dirBoth'],
+    lockSelectors: ['#diffSelect', '#dirAscending', '#dirBoth'],
     start() { handlePlayBtn(); },
   });
 })();

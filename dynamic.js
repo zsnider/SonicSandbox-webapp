@@ -510,21 +510,30 @@
   function dynamicUrl() { return location.pathname + '?dynamic=1'; }
 
   // ── Mode switch (Free play | Dynamic) at the start of the settings bar ──
-  function injectModeSwitch(dynamicOn, rowSel) {
+  function injectModeSwitch(dynamicOn, rowSel, ownRow) {
     const row = document.querySelector(rowSel || '.settings-bar .settings-row, .settings-card .settings-row');
-    if (!row || row.querySelector('.dyn-mode')) return;
+    if (!row || document.querySelector('.dyn-mode')) return;
     const wrap = document.createElement('span');
     wrap.className = 'dyn-mode';
     wrap.style.display = 'contents';
     wrap.innerHTML = `<span class="label">Mode</span>
       <div class="pill${dynamicOn ? '' : ' active'}" data-mode="free" title="Choose your own settings">Free play</div>
       <div class="pill${dynamicOn ? ' active' : ''}" data-mode="dynamic" title="Difficulty adapts as you improve">Dynamic</div>
-      <div class="vdiv"></div>`;
+      ${ownRow ? '' : '<div class="vdiv"></div>'}`;
     wrap.addEventListener('click', e => {
       const m = e.target.closest('[data-mode]'); if (!m) return;
       if (m.dataset.mode === 'dynamic' && !dynamicOn) location.href = dynamicUrl();
       if (m.dataset.mode === 'free' && dynamicOn) location.href = freeUrl();
     });
+    if (ownRow) {
+      // A row of its own above the game's first settings row (+ the game's divider)
+      const r = document.createElement('div');
+      r.className = 'settings-row dyn-mode-row';
+      r.appendChild(wrap);
+      row.parentNode.insertBefore(r, row);
+      if (ownRow.divider) { const d = document.createElement('div'); d.className = ownRow.divider; row.parentNode.insertBefore(d, row); }
+      return;
+    }
     row.insertBefore(wrap, row.firstChild);
   }
 
@@ -549,6 +558,7 @@
    *   lockSelectors: [...],      // controls the ladder decides
    *   hideSelectors: [...],      // controls to hide (e.g. "New Round", which would skip for free)
    *   modeSwitchRow: 'selector', // optional: where the Free play | Dynamic switch goes
+   *   modeSwitchOwnRow: { divider: 'class' }, // optional: give the switch a row of its own
    *   beforeRound(),             // optional, runs before every question
    *   nextButton: 'selector',    // optional: a New Round button shown only after each answer, as "Next"
    * Accuracy games: each answer's raw 0–100 score is read from the ss:round
@@ -562,7 +572,7 @@
     const L = LADDERS[cfg.gameId];
     if (!L) return null;
     const on = isDynamicMode();
-    if (on || isPlainPage()) injectModeSwitch(on, cfg.modeSwitchRow);
+    if (on || isPlainPage()) injectModeSwitch(on, cfg.modeSwitchRow, cfg.modeSwitchOwnRow);
     if (!on) return null;
 
     injectCSS();

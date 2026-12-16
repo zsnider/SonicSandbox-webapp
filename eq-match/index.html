@@ -330,9 +330,11 @@
       </select>
       <div class="seg-divider"></div>
       <span class="label">Gain</span>
-      <div class="pill"        id="dirBoth"  onclick="setGainDirection('both',this)">Both ±</div>
-      <div class="pill active" id="dirBoost" onclick="setGainDirection('boost',this)">Boost +</div>
-      <div class="pill"        id="dirCut"   onclick="setGainDirection('cut',this)">Cut −</div>
+      <select id="gainDirSelect" onchange="setGainDirection(this.value)" title="Gain direction">
+        <option value="both">Both ±</option>
+        <option value="boost" selected>Boost +</option>
+        <option value="cut">Cut −</option>
+      </select>
       <div style="margin-left:auto; position:relative;" class="shortcuts-wrap">
         <button class="shortcuts-btn" onclick="toggleShortcuts(event)">⌨ Shortcuts</button>
         <div class="shortcuts-popover" id="shortcutsPopover">
@@ -1522,10 +1524,9 @@ function updateTier(val) {
 }
 
 // ── Gain direction ────────────────────────────────────────────────────────────
-function setGainDirection(dir, el) {
+function setGainDirection(dir) {
   gainDirection = dir;
-  ['dirBoth','dirBoost','dirCut'].forEach(id => document.getElementById(id).classList.remove('active'));
-  el.classList.add('active');
+  const sel = document.getElementById('gainDirSelect'); if (sel) sel.value = dir;
 }
 
 // ── Q settings ────────────────────────────────────────────────────────────────
@@ -2056,7 +2057,7 @@ function _showEqBattleResult(myName, oppName) {
 
   // Lock guest controls
   if (BattleRoom.role === 'guest') {
-    ['gainSelect','dirBoost','dirCut','dirBoth','srcPink','srcOneShot','srcLoop','srcCustom'].forEach(id => {
+    ['gainSelect','gainDirSelect','srcPink','srcOneShot','srcLoop','srcCustom'].forEach(id => {
       document.getElementById(id)?.classList.add('eq-battle-guest-locked');
     });
   }
@@ -2352,7 +2353,7 @@ function _showEqBattleResult(myName, oppName) {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/eq-match.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
-<script src="/dynamic.js?v=6"></script>
+<script src="/dynamic.js?v=7"></script>
 <script>
 // ── Daily Training mode (/eq-match/?daily=1) ─────────────────────────────────
 (function () {
@@ -2368,7 +2369,7 @@ function _showEqBattleResult(myName, oppName) {
       document.querySelectorAll('#bandsGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.diff === '1'));
       gainThreshold = 10; document.getElementById('gainThresholdSelect').value = '10';
       gainDirection = p.dir;
-      ['dirBoth', 'dirBoost', 'dirCut'].forEach(id => document.getElementById(id).classList.toggle('active', id === (p.dir === 'cut' ? 'dirCut' : 'dirBoost')));
+      setGainDirection(p.dir === 'cut' ? 'cut' : 'boost');
       enabledFilters = p.types.slice();
       document.querySelectorAll('#filterSelection .pill').forEach(el => el.classList.toggle('active', enabledFilters.includes(el.dataset.type)));
       freqMin = 100; freqMax = 10000;
@@ -2404,8 +2405,7 @@ function _showEqBattleResult(myName, oppName) {
       document.querySelectorAll('#bandsGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.diff === String(p.bands)));
       gainThreshold = p.tier; document.getElementById('gainThresholdSelect').value = String(p.tier);
       gainDirection = p.dir;
-      const dirId = { both: 'dirBoth', boost: 'dirBoost', cut: 'dirCut' }[p.dir];
-      ['dirBoth', 'dirBoost', 'dirCut'].forEach(id => document.getElementById(id).classList.toggle('active', id === dirId));
+      setGainDirection(p.dir);
       enabledFilters = p.types.slice();
       document.querySelectorAll('#filterSelection .pill').forEach(el => el.classList.toggle('active', enabledFilters.includes(el.dataset.type)));
       freqMin = p.range[0]; freqMax = p.range[1];
@@ -2414,7 +2414,7 @@ function _showEqBattleResult(myName, oppName) {
       if (p.q === 'wide') { fixedQ = false; qMin = qMax = 1.4; } else { fixedQ = true; }
       updateMultBadge(); drawEQ();
     },
-    lockSelectors: ['#bandsGroup .pill', '#gainThresholdSelect', '#dirBoth', '#dirBoost', '#dirCut', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    lockSelectors: ['#bandsGroup .pill', '#gainThresholdSelect', '#gainDirSelect', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
     hideSelectors: ['#rackToggle', '#rackPanel'],
     nextButton: 'button[onclick="newRound()"]',
     ready: loopsReady,

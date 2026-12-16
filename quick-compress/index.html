@@ -1895,7 +1895,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/quick-compress.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
-<script src="/dynamic.js?v=6"></script>
+<script src="/dynamic.js?v=7"></script>
 <script>
 // ── Daily Training mode (/quick-compress/?daily=1) ───────────────────────────
 DailyTraining.attach({
@@ -1916,6 +1916,7 @@ DailyTraining.attach({
 // Ladder lives in /dynamic.js.
 DynamicTraining.attach({
   gameId: 'quick-compress',
+  modeSwitchOwnRow: { divider: 'settings-divider' },   // Mode on its own row; Compression + New Round below
   roundFn: 'newRound',
   answerFns: ['selectAnswer'],
   getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
