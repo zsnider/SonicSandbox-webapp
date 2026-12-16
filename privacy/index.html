@@ -162,7 +162,7 @@
   </div>
   <div class="nav-right">
     <div id="navAuthArea">
-      <a class="auth-btn" href="/">Sign in</a>
+      <a class="auth-btn" href="/?signin=1">Sign in</a>
     </div>
   </div>
 </nav>
@@ -329,7 +329,7 @@
         el.outerHTML = `<a class="set-username-link" href="/account/">Set username</a>`;
       }
     } else {
-      navAuthArea.innerHTML = `<a class="auth-btn" href="/">Sign in</a>`;
+      navAuthArea.innerHTML = `<a class="auth-btn" href="/?signin=1">Sign in</a>`;
     }
   });
 })();

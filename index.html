@@ -592,8 +592,9 @@
 
   // ── Open / close auth modal ───────────────────────────────
   openBtn.addEventListener('click', () => authModal.classList.add('open'));
-  closeBtn.addEventListener('click', () => { authModal.classList.remove('open'); showSigninPanel(); });
-  authModal.addEventListener('click', e => { if (e.target === authModal) { authModal.classList.remove('open'); showSigninPanel(); } });
+  const clearAuthNext = () => { try { sessionStorage.removeItem('ss_auth_next'); } catch {} };
+  closeBtn.addEventListener('click', () => { authModal.classList.remove('open'); showSigninPanel(); clearAuthNext(); });
+  authModal.addEventListener('click', e => { if (e.target === authModal) { authModal.classList.remove('open'); showSigninPanel(); clearAuthNext(); } });
 
   // ── Tab switching ─────────────────────────────────────────
   tabs.forEach(tab => {
@@ -604,6 +605,27 @@
       tabSignup.style.display = tab.dataset.tab === 'signup' ? '' : 'none';
     });
   });
+
+  // ── Open the modal from a link (?signin=1 / ?signup=1, optional &next=/path/) ──
+  const _authParams = new URLSearchParams(location.search);
+  const _nextRaw = _authParams.get('next') || '';
+  const authNext = /^\/(?!\/)[\w\-\/]*$/.test(_nextRaw) ? _nextRaw : null;  // same-site paths only
+  // Remember where to go back to, so Google/Discord sign-in (which leaves the
+  // page and comes back to /) still lands on the page that sent the visitor here.
+  try { if (authNext) sessionStorage.setItem('ss_auth_next', authNext); } catch {}
+  document.addEventListener('ss:authchange', e => {
+    if (!e.detail) return;
+    let next = null;
+    try { next = sessionStorage.getItem('ss_auth_next'); sessionStorage.removeItem('ss_auth_next'); } catch {}
+    if (next && /^\/(?!\/)[\w\-\/]*$/.test(next) && next !== location.pathname) location.href = next;
+  });
+  if (_authParams.has('signin') || _authParams.has('signup')) {
+    SonicSandbox.authReady().then(u => {
+      if (u) return;  // already signed in: the authchange handler above redirects
+      authModal.classList.add('open');
+      if (_authParams.has('signup')) document.querySelector('.modal-tab[data-tab="signup"]').click();
+    });
+  }
 
   // ── Sign in ───────────────────────────────────────────────
   document.getElementById('siSubmit').addEventListener('click', async () => {

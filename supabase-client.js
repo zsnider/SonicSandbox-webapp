@@ -42,12 +42,20 @@ function _dispatchAuth(user, evt) {
   _authResolved = true;
   _authReadyResolve(user ?? null);
   if (!user) _profileCache = null;
-  setTimeout(() => {
+  const fire = () => {
     if (changed) document.dispatchEvent(new CustomEvent('ss:authchange', { detail: user }));
     if (evt === 'PASSWORD_RECOVERY') {
       document.dispatchEvent(new CustomEvent('ss:passwordrecovery', { detail: user }));
     }
-  }, 0);
+  };
+  // Wait until the page's inline scripts have run (they attach the listeners).
+  // A plain setTimeout(0) could fire between two <script> tags while the page
+  // was still parsing, so a signed-out visitor's event was sometimes missed.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(fire, 0), { once: true });
+  } else {
+    setTimeout(fire, 0);
+  }
 }
 
 // If Supabase reports "no session" while a session is still saved in this

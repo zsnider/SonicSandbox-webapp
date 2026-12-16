@@ -338,6 +338,12 @@
     color: var(--accent2); text-decoration: none;
   }
   .auth-wall a:hover { text-decoration: underline; }
+  .auth-wall-title { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .auth-wall p { max-width: 460px; margin: 0 auto; }
+  .auth-wall-ctas { display: flex; gap: 10px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+  .auth-wall .auth-wall-primary { background: var(--accent); color: #101511; font-weight: 600; font-size: 14px; padding: 11px 22px; border-radius: 8px; text-decoration: none; }
+  .auth-wall .auth-wall-secondary { color: var(--text); border: 1px solid var(--border2); font-size: 14px; padding: 11px 22px; border-radius: 8px; text-decoration: none; }
+  .auth-wall .auth-wall-primary:hover, .auth-wall .auth-wall-secondary:hover { text-decoration: none; opacity: 0.85; }
   .spinner {
     width: 32px; height: 32px; margin: 0 auto 20px;
     border: 3px solid var(--border2);
@@ -390,7 +396,7 @@
 <div class="page">
 
   <!-- Settings -->
-  <div class="settings-card">
+  <div class="settings-card" id="settingsCard">
     <div class="settings-row-item">
       <div class="setting-label">Weighted Scoring</div>
       <div class="setting-desc">Harder difficulty settings earn proportionally more points. Disable to use a flat 100-point scale for every round.</div>
@@ -430,8 +436,12 @@
 
   <!-- Auth wall (shown when not logged in) -->
   <div class="auth-wall" id="authWall" style="display:none;">
-    <p>Sign in to see your stats.<br>
-    <a href="../">Go back to SonicSandbox</a> and sign in from the top nav.</p>
+    <p class="auth-wall-title">Track how your ears improve.</p>
+    <p>Sign in to save every round, see your level in each game, and follow your streak and accuracy over time. It's free.</p>
+    <div class="auth-wall-ctas">
+      <a class="auth-wall-primary" href="/?signin=1&amp;next=/stats/">Sign in</a>
+      <a class="auth-wall-secondary" href="/?signup=1&amp;next=/stats/">Create account</a>
+    </div>
   </div>
 
   <!-- Main content (shown when logged in) -->
@@ -1217,11 +1227,14 @@ document.addEventListener('ss:authchange', e => {
   const user = e.detail;
   document.getElementById('loadingState').style.display = 'none';
   if (user) {
+    document.getElementById('settingsCard').style.display = '';
+    document.getElementById('authWall').style.display = 'none';
     loadStats(user);
   } else {
     document.getElementById('mainContent').style.display = 'none';
+    document.getElementById('settingsCard').style.display = 'none';
     document.getElementById('authWall').style.display = 'block';
-    document.getElementById('subheader').textContent  = 'Sign in to view your stats';
+    document.getElementById('subheader').textContent  = 'Your levels, streaks and accuracy, all in one place.';
   }
 });
 
@@ -1241,7 +1254,7 @@ document.addEventListener('ss:authchange', e => {
         el.outerHTML = `<a class="set-username-link" href="/account/">Set username</a>`;
       }
     } else {
-      navAuthArea.innerHTML = `<a class="auth-btn" href="/">Sign in</a>`;
+      navAuthArea.innerHTML = `<a class="auth-btn" href="/?signin=1&next=/stats/">Sign in</a>`;
     }
   });
 })();

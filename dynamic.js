@@ -509,6 +509,46 @@
   function freeUrl() { return location.pathname; }
   function dynamicUrl() { return location.pathname + '?dynamic=1'; }
 
+  // ── Settings rows: keep each label with its control ──────────────────────
+  // Settings rows are flat lists (label, control, divider, label, control…), so
+  // on narrow screens a label could wrap to the end of one line and its control
+  // to the start of the next. Wrap each label + its controls in a .ss-group so
+  // they wrap together. Groups are display:contents on wide screens (no change
+  // to the desktop layout) and become nowrap flex groups in daw-ui.css on phones.
+  const LABEL_SEL = '.label, .settings-label';
+  const DIVIDER_RE = /(^|\s)(seg-divider|vdiv|mini-vdiv|settings-divider)(\s|$)/;
+  function isBreak(el) {
+    if (el.matches(LABEL_SEL)) return true;
+    if (DIVIDER_RE.test(el.className || '')) return true;
+    if (el.classList.contains('shortcuts-wrap')) return true;
+    if (/margin-left:\s*auto/.test(el.getAttribute('style') || '')) return true;
+    return false;
+  }
+  function groupChildren(container) {
+    const kids = [...container.children];
+    for (let i = 0; i < kids.length; i++) {
+      const el = kids[i];
+      if (el.classList.contains('ss-group')) continue;
+      if (el.classList.contains('dyn-mode')) { groupChildren(el); continue; }
+      if (!el.matches(LABEL_SEL)) continue;
+      const g = document.createElement('span');
+      g.className = 'ss-group';
+      container.insertBefore(g, el);
+      g.appendChild(el);
+      while (i + 1 < kids.length && !isBreak(kids[i + 1]) &&
+             !kids[i + 1].classList.contains('ss-group') && !kids[i + 1].classList.contains('dyn-mode')) {
+        g.appendChild(kids[++i]);
+      }
+    }
+  }
+  function groupSettingsRows() {
+    document.querySelectorAll('.settings-bar .settings-row, .settings-card .settings-row')
+      .forEach(row => { try { groupChildren(row); } catch (e) {} });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', groupSettingsRows);
+  else groupSettingsRows();
+  window.addEventListener('load', groupSettingsRows);
+
   // ── Mode switch (Free play | Dynamic) at the start of the settings bar ──
   function injectModeSwitch(dynamicOn, rowSel, ownRow) {
     const row = document.querySelector(rowSel || '.settings-bar .settings-row, .settings-card .settings-row');
@@ -532,9 +572,11 @@
       r.appendChild(wrap);
       row.parentNode.insertBefore(r, row);
       if (ownRow.divider) { const d = document.createElement('div'); d.className = ownRow.divider; row.parentNode.insertBefore(d, row); }
+      groupSettingsRows();
       return;
     }
     row.insertBefore(wrap, row.firstChild);
+    groupSettingsRows();
   }
 
   function lockControls(cfg, on) {
