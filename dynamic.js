@@ -119,6 +119,46 @@
   // Reverb / Distortion — parameter sets; Delay — parameters × range width
   const pLevel = (difficulty, active, chips, unlock) => ({ params: { difficulty, active }, chips, unlock });
 
+  // ── Music theory ────────────────────────────────────────────────────────
+  // Quiz games: rounds of 5, 4+ right to level up, 1 or fewer to drop.
+  // Levels may use a custom answer pool; `tier` is the game's difficulty
+  // setting used for scoring (the pool replaces that tier's list on this page).
+  const QUIZ5 = {
+    rounds: 5,
+    up:   r => r.correct >= 4,
+    down: r => r.correct <= 1,
+    rule: 'Get 4 of 5 right to level up. Get 1 or fewer right and you drop a level.',
+    upHint: 'Get 4 of 5 right to level up.',
+  };
+  const poolLevel = (tier, pool, extra, chips, unlock) => ({ params: { tier, pool, ...extra }, chips, unlock });
+
+  const CQ_TRIADS = ['Major', 'Minor', 'Diminished', 'Augmented'];
+  const CQ_SEVENTHS = ['Major', 'Minor', 'Dominant 7', 'Major 7', 'Minor 7'];
+  const CQ_ALL = ['Major', 'Minor', 'Dominant 7', 'Major 7', 'Minor 7', 'Diminished', 'Augmented', 'Sus2', 'Sus4'];
+
+  const IM_BASIC = ['Major 2nd', 'Perfect 4th', 'Perfect 5th', 'Octave'];
+  const IM_THIRDS = ['Major 2nd', 'Minor 3rd', 'Major 3rd', 'Perfect 4th', 'Perfect 5th', 'Octave'];
+  const IM_MID = ['Major 2nd', 'Minor 3rd', 'Major 3rd', 'Perfect 4th', 'Perfect 5th', 'Minor 6th', 'Major 6th', 'Minor 7th', 'Octave'];
+  const IM_ALL = ['Unison', 'Minor 2nd', 'Major 2nd', 'Minor 3rd', 'Major 3rd', 'Perfect 4th', 'Tritone', 'Perfect 5th', 'Minor 6th', 'Major 6th', 'Minor 7th', 'Major 7th', 'Octave'];
+  const imLevel = (tier, pool, how, unlock) => ({
+    params: { tier, pool, playback: how === 'harmonic' ? 'harmonic' : 'melodic', mode: how === 'descending' ? 'descending' : 'ascending' },
+    chips: [`${pool.length} intervals`, { ascending: 'Melodic, ascending', descending: 'Melodic, descending', harmonic: 'Harmonic (together)' }[how]],
+    unlock,
+  });
+
+  const SQ_ALL = ['Major', 'Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Major Pentatonic', 'Minor Pentatonic',
+                  'Blues', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Locrian', 'Whole Tone'];
+  const SQ_MODES = ['Major', 'Dorian', 'Phrygian', 'Lydian', 'Mixolydian', 'Natural Minor', 'Locrian'];
+  const sqLevel = (tier, pool, direction, label, unlock) => ({
+    params: { tier, pool, direction },
+    chips: [label, direction === 'both' ? 'Up and down' : 'Ascending'],
+    unlock,
+  });
+
+  const ssLevel = (types, unlock) => ({ params: { types }, chips: [types.length === 4 ? 'All four scale types' : types.join(' + '), 'Name the key'], unlock });
+
+  const stLevel = (mode, sub, chips, unlock) => ({ params: { mode, sub }, chips, unlock });
+
   // Two-choice games: a guesser gets 50%, so use longer rounds.
   // Up: 6+ of 8 (a pure guesser passes ~14% of rounds). Down: 3 or fewer.
   const TWO_CHOICE = {
@@ -269,6 +309,86 @@
         scaLevel('hard',   2, 'Subtle settings, two effects.'),
         scaLevel('hard',   3, 'Subtle settings, three effects.'),
         scaLevel('hard',   4, 'Subtle settings, all four effects.'),
+      ],
+    },
+
+    // ── Music theory ──
+    'chord-quiz': {
+      name: 'Chord Quiz', accent: '#e07b62', accent2: '#eca08b',
+      ...QUIZ5,
+      levels: [
+        poolLevel('beginner',     ['Major', 'Minor'], {}, ['Major or minor'], 'Major or minor: the first chord skill.'),
+        poolLevel('intermediate', CQ_TRIADS, {}, ['All four triads'], 'Diminished and augmented join in.'),
+        poolLevel('intermediate', [...CQ_TRIADS, 'Sus2', 'Sus4'], {}, ['Triads + sus chords'], 'Sus2 and sus4: no third at all.'),
+        poolLevel('intermediate', CQ_SEVENTHS, {}, ['Seventh chords'], 'Seventh chords: dominant 7, major 7, minor 7.'),
+        poolLevel('advanced',     CQ_ALL, {}, ['All 9 chord types'], 'Everything: triads, sus and sevenths.'),
+      ],
+    },
+
+    'interval-master': {
+      name: 'Interval Master', accent: '#3f8a85', accent2: '#6db7b1',
+      ...QUIZ5,
+      levels: [
+        imLevel('beginner',     IM_BASIC,  'ascending',  'Four wide, clear intervals, low note first.'),
+        imLevel('intermediate', IM_THIRDS, 'ascending',  'Minor and major thirds join in.'),
+        imLevel('intermediate', IM_MID,    'ascending',  'Sixths and the minor seventh join in.'),
+        imLevel('intermediate', IM_MID,    'descending', 'Descending: high note first.'),
+        imLevel('intermediate', IM_MID,    'harmonic',   'Harmonic: both notes at once.'),
+        imLevel('advanced',     IM_ALL,    'ascending',  'All 13, including the tritone and minor 2nd.'),
+        imLevel('advanced',     IM_ALL,    'descending', 'All 13, descending.'),
+        imLevel('advanced',     IM_ALL,    'harmonic',   'All 13, played together.'),
+      ],
+    },
+
+    'progression-detection': {
+      name: 'Progression Detection', accent: '#e07b62', accent2: '#eca08b',
+      ...QUIZ5,
+      levels: [
+        poolLevel('beginner',     null, { from: 'beginner', count: 4 },     ['4 pop progressions'], 'Four of the most common pop progressions.'),
+        poolLevel('intermediate', null, { from: 'intermediate', count: 5 }, ['5 progressions', 'Adds I–ii–V–I'], 'The ii–V–I joins in.'),
+        poolLevel('intermediate', null, { from: 'intermediate', count: 6 }, ['6 progressions'], 'I–IV–vi–V joins in.'),
+        poolLevel('advanced',     null, { from: 'advanced', count: 7 },     ['7 progressions', 'First minor key'], 'A minor-key progression joins in.'),
+        poolLevel('advanced',     null, { from: 'advanced', count: 8 },     ['8 progressions'], 'All eight, major and minor keys.'),
+      ],
+    },
+
+    'scale-quiz': {
+      name: 'Scale Quiz', accent: '#3f8f8a', accent2: '#70bab4',
+      ...QUIZ5,
+      levels: [
+        sqLevel('beginner',     ['Major', 'Natural Minor'], 'ascending', 'Major or natural minor', 'Major or natural minor.'),
+        sqLevel('beginner',     ['Major', 'Natural Minor'], 'both',      'Major or natural minor', 'The scale now plays up and back down.'),
+        sqLevel('intermediate', ['Major', 'Natural Minor', 'Harmonic Minor', 'Melodic Minor'], 'ascending', 'Major + 3 minors', 'Harmonic and melodic minor join in.'),
+        sqLevel('intermediate', ['Major', 'Natural Minor', 'Harmonic Minor', 'Melodic Minor', 'Major Pentatonic', 'Minor Pentatonic'], 'ascending', '6 scales, + pentatonics', 'Pentatonic scales join in.'),
+        sqLevel('advanced',     SQ_MODES, 'ascending', 'The 7 modes', 'The seven modes, from Lydian to Locrian.'),
+        sqLevel('advanced',     SQ_ALL,   'ascending', 'All 13 scales', 'All 13, including blues and whole tone.'),
+        sqLevel('advanced',     SQ_ALL,   'both',      'All 13 scales', 'All 13, up and back down.'),
+      ],
+    },
+
+    'scale-sight': {
+      name: 'Scale Sight', accent: '#5b74a8', accent2: '#8ea0c8',
+      ...QUIZ5,
+      levels: [
+        ssLevel(['Major'], 'Name the major key from the scale on the staff.'),
+        ssLevel(['Natural Minor'], 'Natural minor keys.'),
+        ssLevel(['Major', 'Natural Minor'], 'Major or minor: you’ll have to tell which.'),
+        ssLevel(['Harmonic Minor'], 'Harmonic minor, with its raised seventh.'),
+        ssLevel(['Melodic Minor'], 'Melodic minor, with raised sixth and seventh.'),
+        ssLevel(['Major', 'Natural Minor', 'Harmonic Minor', 'Melodic Minor'], 'All four scale types.'),
+      ],
+    },
+
+    'staff-specialist': {
+      name: 'Staff Specialist', accent: '#8a72b0', accent2: '#ad9bd0',
+      ...QUIZ5,
+      levels: [
+        stLevel('notes',  'treble', ['Notes', 'Treble clef'], 'Name notes on the treble clef.'),
+        stLevel('notes',  'bass',   ['Notes', 'Bass clef'],   'Now the bass clef.'),
+        stLevel('notes',  'both',   ['Notes', 'Both clefs'],  'Both clefs, mixed.'),
+        stLevel('chords', 'major',  ['Chords', 'Major'],      'Read stacked major triads.'),
+        stLevel('chords', 'minor',  ['Chords', 'Minor'],      'Minor triads.'),
+        stLevel('chords', 'both',   ['Chords', 'Major + minor'], 'Major or minor: read every note.'),
       ],
     },
 

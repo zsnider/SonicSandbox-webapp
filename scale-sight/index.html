@@ -432,6 +432,10 @@
       <div class="how-num">4</div>
       <div class="how-text">Use the <strong>Scale Types</strong> toggles to mix in Natural Minor, Harmonic Minor, or Melodic Minor scales.</div>
     </div>
+    <div class="how-item">
+      <div class="how-num">5</div>
+      <div class="how-text">Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings and starts you on the easiest ones, then makes them harder as you get more answers right.</div>
+    </div>
   </div>
 
   <!-- Rig -->
@@ -546,7 +550,7 @@ const KEY_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let enabledTypes    = ['Major'];  // which scale types are active
-function scoreSettings() { return { types: enabledTypes.slice() }; }
+function scoreSettings() { return { types: enabledTypes.slice(), ...(window.DynamicTraining ? DynamicTraining.tag('scale-sight') : {}) }; }
 let currentRoot     = null;       // 0–11 (pitch class of the root note)
 let currentType     = null;       // key in SCALE_TYPES
 let currentRootMidi = null;       // actual midi note of root (48–59)
@@ -1413,6 +1417,27 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=6"></script>
 <script src="/game-demos/scale-sight.js?v=1"></script>
+<script>
+// ── Dynamic mode (/scale-sight/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js. Levels can use a custom answer pool: it replaces
+// that tier's list on this page only (free play reloads the page).
+(function () {
+
+  DynamicTraining.attach({
+    gameId: 'scale-sight',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      enabledTypes = p.types.slice();
+      Object.keys(TYPE_IDS).forEach(t => document.getElementById('type' + TYPE_IDS[t]).classList.toggle('active', enabledTypes.includes(t)));
+    },
+    lockSelectors: ['#typeMajor', '#typeNaturalMinor', '#typeHarmonicMinor', '#typeMelodicMinor'],
+    start() { newRound(); },
+  });
+})();
+</script>
 </body>
 </html>

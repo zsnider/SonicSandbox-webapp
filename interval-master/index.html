@@ -511,6 +511,10 @@
       <div class="how-num">4</div>
       <div class="how-text">Tip: link intervals to songs you know. A perfect 4th opens "Here Comes the Bride," and a perfect 5th opens the Star Wars theme.</div>
     </div>
+    <div class="how-item">
+      <div class="how-num">5</div>
+      <div class="how-text">Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings and starts you on the easiest ones, then makes them harder as you get more answers right.</div>
+    </div>
   </div>
 
   <!-- Top row: readout + right col -->
@@ -636,7 +640,7 @@ let difficulty   = 'beginner';
 let playMode     = 'ascending'; // 'ascending' | 'descending'
 let playback     = 'melodic';   // 'melodic' | 'harmonic'
 // Settings that affect scoring (see /scoring.js)
-function scoreSettings() { return { difficulty, playback, mode: playMode }; }
+function scoreSettings() { return { difficulty, playback, mode: playMode, ...(window.DynamicTraining ? DynamicTraining.tag('interval-master') : {}) }; }
 // noteFirst = pitch played first, noteSecond = pitch played second
 let noteFirst    = null;
 let noteSecond   = null;
@@ -1608,6 +1612,29 @@ window.toggleHow = function toggleHow() {
 </script>
 
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=6"></script>
 <script src="/game-demos/interval-master.js?v=1"></script>
+<script>
+// ── Dynamic mode (/interval-master/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js. Levels can use a custom answer pool: it replaces
+// that tier's list on this page only (free play reloads the page).
+(function () {
+  const ORIG = JSON.parse(JSON.stringify(DIFFICULTY_SETS));
+  DynamicTraining.attach({
+    gameId: 'interval-master',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      Object.keys(ORIG).forEach(k => { DIFFICULTY_SETS[k] = ORIG[k].slice(); });
+      DIFFICULTY_SETS[p.tier] = p.pool.slice();
+      setDifficulty(p.tier); setPlayback(p.playback); setMode(p.mode);
+      renderAnswerGrid(DIFFICULTY_SETS[p.tier], DIFFICULTY_SETS[p.tier][0]);
+    },
+    lockSelectors: ['#diffBeginner', '#diffIntermediate', '#diffAdvanced', '#playbackMelodic', '#playbackHarmonic', '#modeAscending', '#modeDescending'],
+    start() { handlePlayBtn(); },
+  });
+})();
+</script>
 </body>
 </html>

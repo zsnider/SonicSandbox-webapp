@@ -529,6 +529,10 @@
       <div class="how-num">4</div>
       <div class="how-text">Use <strong>Advanced</strong> difficulty to include sharps, ledger lines, and both clefs.</div>
     </div>
+    <div class="how-item">
+      <div class="how-num">5</div>
+      <div class="how-text">Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings and starts you on the easiest ones, then makes them harder as you get more answers right.</div>
+    </div>
   </div>
 
   <!-- Rig -->
@@ -697,7 +701,7 @@ function buildChordPool(filter) {
 let audioCtx = null, masterGain = null;
 let gameMode          = 'notes';    // 'notes' | 'chords'
 let chordFilter       = 'both';     // 'major' | 'minor' | 'both'
-function scoreSettings() { return { mode: gameMode, chordFilter }; }
+function scoreSettings() { return { mode: gameMode, chordFilter, ...(window.DynamicTraining ? DynamicTraining.tag('staff-specialist') : {}) }; }
 let currentNote       = null;   // notes mode: note object
 let currentChord      = null;   // chords mode: { rootMidi, rootLetter, quality, label, midis }
 let currentChoices    = [];     // chords mode: array of 4 chord objects
@@ -1744,6 +1748,30 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=6"></script>
 <script src="/game-demos/staff-specialist.js?v=1"></script>
+<script>
+// ── Dynamic mode (/staff-specialist/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js. Levels can use a custom answer pool: it replaces
+// that tier's list on this page only (free play reloads the page).
+(function () {
+  const ALL_NOTES = NOTE_POOL.slice();
+  DynamicTraining.attach({
+    gameId: 'staff-specialist',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      // Notes levels can limit the pool to one clef
+      const notes = p.mode === 'notes' && p.sub !== 'both' ? ALL_NOTES.filter(n => n.clef === p.sub) : ALL_NOTES;
+      NOTE_POOL.length = 0; notes.forEach(n => NOTE_POOL.push(n));
+      if (p.mode === 'chords') setChordFilter(p.sub);
+      setMode(p.mode);
+    },
+    lockSelectors: ['#modeNotes', '#modeChords', '#filterBoth', '#filterMajor', '#filterMinor'],
+    start() { handlePlayBtn(); },
+  });
+})();
+</script>
 </body>
 </html>

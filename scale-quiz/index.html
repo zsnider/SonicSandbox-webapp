@@ -529,6 +529,10 @@
       <div class="how-num">4</div>
       <div class="how-text">After answering, the grand staff reveals the notation and scale formula. Press any key or click to continue.</div>
     </div>
+    <div class="how-item">
+      <div class="how-num">5</div>
+      <div class="how-text">Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings and starts you on the easiest ones, then makes them harder as you get more answers right.</div>
+    </div>
   </div>
 
   <!-- Rig -->
@@ -745,7 +749,7 @@ const NOTE_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','
 let audioCtx = null, masterGain = null;
 let difficulty      = 'beginner';
 // Settings that affect scoring (see /scoring.js)
-function scoreSettings() { return { difficulty, direction }; }
+function scoreSettings() { return { difficulty, direction, ...(window.DynamicTraining ? DynamicTraining.tag('scale-quiz') : {}) }; }
 let direction       = 'ascending';
 let currentScale    = null;
 let answered        = false;
@@ -1799,6 +1803,29 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=6"></script>
 <script src="/game-demos/scale-quiz.js?v=1"></script>
+<script>
+// ── Dynamic mode (/scale-quiz/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js. Levels can use a custom answer pool: it replaces
+// that tier's list on this page only (free play reloads the page).
+(function () {
+  const ORIG = JSON.parse(JSON.stringify(DIFFICULTY_SETS));
+  DynamicTraining.attach({
+    gameId: 'scale-quiz',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      Object.keys(ORIG).forEach(k => { DIFFICULTY_SETS[k] = ORIG[k].slice(); });
+      DIFFICULTY_SETS[p.tier] = p.pool.slice();
+      setDifficulty(p.tier); setDirection(p.direction);
+      currentChoices = DIFFICULTY_SETS[p.tier].slice(0, 4); renderAnswerGrid(currentChoices);
+    },
+    lockSelectors: ['#diffBeginner', '#diffIntermediate', '#diffAdvanced', '#dirAscending', '#dirBoth'],
+    start() { handlePlayBtn(); },
+  });
+})();
+</script>
 </body>
 </html>

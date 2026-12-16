@@ -549,6 +549,10 @@
       <div class="how-num">4</div>
       <div class="how-text">After answering, the grand staff reveals the full notation. Press any key or click to continue.</div>
     </div>
+    <div class="how-item">
+      <div class="how-num">5</div>
+      <div class="how-text">Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings and starts you on the easiest ones, then makes them harder as you get more answers right.</div>
+    </div>
   </div>
 
   <!-- Top row: readout + right column -->
@@ -749,7 +753,7 @@ const NOTE_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','
 let audioCtx = null, masterGain = null;
 let difficulty = 'beginner', voicing = 'harmonic';
 // Settings that affect scoring (see /scoring.js)
-function scoreSettings() { return { difficulty }; }
+function scoreSettings() { return { difficulty, ...(window.DynamicTraining ? DynamicTraining.tag('progression-detection') : {}) }; }
 let currentProgName = null, currentRoot = null, currentChoices = [];
 let answered = false, gameStarted = false, paused = false, waitingForAdvance = false;
 let score = 0, streak = 0, bestStreak = 0, totalCorrect = 0, totalRounds = 0;
@@ -1703,6 +1707,29 @@ function _showBattleResult() {
   });
 </script>
 <script src="/demo-kit.js?v=2"></script>
+<script src="/dynamic.js?v=6"></script>
 <script src="/game-demos/progression-detection.js?v=1"></script>
+<script>
+// ── Dynamic mode (/progression-detection/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js. Levels can use a custom answer pool: it replaces
+// that tier's list on this page only (free play reloads the page).
+(function () {
+  const ORIG = JSON.parse(JSON.stringify(DIFFICULTY_POOLS));
+  DynamicTraining.attach({
+    gameId: 'progression-detection',
+    roundFn: 'newRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => score, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      Object.keys(ORIG).forEach(k => { DIFFICULTY_POOLS[k] = ORIG[k].slice(); });
+      DIFFICULTY_POOLS[p.tier] = ORIG[p.from].slice(0, p.count);
+      setVoicing('harmonic'); setDifficulty(p.tier);
+      renderAnswerGrid(DIFFICULTY_POOLS[p.tier]);
+    },
+    lockSelectors: ['#diffBeginner', '#diffIntermediate', '#diffAdvanced', '#voiceHarmonic', '#voiceArpeggio'],
+    start() { handlePlayBtn(); },
+  });
+})();
+</script>
 </body>
 </html>
