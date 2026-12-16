@@ -247,10 +247,12 @@ window.SonicSandbox = {
     }
     // Let page features (e.g. share cards) count rounds, signed in or not.
     try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore, rawScore } })); } catch {}
-    if (!_currentUser) return; // not logged in — skip silently
+    // Returns { ok, status?, error? } so callers that must not lose a save
+    // (Daily Training's session total) can retry; most games ignore it.
+    if (!_currentUser) return { ok: false, error: 'signed-out' }; // not logged in — skip silently
 
     const { data: { session } } = await _sb.auth.getSession();
-    if (!session) return;
+    if (!session) return { ok: false, error: 'signed-out' };
 
     const body = { game, correct, roundScore, rawScore, settings };
 
@@ -269,9 +271,12 @@ window.SonicSandbox = {
       if (!res.ok) {
         const { error } = await res.json().catch(() => ({ error: res.statusText }));
         console.warn('[SonicSandbox] score save failed:', error);
+        return { ok: false, status: res.status, error };
       }
+      return { ok: true };
     } catch (err) {
       console.warn('[SonicSandbox] score save network error:', err);
+      return { ok: false, error: 'network' };
     }
   },
 

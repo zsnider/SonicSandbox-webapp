@@ -167,17 +167,50 @@
       }
       const t = totals(s);
       s.history = s.history.filter(h => h.date !== today());
-      s.history.push({ date: today(), score: t.score, correct: t.correct, total: t.total, plan: s.plan.slice() });
+      const uid = (window.SonicSandbox && SonicSandbox.getUser && SonicSandbox.getUser()) ? SonicSandbox.getUser().id : null;
+      s.history.push({ date: today(), score: t.score, correct: t.correct, total: t.total, plan: s.plan.slice(), uid });
       s.history = s.history.slice(-60);
     }
     save(s);
     if (justCompleted) {
       const t = totals(s);
-      try { if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'daily-training', correct: true, roundScore: t.score, settings: { date: today(), plan: s.plan.slice() } }); } catch (e) {}
+      submitPending();
       try { if (window.umami) umami.track('daily-training-complete', { score: t.score, streak: s.streak, plan: s.plan.join(',') }); } catch (e) {}
     }
     return { state: s, justCompleted };
   }
+
+  // ── Saving the session total (leaderboard) ──────────────────────────────
+  // The session total is sent once per day with settings.date = the plan date.
+  // It can fail (the server allows 10 saves a minute and the last drill's rounds
+  // were just saved; offline; not signed in yet), so unsent days stay pending
+  // and are retried: after a minute, and on every page that loads daily.js.
+  const SENT_KEY = 'ss_daily_sent_v1';
+  function sentDates() { try { return JSON.parse(localStorage.getItem(SENT_KEY)) || []; } catch (e) { return []; } }
+  function markSent(date) { try { localStorage.setItem(SENT_KEY, JSON.stringify(sentDates().concat(date).slice(-30))); } catch (e) {} }
+  let submitting = false, retryTimer = null;
+  async function submitPending() {
+    if (submitting || !window.SonicSandbox || !SonicSandbox.saveScore) return;
+    submitting = true;
+    try {
+      const user = SonicSandbox.authReady ? await SonicSandbox.authReady() : SonicSandbox.getUser();
+      if (!user) return;
+      const sent = sentDates();
+      // Today and yesterday only (a session counts for the day of its drills)
+      const due = load().history.filter(h => (h.date === today() || h.date === yesterday())
+        && !sent.includes(h.date) && (!h.uid || h.uid === user.id));
+      for (const h of due) {
+        const r = await SonicSandbox.saveScore({ game: 'daily-training', correct: true, roundScore: h.score,
+                                                 settings: { date: h.date, plan: h.plan || [] } });
+        if (r && r.ok) { markSent(h.date); continue; }
+        if (!retryTimer) retryTimer = setTimeout(() => { retryTimer = null; submitPending(); }, 65000);
+        break;
+      }
+    } catch (e) {
+    } finally { submitting = false; }
+  }
+  // Send anything left over from an earlier visit once auth is known
+  setTimeout(submitPending, 1500);
 
   // ── Demo scripts (keyed by drill.demo; receive the drill) ───────────────
   // Every drill's demo uses this format: an array of steps

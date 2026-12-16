@@ -161,18 +161,24 @@ Deno.serve(async (req) => {
   );
 
   const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW * 1000).toISOString();
-  const { count, error: countError } = await serviceClient
+  // A Daily Training session total arrives right after the last drill's rounds,
+  // so it is checked on its own (at most 3 a minute) and doesn't count toward
+  // the per-round limit.
+  const isDaily = game === 'daily-training';
+  let rateQuery = serviceClient
     .from('scores')
     .select('id', { count: 'exact', head: true })
     .eq('user_id', user.id)
     .gte('created_at', windowStart);
+  rateQuery = isDaily ? rateQuery.eq('game', 'daily-training') : rateQuery.neq('game', 'daily-training');
+  const { count, error: countError } = await rateQuery;
 
   if (countError) {
     console.error('[save-score] rate limit check failed:', countError.message);
     return json({ error: 'Internal server error' }, 500);
   }
 
-  if ((count ?? 0) >= RATE_LIMIT_COUNT) {
+  if ((count ?? 0) >= (isDaily ? 3 : RATE_LIMIT_COUNT)) {
     return json(
       { error: `Rate limit exceeded — max ${RATE_LIMIT_COUNT} saves per ${RATE_LIMIT_WINDOW}s` },
       429
