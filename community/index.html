@@ -5,7 +5,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Ear training leaderboards: see who has the best ears on SonicSandbox, by Ear Score and by today's Daily Training.">
+<meta name="description" content="The SonicSandbox community: ear training leaderboards, head-to-head battles and a forum for mixing, production, ear training and music theory.">
 <link rel="canonical" href="https://sonicsandbox.app/community/">
 <title>Community — Ear Training Leaderboards | SonicSandbox</title>
 <meta property="og:title"       content="Community — Ear Training Leaderboards | SonicSandbox">
@@ -105,12 +105,83 @@
   .state { padding: 48px 20px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.7; }
   .state a { color: var(--accent2); text-decoration: none; }
 
-  /* ── Forum placeholder ─────────────────────────────────── */
-  .forum-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 36px 28px; }
-  .forum-card h2 { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 600; margin-bottom: 10px; }
-  .forum-card p { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 560px; }
-  .forum-card a { color: var(--accent2); text-decoration: none; }
-  .forum-card a:hover { text-decoration: underline; }
+  /* ── Forum (forum.js) ──────────────────────────────────── */
+  .fm-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; }
+  .fm-cats { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; min-width: 0; }
+  .fm-cat { font-size: 12.5px; color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 20px; border: 1px solid var(--border); }
+  .fm-cat:hover { color: var(--text); border-color: var(--border2); }
+  .fm-cat.active { color: var(--accent2); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .fm-bar-right { display: flex; align-items: center; gap: 14px; }
+  .fm-link { font-size: 13px; color: var(--accent2); text-decoration: none; }
+  .fm-btn { font-family: inherit; font-size: 13px; font-weight: 600; background: var(--accent); color: #101511; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; }
+  .fm-btn:hover { opacity: .88; } .fm-btn:disabled { opacity: .5; cursor: default; }
+  .fm-btn.ghost { background: none; color: var(--muted); border: 1px solid var(--border2); font-weight: 500; }
+  .fm-btn.ghost:hover { color: var(--text); }
+
+  .fm-list { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .fm-row { display: grid; grid-template-columns: minmax(0,1fr) 150px 70px 70px; gap: 14px; align-items: center;
+            padding: 14px 18px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit; }
+  .fm-row:last-child { border-bottom: none; }
+  .fm-row:hover { background: var(--surface2); }
+  .fm-row.deleted .fm-row-title { color: var(--muted); }
+  .fm-row-title { font-size: 15px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fm-row-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .fm-row-stats { text-align: center; line-height: 1.1; }
+  .fm-row-stats b { display: block; font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); }
+  .fm-row-stats span { font-size: 10.5px; color: var(--muted); }
+  .fm-row-last { font-size: 12px; color: var(--muted); text-align: right; }
+  @media (max-width: 700px) {
+    .fm-row { grid-template-columns: minmax(0,1fr) 54px; }
+    .fm-row-cat, .fm-row-last { display: none; }
+    .fm-row-title { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .fm-bar-right { width: 100%; justify-content: flex-end; }
+    .fm-topic { padding: 18px 16px; }
+  }
+  .fm-chip { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; white-space: nowrap; text-decoration: none;
+             color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); background: color-mix(in srgb, var(--c) 9%, transparent); }
+  .fm-ico { width: 13px; height: 13px; vertical-align: -1px; margin-right: 6px; color: var(--accent2); }
+  .fm-flag { font-size: 11.5px; color: var(--muted); margin-left: 10px; }
+  .fm-state { padding: 44px 20px; text-align: center; color: var(--muted); font-size: 14px; }
+  .fm-more-wrap { text-align: center; margin-top: 16px; }
+  .fm-more { font-family: inherit; font-size: 13px; color: var(--text); background: none; border: 1px solid var(--border2); border-radius: 8px; padding: 8px 18px; cursor: pointer; }
+  .fm-muted { color: var(--muted); }
+
+  .fm-compose { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .fm-compose.reply { margin-top: 18px; }
+  .fm-compose.edit { margin: 4px 0 0; padding: 12px; background: var(--bg); }
+  .fm-compose-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .fm-compose input, .fm-compose select, .fm-compose textarea {
+    font-family: inherit; font-size: 14px; color: var(--text); background: var(--bg);
+    border: 1px solid var(--border2); border-radius: 8px; padding: 10px 12px; outline: none;
+  }
+  .fm-compose.edit input, .fm-compose.edit textarea { background: var(--surface); }
+  .fm-compose input:focus, .fm-compose select:focus, .fm-compose textarea:focus { border-color: var(--accent); }
+  .fm-compose input[type=text] { flex: 1; min-width: 200px; }
+  .fm-compose textarea { resize: vertical; line-height: 1.6; min-height: 90px; }
+  .fm-compose-foot { display: flex; align-items: center; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+  .fm-hint { font-size: 12px; color: var(--muted); margin-right: auto; }
+  .fm-err { font-size: 12.5px; color: #e07b62; }
+  .fm-gate { border: 1px dashed var(--border2); border-radius: 12px; padding: 16px 18px; color: var(--muted); font-size: 14px; margin: 16px 0; }
+  .fm-gate a { color: var(--accent2); text-decoration: none; }
+
+  .fm-back { display: inline-block; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 16px; }
+  .fm-back:hover { color: var(--text); }
+  .fm-topic { border: 1px solid var(--border); border-radius: 14px; background: var(--surface); padding: 22px 24px; }
+  .fm-topic-head { margin-bottom: 10px; }
+  .fm-topic-title { font-family: 'DM Mono', monospace; font-size: clamp(19px, 2.4vw, 24px); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; line-height: 1.3; }
+  .fm-meta { font-size: 12.5px; color: var(--muted); }
+  .fm-body { font-size: 15px; line-height: 1.7; color: var(--text); margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .fm-body a { color: var(--accent2); }
+  .fm-replies-head { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 26px 0 8px; }
+  .fm-post { border-bottom: 1px solid var(--border); padding: 16px 4px; }
+  .fm-acts { display: flex; gap: 14px; margin-top: 10px; }
+  .fm-act { font-family: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+  .fm-act:hover { color: var(--text); }
+  .fm-act.mod { color: var(--accent2); }
+  .fm-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+              background: var(--surface3); color: var(--text); border: 1px solid var(--border2); border-radius: 10px;
+              padding: 10px 16px; font-size: 13px; transition: opacity .2s, transform .2s; z-index: 50; }
+  .fm-toast.show { opacity: 1; transform: translate(-50%, 0); }
   [hidden] { display: none !important; }
 </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="a4e7fbcc-763c-4844-8f4f-669cf411e799"></script>
@@ -141,7 +212,7 @@
     <div class="tabs" role="tablist">
       <button class="tab active" data-tab="leaderboards" role="tab">Leaderboards</button>
       <a class="tab" href="/battle/">Battle</a>
-      <button class="tab" data-tab="forum" role="tab">Forum<span class="soon">Soon</span></button>
+      <button class="tab" data-tab="forum" role="tab">Forum</button>
     </div>
   </div>
 </header>
@@ -168,12 +239,9 @@
     </div>
   </section>
 
-  <!-- ── Forum (placeholder) ───────────────────────────────── -->
+  <!-- ── Forum (forum.js) ──────────────────────────────────── -->
   <section id="tab-forum" hidden>
-    <div class="forum-card">
-      <h2>Forum is on the way</h2>
-      <p>A place to ask questions, share mixes and talk about training your ears. Until it's ready, you can post on the <a href="/battle/">Battle Board</a> and challenge other players.</p>
-    </div>
+    <div id="forumRoot"><div class="fm-state">Loading…</div></div>
   </section>
 
 </main>
@@ -193,6 +261,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="../supabase-client.js"></script>
+<script src="../forum.js"></script>
 <script>
 (function () {
   'use strict';
@@ -209,10 +278,14 @@
     document.getElementById('tab-leaderboards').hidden = name !== 'leaderboards';
     document.getElementById('tab-forum').hidden = name !== 'forum';
   }
+  const tabFromHash = () => (location.hash.startsWith('#forum') ? 'forum' : 'leaderboards');
   document.querySelectorAll('.tab[data-tab]').forEach(t => t.addEventListener('click', () => {
-    history.replaceState(null, '', t.dataset.tab === 'forum' ? '#forum' : location.pathname + location.search);
-    showTab(t.dataset.tab);
+    if (t.dataset.tab === 'forum') { if (!location.hash.startsWith('#forum')) location.hash = '#forum'; return; }
+    history.pushState(null, '', location.pathname + location.search);
+    showTab('leaderboards');
   }));
+  window.addEventListener('hashchange', () => showTab(tabFromHash()));
+  window.addEventListener('popstate', () => showTab(tabFromHash()));
 
   // ── Board switches ──
   const params = new URLSearchParams(location.search);
@@ -334,7 +407,7 @@
     render();
   });
 
-  showTab(location.hash === '#forum' ? 'forum' : 'leaderboards');
+  showTab(tabFromHash());
 })();
 </script>
 </body>
