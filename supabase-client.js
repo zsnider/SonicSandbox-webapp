@@ -19,6 +19,8 @@ let _currentUser = null;
 let _profileCache = null;   // { id, data } for the current page load
 let _authResolved = false;      // true once we've dispatched the first auth state
 let _lastDispatchedId;          // undefined = never dispatched; null = signed out
+let _authReadyResolve;
+const _authReadyPromise = new Promise(r => { _authReadyResolve = r; });  // resolves with the first auth state
 
 function _hasStoredSession() {
   try { return !!localStorage.getItem(SS_AUTH_STORAGE_KEY); } catch { return false; }
@@ -38,6 +40,7 @@ function _dispatchAuth(user, evt) {
   const changed = id !== _lastDispatchedId;
   _lastDispatchedId = id;
   _authResolved = true;
+  _authReadyResolve(user ?? null);
   if (!user) _profileCache = null;
   setTimeout(() => {
     if (changed) document.dispatchEvent(new CustomEvent('ss:authchange', { detail: user }));
@@ -131,6 +134,32 @@ window.SonicSandbox = {
 
   getUser() {
     return _currentUser;
+  },
+
+  // Resolves once the first auth state is known (the user, or null if signed out)
+  authReady() {
+    return _authResolved ? Promise.resolve(_currentUser) : _authReadyPromise;
+  },
+
+  // ── Dynamic mode progress (table dynamic_progress, one row per user + game) ──
+  async getDynamicProgress(game) {
+    if (!_currentUser) return null;
+    const { data, error } = await _sb.from('dynamic_progress')
+      .select('level,best,rounds,updated_at')
+      .eq('user_id', _currentUser.id).eq('game', game)
+      .maybeSingle();
+    // Throw on failure so callers can tell "no saved progress" (null) from "couldn't load"
+    if (error) { console.warn('[SonicSandbox] dynamic progress load failed:', error.message); throw error; }
+    return data;
+  },
+
+  async saveDynamicProgress(game, { level, best, rounds, updated }) {
+    if (!_currentUser) return;
+    const { error } = await _sb.from('dynamic_progress').upsert({
+      user_id: _currentUser.id, game, level, best, rounds,
+      updated_at: new Date(updated || Date.now()).toISOString(),
+    }, { onConflict: 'user_id,game' });
+    if (error) console.warn('[SonicSandbox] dynamic progress save failed:', error.message);
   },
 
   async getSession() {

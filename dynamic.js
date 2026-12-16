@@ -13,6 +13,11 @@
  * every game is tuned in one place.
  *
  * Adding a game: add a ladder to LADDERS and give its page an adapter.
+ *
+ * Progress is saved in localStorage and, for signed-in players, in the
+ * Supabase table dynamic_progress (one row per user + game). On load the newer
+ * of the two wins, so a player picks up where they left off on any device.
+ * The total number of levels is never shown to players.
  * Uses the overlay/HUD styles from /demo-kit.js (load it first).
  */
 (function () {
@@ -76,17 +81,67 @@
     return s;
   }
   function saveAll(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function clampLevel(gameId, n) {
+    const L = LADDERS[gameId], max = L ? L.levels.length : 1;
+    return Math.min(max, Math.max(1, Math.round(n || 1)));
+  }
+  // { level, best, rounds, history, updated (ms), uid (owner's user id, or null for a guest) }
   function progress(gameId) {
-    const L = LADDERS[gameId];
     const g = loadAll().games[gameId] || {};
-    const max = L ? L.levels.length : 1;
-    const clamp = n => Math.min(max, Math.max(1, Math.round(n || 1)));
-    return { level: clamp(g.level), best: clamp(g.best || g.level), rounds: g.rounds || 0, history: g.history || [] };
+    const level = clampLevel(gameId, g.level);
+    return { level, best: Math.max(level, clampLevel(gameId, g.best)), rounds: g.rounds || 0,
+             history: g.history || [], updated: g.updated || 0, uid: g.uid || null };
   }
   function setProgress(gameId, p) {
     const s = loadAll();
-    s.games[gameId] = { level: p.level, best: p.best, rounds: p.rounds, history: p.history.slice(-HISTORY_MAX) };
+    s.games[gameId] = { level: p.level, best: p.best, rounds: p.rounds, history: (p.history || []).slice(-HISTORY_MAX),
+                        updated: p.updated ?? Date.now(), uid: p.uid || null };
     saveAll(s);
+  }
+
+  // ── Account sync ────────────────────────────────────────────────────────
+  const SS = () => window.SonicSandbox;
+  async function currentUser() {
+    const ss = SS(); if (!ss) return null;
+    try { return ss.authReady ? await ss.authReady() : ss.getUser(); } catch (e) { return null; }
+  }
+  // If the account copy couldn't be read, never write over it from this page
+  const syncFailed = {};
+  async function pushRemote(gameId, p) {
+    const ss = SS(); if (!ss || !ss.saveDynamicProgress || !ss.getUser() || syncFailed[gameId]) return;
+    try { await ss.saveDynamicProgress(gameId, { level: p.level, best: p.best, rounds: p.rounds, updated: p.updated }); } catch (e) {}
+  }
+  // Merge local and account progress; returns the progress to use.
+  async function sync(gameId) {
+    let local = progress(gameId);
+    const user = await currentUser();
+    if (!user) return local;                                  // guest: local only
+    // Local progress that belongs to a different account is not this player's
+    const mine = !local.uid || local.uid === user.id;
+    let remote = null;
+    try { remote = await SS().getDynamicProgress(gameId); }
+    catch (e) {
+      // Couldn't read the account copy: play from local (or fresh), don't save to the account
+      syncFailed[gameId] = true;
+      return mine ? local : { level: 1, best: 1, rounds: 0, history: [], updated: 0, uid: null };
+    }
+    syncFailed[gameId] = false;
+    const rUpdated = remote ? Date.parse(remote.updated_at) || 0 : 0;
+    let use;
+    if (!mine) {
+      use = remote
+        ? { level: clampLevel(gameId, remote.level), best: clampLevel(gameId, remote.best), rounds: remote.rounds || 0, history: [], updated: rUpdated }
+        : { level: 1, best: 1, rounds: 0, history: [], updated: 0 };
+    } else if (remote && rUpdated > local.updated) {
+      use = { level: clampLevel(gameId, remote.level), best: Math.max(local.best, clampLevel(gameId, remote.best)),
+              rounds: Math.max(local.rounds, remote.rounds || 0), history: local.history, updated: rUpdated };
+    } else {
+      use = { ...local, best: Math.max(local.best, remote ? clampLevel(gameId, remote.best) : 1) };
+      if (local.rounds > 0) await pushRemote(gameId, { ...use, updated: use.updated || Date.now() });
+    }
+    use.uid = user.id;
+    setProgress(gameId, use);
+    return progress(gameId);
   }
 
   // ── URL helpers ─────────────────────────────────────────────────────────
@@ -148,6 +203,7 @@
 
     injectCSS();
     let prog = progress(cfg.gameId);
+    let inRound = false;
     let results = [];        // [{ correct, points, raw }]
     let finished = true;     // true until the first round starts
     let levelAtStart = prog.level;
@@ -165,7 +221,7 @@
     const bar = document.querySelector('.game-bar');
     if (bar && bar.parentNode) bar.parentNode.insertBefore(hud, bar.nextSibling); else document.body.prepend(hud);
     function paintHud() {
-      hud.innerHTML = `<span class="dt-hud-tag">Dynamic · Level ${prog.level}/${L.levels.length}</span>
+      hud.innerHTML = `<span class="dt-hud-tag">Dynamic · Level ${prog.level}</span>
         <span class="dt-hud-game">${lv().chips.map(esc).join(' · ')}</span>
         <span class="dt-hud-dots">${Array.from({ length: L.rounds }, (_, i) => {
           const r = results[i];
@@ -211,14 +267,14 @@
       results = [];
       levelAtStart = prog.level;
       applyLevel();
-      finished = false;
+      finished = false; inRound = true;
       paintHud();
       try { cfg.start(); } catch (e) { console.error(e); }
     }
 
     function finishRound() {
       if (finished) return;
-      finished = true;
+      finished = true; inRound = false;
       try { cfg.stop && cfg.stop(); } catch (e) {}
       const total = results.length;
       const correct = results.filter(r => r.correct).length;
@@ -230,11 +286,14 @@
       if (L.up(r)) outcome = from < max ? 'up' : 'top';
       else if (L.down(r) && from > 1) outcome = 'down';
       const to = outcome === 'up' ? from + 1 : outcome === 'down' ? from - 1 : from;
+      const user = SS() && SS().getUser();
       prog = {
         level: to, best: Math.max(prog.best, to), rounds: prog.rounds + 1,
         history: prog.history.concat([{ t: Date.now(), level: from, correct, total, points, avg, outcome }]),
+        updated: Date.now(), uid: user ? user.id : prog.uid,
       };
       setProgress(cfg.gameId, prog);
+      pushRemote(cfg.gameId, prog);
       try { if (window.umami) umami.track('dynamic-round', { game: cfg.gameId, level: from, correct, total, outcome }); } catch (e) {}
       paintHud();
       showResult({ from, to, outcome, correct, total, points, avg });
@@ -242,14 +301,8 @@
 
     const ready = Promise.resolve(cfg.ready ? cfg.ready() : null).catch(() => {});
 
-    // ── Overlays ──
-    function levelTrack(current) {
-      return `<div class="dyn-track">${L.levels.map((_, i) => {
-        const n = i + 1;
-        const cls = n === current ? ' cur' : n <= prog.best ? ' done' : '';
-        return `<span class="dyn-step${cls}" title="Level ${n}"></span>`;
-      }).join('')}</div>`;
-    }
+    // ── Overlays ── (never show how many levels exist)
+    const bestLine = () => prog.best > prog.level ? ` <span class="dyn-best">Best: Level ${prog.best}</span>` : '';
 
     function showIntro() {
       const ov = document.createElement('div');
@@ -257,11 +310,10 @@
       const first = prog.rounds === 0;
       ov.innerHTML = `<div class="dt-modal" role="dialog" aria-modal="true" aria-labelledby="dynTitle">
         <div class="dt-eyebrow">Dynamic mode</div>
-        <h2 class="dt-title" id="dynTitle">${esc(L.name)}<small>Level ${prog.level} of ${L.levels.length}</small></h2>
-        ${levelTrack(prog.level)}
+        <h2 class="dt-title" id="dynTitle">${esc(L.name)}<small>Level ${prog.level}${bestLine()}</small></h2>
         <p class="dt-sub">${first
           ? 'The difficulty adapts to you. You start on the easiest settings and they get harder as you improve. Your level is your skill rating for this game.'
-          : `Welcome back. Your best so far is Level ${prog.best}.`}</p>
+          : `Welcome back. You're on Level ${prog.level}.`}</p>
         <div class="dt-chips"><span class="dt-chip">${L.rounds} questions per round</span>${lv().chips.map(c => `<span class="dt-chip">${esc(c)}</span>`).join('')}</div>
         <p class="dt-sub" style="margin-top:12px">${esc(L.rule)}</p>
         <div class="dt-actions">
@@ -278,6 +330,7 @@
         await Promise.race([ready, new Promise(r => setTimeout(r, 4000))]);
         ov.remove(); startRound();
       });
+      return ov;
     }
 
     function showResult(r) {
@@ -292,7 +345,7 @@
       }[r.outcome];
       const msg = {
         up:   `New at Level ${r.to}: ${esc(next.unlock)}`,
-        top:  `You're at the hardest level. Keep it up.`,
+        top:  `This is as hard as it gets. Keep it up.`,
         stay: esc(L.upHint),
         down: `Settle in here, then climb back.`,
       }[r.outcome];
@@ -302,7 +355,6 @@
         <h2 class="dt-title dyn-${r.outcome}" id="dynResTitle">${head}</h2>
         <div class="dt-result-score"><span class="dt-big">${r.correct}/${r.total}</span><span class="dt-big-lbl">correct &middot; ${r.points} points</span></div>
         <div class="dt-rounds">${dots}</div>
-        ${levelTrack(r.to)}
         <p class="dt-sub">${msg}</p>
         <div class="dt-chips">${next.chips.map(c => `<span class="dt-chip">${esc(c)}</span>`).join('')}</div>
         <div class="dt-actions">
@@ -320,17 +372,35 @@
     if (!document.getElementById('dyn-css')) {
       const st = document.createElement('style'); st.id = 'dyn-css';
       st.textContent = `
-        .dyn-track{display:flex;gap:4px;margin:14px 0 6px}
-        .dyn-step{flex:1;height:6px;border-radius:3px;background:var(--border2,rgba(236,230,211,.18))}
-        .dyn-step.done{background:color-mix(in srgb,var(--dt-accent) 45%,transparent)}
-        .dyn-step.cur{background:var(--dt-accent2);box-shadow:0 0 0 2px color-mix(in srgb,var(--dt-accent) 35%,transparent)}
+        .dyn-best{font-family:'DM Mono',monospace;font-size:.5em;letter-spacing:.08em;color:var(--muted,#8f998b);margin-left:10px}
         .dyn-arrow{font-family:'DM Mono',monospace;font-size:.55em;color:var(--muted,#8f998b);margin-left:8px;vertical-align:middle}
         .dt-title.dyn-up{color:var(--green,#8fbf7f)}
         .dt-title.dyn-down{color:var(--red,#e07b62)}`;
       document.head.appendChild(st);
     }
 
-    showIntro();
+    let introEl = null;
+    const showIntroNow = () => { if (introEl) introEl.remove(); introEl = showIntro(); };
+    // Load account progress first (wait up to ~3 s), then show the intro.
+    // If it arrives later, adopt it as long as no round has started.
+    const synced = sync(cfg.gameId);
+    let adopted = false;
+    Promise.race([synced, new Promise(r => setTimeout(() => r(null), 3000))]).then(p => {
+      if (p) { adopted = true; prog = p; applyLevel(); paintHud(); }
+      showIntroNow();
+    });
+    synced.then(p => {
+      if (adopted || !p || inRound || prog.rounds > p.rounds) return;
+      adopted = true; prog = p; applyLevel(); paintHud();
+      if (introEl && introEl.isConnected) showIntroNow();
+    });
+    // Signing in while on this page: pick up the account's level between rounds
+    document.addEventListener('ss:authchange', async () => {
+      const p = await sync(cfg.gameId);
+      if (inRound || !p || p.level === prog.level) { if (p) prog.best = Math.max(prog.best, p.best); return; }
+      prog = p; applyLevel(); paintHud();
+      if (introEl && introEl.isConnected) showIntroNow();
+    });
     return { level: () => prog.level };
   }
 
@@ -342,5 +412,5 @@
     return { dynamic: progress(gameId).level };
   }
 
-  window.DynamicTraining = { LADDERS, attach, progress, isDynamicMode, tag };
+  window.DynamicTraining = { LADDERS, attach, progress, sync, isDynamicMode, tag };
 })();
