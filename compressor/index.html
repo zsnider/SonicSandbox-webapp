@@ -1460,7 +1460,7 @@ function checkAnswer() {
   streak = score >= 70 ? streak + 1 : 0;
   document.getElementById('totalScore').textContent  = totalScore;
   document.getElementById('streakCount').textContent = streak;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'compressor', correct: score >= 70, roundScore: weightedScore });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'compressor', correct: score >= 70, rawScore: score, settings: { difficulty, numParams: activeParams.length } });
 
   const msgs = [
     [90, 'Perfect — professional level accuracy.'],

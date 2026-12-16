@@ -870,7 +870,7 @@ function finaliseRound(skipped) {
   const weightedScore=Math.round(roundScore*mult);
   if (isPerfect){ correctCount++; streak++; } else { streak=0; }
   scoreTotal+=weightedScore;
-  if (window.SonicSandbox) SonicSandbox.saveScore({game:'signal-chain-architect',correct:isPerfect,roundScore:weightedScore});
+  if (window.SonicSandbox) SonicSandbox.saveScore({game:'signal-chain-architect',correct:isPerfect,rawScore:roundScore,settings:{difficulty,chainLength}});
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();

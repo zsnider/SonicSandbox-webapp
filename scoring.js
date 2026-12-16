@@ -11,6 +11,13 @@
 //
 // For accuracy-based games (Freq Hunter, Spatial Specialist, Compressor, etc.) the caller
 // should do: Math.round(rawScore * ScoringEngine.multiplier(game, settings))
+//
+// Saving: games pass { rawScore, settings } to SonicSandbox.saveScore(). The saved
+// round_score is always rawScore × rawMultiplier (the weighted toggle only changes
+// what is displayed in-game).
+//
+// Conventions: the easiest settings of every game are ×1.0. Games keep different
+// ceilings on purpose (the hardest EQ Match is much harder than the hardest Spatial).
 
 window.ScoringEngine = (() => {
 
@@ -18,9 +25,18 @@ window.ScoringEngine = (() => {
 
   // ── Multiplier tables ────────────────────────────────────────────────────────
 
-  // Freq Quiz — keyed by gainAmount (dB)
-  // Smaller boost/cut = harder to detect = more points
-  const FREQ_QUIZ = { 12: 1.0, 9: 1.2, 6: 1.5, 4: 2.0, 3: 2.5, 2: 3.5 };
+  // Freq Quiz — three axes multiplied together:
+  //   gainAmount (dB): smaller boost/cut = harder to detect
+  //   numBands: active answer choices (min 2). More choices = lower guess rate.
+  //     factor = 1 + 0.35 × log2(numBands / 2) → 2: 1.0, 3: 1.2, 4: 1.35, 5: 1.46, 7: 1.63, 9: 1.76
+  //   direction: cuts are harder to hear than boosts; "both" adds uncertainty
+  const FREQ_QUIZ     = { 12: 1.0, 9: 1.2, 6: 1.5, 4: 2.0, 3: 2.5, 2: 3.5 };
+  const FREQ_QUIZ_DIR = { boost: 1.0, both: 1.15, cut: 1.25 };
+  const FREQ_QUIZ_MIN_BANDS = 2;
+  function choiceFactor(n, min) {
+    if (!n || n <= min) return 1.0;
+    return 1 + 0.35 * Math.log2(n / min);
+  }
 
   // Level Logic — keyed by difficulty string
   const LEVEL_LOGIC = { easy: 1.0, medium: 1.5, hard: 2.5, expert: 4.0 };
@@ -94,8 +110,12 @@ window.ScoringEngine = (() => {
   function rawMultiplier(game, settings = {}) {
     switch (game) {
 
-      case 'freq-quiz':
-        return FREQ_QUIZ[settings.gainAmount] ?? 1.0;
+      case 'freq-quiz': {
+        const gm = FREQ_QUIZ[settings.gainAmount] ?? 1.0;
+        const bm = choiceFactor(settings.numBands, FREQ_QUIZ_MIN_BANDS);
+        const dm = FREQ_QUIZ_DIR[settings.direction] ?? 1.0;
+        return gm * bm * dm;
+      }
 
       case 'level-logic':
         return LEVEL_LOGIC[settings.difficulty] ?? 1.0;
@@ -157,11 +177,46 @@ window.ScoringEngine = (() => {
         return CHORD_QUIZ[settings.difficulty] ?? 1.0;
       }
 
-      // Staff Specialist — beginner: treble only naturals; intermediate: both clefs;
-      // advanced: both clefs with accidentals (12 chromatic choices)
+      // Interval Master — interval set × how it's played.
+      // Harmonic (both notes at once) is harder than melodic; descending melodic
+      // is harder than ascending. Direction doesn't apply to harmonic playback.
+      case 'interval-master': {
+        const DIFF = { beginner: 1.0, intermediate: 1.6, advanced: 2.4 };
+        const dm = DIFF[settings.difficulty] ?? 1.0;
+        const pm = settings.playback === 'harmonic' ? 1.25
+                 : settings.mode === 'descending'   ? 1.15 : 1.0;
+        return dm * pm;
+      }
+
+      // Progression Detection — pool size: 4 → 6 → 8 progressions
+      case 'progression-detection': {
+        const DIFF = { beginner: 1.0, intermediate: 1.4, advanced: 1.9 };
+        return DIFF[settings.difficulty] ?? 1.0;
+      }
+
+      // Scale Quiz — beginner is 2 choices (Major / Natural Minor); intermediate and
+      // advanced show 4 choices from larger pools. Ascending + descending is harder.
+      case 'scale-quiz': {
+        const DIFF = { beginner: 1.0, intermediate: 1.6, advanced: 2.4 };
+        const DIR  = { ascending: 1.0, both: 1.15 };
+        return (DIFF[settings.difficulty] ?? 1.0) * (DIR[settings.direction] ?? 1.0);
+      }
+
+      // Scale Sight — name the key from a scale on the staff (4 choices).
+      // Hardest enabled scale type sets the base; each extra type adds +0.15
+      // because you also have to work out which type it is.
+      case 'scale-sight': {
+        const TYPE = { 'Major': 1.0, 'Natural Minor': 1.2, 'Harmonic Minor': 1.4, 'Melodic Minor': 1.4 };
+        const types = Array.isArray(settings.types) && settings.types.length ? settings.types : ['Major'];
+        const base  = Math.max(...types.map(t => TYPE[t] ?? 1.0));
+        return base + 0.15 * (types.length - 1);
+      }
+
+      // Staff Specialist — notes mode: name single notes on both clefs (7 choices);
+      // chords mode: read a stacked triad (4 choices), mixed major+minor is hardest
       case 'staff-specialist': {
-        const STAFF = { beginner: 1.0, intermediate: 1.4, advanced: 2.2 };
-        return STAFF[settings.difficulty] ?? 1.0;
+        if (settings.mode !== 'chords') return 1.0;
+        return settings.chordFilter === 'both' ? 1.6 : 1.3;
       }
 
       // ── Mobile iOS games ──────────────────────────────────────────────────────

@@ -1020,7 +1020,7 @@ function submitAnswer(clickedDb) {
   const isCorrect = (parseFloat(clickedDb) === parseFloat(targetDb));
   const pts = window.ScoringEngine ? ScoringEngine.points('level-logic', { difficulty }) : 100;
   if (isCorrect) { score += pts; streak++; correctCount++; } else streak = 0;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'level-logic', correct: isCorrect, roundScore: isCorrect ? pts : 0 });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'level-logic', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: { difficulty } });
 
   // Battle mode
   if (_battleMode && window.BattleRoom) {

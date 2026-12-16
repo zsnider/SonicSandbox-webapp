@@ -744,6 +744,8 @@ const NOTE_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','
 // ── State ─────────────────────────────────────────────────────────────────────
 let audioCtx = null, masterGain = null;
 let difficulty      = 'beginner';
+// Settings that affect scoring (see /scoring.js)
+function scoreSettings() { return { difficulty, direction }; }
 let direction       = 'ascending';
 let currentScale    = null;
 let answered        = false;
@@ -1131,7 +1133,7 @@ function newRound() {
   renderScaleStaff(false);
   document.getElementById('replayBtn').disabled = false;
 
-  const mult = ScoringEngine.rawMultiplier('scale-quiz', { difficulty });
+  const mult = ScoringEngine.rawMultiplier('scale-quiz', scoreSettings());
   document.getElementById('multBadge').textContent = mult > 1 ? `×${mult.toFixed(1)}` : '';
 
   setTimeout(() => { if (currentScale && !answered) playCurrentScale(); }, 380);
@@ -1170,7 +1172,7 @@ async function submitAnswer(guess) {
     totalCorrect++;
     streak++;
     if (streak > bestStreak) bestStreak = streak;
-    score += ScoringEngine.points('scale-quiz', { difficulty });
+    score += ScoringEngine.points('scale-quiz', scoreSettings());
   } else {
     streak = 0;
   }
@@ -1225,7 +1227,7 @@ async function submitAnswer(guess) {
       SonicSandbox.saveScore({
         game: 'scale-quiz',
         correct: isCorrect,
-        roundScore: isCorrect ? ScoringEngine.points('scale-quiz', { difficulty }) : 0,
+        settings: scoreSettings(),
         rawScore: isCorrect ? 100 : 0,
       });
     }
@@ -1233,7 +1235,7 @@ async function submitAnswer(guess) {
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
-    const pts = isCorrect ? ScoringEngine.points('scale-quiz', { difficulty }) : 0;
+    const pts = isCorrect ? ScoringEngine.points('scale-quiz', scoreSettings()) : 0;
     BattleRoom.submitAnswer(isCorrect, pts, guess);
     const isLast = totalRounds >= _battleTotal;
     const delay2 = isCorrect ? 2000 : 3000;

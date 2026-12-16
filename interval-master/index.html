@@ -635,6 +635,8 @@ let audioCtx = null, masterGain = null;
 let difficulty   = 'beginner';
 let playMode     = 'ascending'; // 'ascending' | 'descending'
 let playback     = 'melodic';   // 'melodic' | 'harmonic'
+// Settings that affect scoring (see /scoring.js)
+function scoreSettings() { return { difficulty, playback, mode: playMode }; }
 // noteFirst = pitch played first, noteSecond = pitch played second
 let noteFirst    = null;
 let noteSecond   = null;
@@ -943,7 +945,7 @@ function newRound() {
   document.getElementById('replayBtn').disabled = false;
 
   // Multiplier badge
-  const mult = ScoringEngine.rawMultiplier('interval-master', { difficulty });
+  const mult = ScoringEngine.rawMultiplier('interval-master', scoreSettings());
   document.getElementById('multBadge').textContent = mult > 1 ? `×${mult.toFixed(1)}` : '';
 
   // Auto-play
@@ -982,7 +984,7 @@ async function submitAnswer(guess) {
   if (isCorrect) {
     totalCorrect++; streak++;
     if (streak > bestStreak) bestStreak = streak;
-    score += ScoringEngine.points('interval-master', { difficulty });
+    score += ScoringEngine.points('interval-master', scoreSettings());
   } else { streak = 0; }
   history.push(isCorrect);
   if (history.length > 20) history.shift();
@@ -1032,13 +1034,13 @@ async function submitAnswer(guess) {
   try {
     if (SonicSandbox.getUser()) {
       SonicSandbox.saveScore({ game: 'interval-master', correct: isCorrect,
-        roundScore: isCorrect ? ScoringEngine.points('interval-master', { difficulty }) : 0, rawScore: isCorrect ? 100 : 0 });
+        settings: scoreSettings(), rawScore: isCorrect ? 100 : 0 });
     }
   } catch(e) {}
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
-    const pts = isCorrect ? ScoringEngine.points('interval-master', { difficulty }) : 0;
+    const pts = isCorrect ? ScoringEngine.points('interval-master', scoreSettings()) : 0;
     BattleRoom.submitAnswer(isCorrect, pts, guess);
     const isLast = totalRounds >= _battleTotal;
     const delay2 = isCorrect ? 2000 : 3000;

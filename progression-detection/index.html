@@ -748,6 +748,8 @@ const NOTE_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','
 // ── State ─────────────────────────────────────────────────────────────────────
 let audioCtx = null, masterGain = null;
 let difficulty = 'beginner', voicing = 'harmonic';
+// Settings that affect scoring (see /scoring.js)
+function scoreSettings() { return { difficulty }; }
 let currentProgName = null, currentRoot = null, currentChoices = [];
 let answered = false, gameStarted = false, paused = false, waitingForAdvance = false;
 let score = 0, streak = 0, bestStreak = 0, totalCorrect = 0, totalRounds = 0;
@@ -1041,7 +1043,7 @@ function newRound() {
   document.getElementById('replayBtn').disabled = false;
   document.getElementById('pauseBtn').disabled  = false;
 
-  const mult = ScoringEngine.rawMultiplier('progression-detection', { difficulty });
+  const mult = ScoringEngine.rawMultiplier('progression-detection', scoreSettings());
   document.getElementById('multBadge').textContent = mult > 1 ? `×${mult.toFixed(1)}` : '';
 
   setTimeout(() => { if (currentProgName && !answered && !paused) playCurrentProgression(); }, 380);
@@ -1082,7 +1084,7 @@ async function submitAnswer(guess) {
   if (isCorrect) {
     totalCorrect++; streak++;
     if (streak > bestStreak) bestStreak = streak;
-    score += ScoringEngine.points('progression-detection', { difficulty });
+    score += ScoringEngine.points('progression-detection', scoreSettings());
   } else { streak = 0; }
   history.push(isCorrect);
   if (history.length > 20) history.shift();
@@ -1121,13 +1123,13 @@ async function submitAnswer(guess) {
   try {
     if (SonicSandbox.getUser()) {
       SonicSandbox.saveScore({ game: 'progression-detection', correct: isCorrect,
-        roundScore: isCorrect ? ScoringEngine.points('progression-detection', { difficulty }) : 0, rawScore: isCorrect ? 100 : 0 });
+        settings: scoreSettings(), rawScore: isCorrect ? 100 : 0 });
     }
   } catch(e) {}
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
-    const pts = isCorrect ? ScoringEngine.points('progression-detection', { difficulty }) : 0;
+    const pts = isCorrect ? ScoringEngine.points('progression-detection', scoreSettings()) : 0;
     BattleRoom.submitAnswer(isCorrect, pts, guess);
     const isLast = totalRounds >= _battleTotal;
     const delay2 = isCorrect ? 2500 : 3500;

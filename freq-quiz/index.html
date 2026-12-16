@@ -700,13 +700,17 @@ function setGainAmount(v) {
   if (roundActive && !answered) newRound();
 }
 
+// Settings that affect scoring: gain, number of active bands, boost/cut/both
+function fqSettings() { return { gainAmount, numBands: activeFreqs.size, direction }; }
+
 function updateMultBadge() {
   const el = document.getElementById('multBadge');
-  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('freq-quiz', { gainAmount });
+  if (el && window.ScoringEngine) el.textContent = ScoringEngine.label('freq-quiz', fqSettings());
 }
 
 function setDirection(d, el) {
   direction = d;
+  updateMultBadge();
   ['dirBoth','dirBoost','dirCut'].forEach(id => document.getElementById(id).classList.remove('active'));
   el.classList.add('active');
   if (roundActive && !answered) newRound();
@@ -793,6 +797,7 @@ function toggleFreq(f, pill) {
 }
 
 function applyFreqVisibility() {
+  updateMultBadge();
   FREQS.forEach(f => {
     const btn = document.getElementById(`freq-${f}`);
     if (!btn) return;
@@ -1178,9 +1183,9 @@ function submitAnswer(clickedFreq) {
   stopPlayback();
 
   const isCorrect = (clickedFreq === targetFreq);
-  const pts = window.ScoringEngine ? ScoringEngine.points('freq-quiz', { gainAmount }) : 100;
+  const pts = window.ScoringEngine ? ScoringEngine.points('freq-quiz', fqSettings()) : 100;
   if (isCorrect) { score += pts; streak++; correctCount++; } else streak = 0;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'freq-quiz', correct: isCorrect, roundScore: isCorrect ? pts : 0 });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'freq-quiz', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: fqSettings() });
 
   document.getElementById('scoreVal').textContent  = score;
   document.getElementById('streakVal').textContent = streak;
@@ -1203,7 +1208,7 @@ function submitAnswer(clickedFreq) {
 
   document.getElementById('promptCard').classList.add(isCorrect ? 'correct-flash' : 'wrong-flash');
   const ri = document.getElementById('resultInline');
-  const _multLbl = window.ScoringEngine ? ScoringEngine.label('freq-quiz', { gainAmount }) : '×1.0';
+  const _multLbl = window.ScoringEngine ? ScoringEngine.label('freq-quiz', fqSettings()) : '×1.0';
   ri.textContent = isCorrect ? `✓ Correct   +${pts} pts  ${_multLbl}` : `✗ Incorrect — ${fmtFreq(targetFreq)}`;
   ri.className = `result-msg-inline ${isCorrect ? 'show-correct' : 'show-wrong'}`;
 
@@ -1846,7 +1851,7 @@ function _showBattleToast(msg) {
     _oppAnswerFreq = botFreq;
 
     if (botCorrect) {
-      const pts = window.ScoringEngine ? ScoringEngine.points('freq-quiz', { gainAmount }) : 100;
+      const pts = window.ScoringEngine ? ScoringEngine.points('freq-quiz', fqSettings()) : 100;
       botScore += pts;
     }
 

@@ -683,7 +683,7 @@ function submitGuess(){
   document.getElementById('scoreVal').textContent=totalScore;
   document.getElementById('streakVal').textContent=streak;
   document.getElementById('accuracyVal').textContent=Math.round(totalError)+'%';
-  if(window.SonicSandbox) SonicSandbox.saveScore({game:'freq-hunter',correct:pts>=70,roundScore:weightedPts});
+  if(window.SonicSandbox) SonicSandbox.saveScore({game:'freq-hunter',correct:pts>=70,rawScore:pts,settings:{mode:gameMode}});
 
   const tier=pts>=85?'perfect':pts>=60?'good':pts>=35?'ok':'bad';
   const tierLabel=pts>=85?'Perfect':pts>=60?'Good match':pts>=35?'Getting there':'Keep practicing';

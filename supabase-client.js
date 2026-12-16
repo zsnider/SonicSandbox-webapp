@@ -163,13 +163,19 @@ window.SonicSandbox = {
   // Call this at the end of each round in a game
   // game:       string slug e.g. 'eq-match', 'compressor', 'freq-quiz'
   // correct:    boolean
-  // roundScore: weighted score (0–100 × difficulty multiplier) — stored in round_score
-  // rawScore:   unweighted base score (0–100) — stored in raw_score for record-keeping
+  // rawScore:   unweighted base score (0–100; binary games send 100 or 0) — stored in raw_score
+  // settings:   the settings object the game passes to ScoringEngine — stored in settings
+  // roundScore: weighted score — stored in round_score. When rawScore + settings are
+  //             given, it is always computed here as rawScore × rawMultiplier, so the
+  //             in-game weighted-scoring toggle never changes what is saved.
   //
   // Scores are validated and saved server-side via the save-score Edge Function.
   // The Edge Function verifies the JWT, checks score ranges, enforces rate limits,
   // and inserts using the service role key (so client INSERT is blocked by RLS).
-  async saveScore({ game, correct, roundScore = null, rawScore = null }) {
+  async saveScore({ game, correct, roundScore = null, rawScore = null, settings = null }) {
+    if (rawScore !== null && settings && window.ScoringEngine) {
+      roundScore = Math.round(rawScore * ScoringEngine.rawMultiplier(game, settings));
+    }
     // Let page features (e.g. share cards) count rounds, signed in or not.
     try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore } })); } catch {}
     if (!_currentUser) return; // not logged in — skip silently
@@ -177,7 +183,7 @@ window.SonicSandbox = {
     const { data: { session } } = await _sb.auth.getSession();
     if (!session) return;
 
-    const body = { game, correct, roundScore, rawScore };
+    const body = { game, correct, roundScore, rawScore, settings };
 
     try {
       const res = await fetch(

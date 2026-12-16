@@ -5,7 +5,7 @@
 // POST /functions/v1/save-score
 // Authorization: Bearer <supabase access token>
 // Content-Type: application/json
-// Body: { game, correct, roundScore, rawScore? }
+// Body: { game, correct, roundScore, rawScore?, settings? }
 //
 // Rejects:
 //   - Missing / invalid JWT
@@ -29,6 +29,15 @@ const VALID_GAMES = new Set([
   'reverb-master',
   'distortion-master',
   'delay-master',
+  // Music theory
+  'chord-quiz',
+  'interval-master',
+  'progression-detection',
+  'scale-quiz',
+  'scale-sight',
+  'staff-specialist',
+  // Daily Training session total
+  'daily-training',
 ]);
 
 // ── Score bounds ──────────────────────────────────────────────────
@@ -40,6 +49,10 @@ const RAW_MIN   =    0;
 const RAW_MAX   =  100;
 const ROUND_MIN =  -10;
 const ROUND_MAX = 1000;
+// Per-game overrides. A daily-training row is a whole session total (several drills).
+const ROUND_MAX_BY_GAME: Record<string, number> = { 'daily-training': 5000 };
+// settings: a small plain object (the game's scoring settings)
+const SETTINGS_MAX_BYTES = 1000;
 
 // ── Rate limit ────────────────────────────────────────────────────
 const RATE_LIMIT_COUNT  = 10;   // max inserts
@@ -90,14 +103,14 @@ Deno.serve(async (req) => {
   }
 
   // ── 2. Parse body ─────────────────────────────────────────────
-  let body: { game?: unknown; correct?: unknown; roundScore?: unknown; rawScore?: unknown };
+  let body: { game?: unknown; correct?: unknown; roundScore?: unknown; rawScore?: unknown; settings?: unknown };
   try {
     body = await req.json();
   } catch {
     return json({ error: 'Invalid JSON body' }, 400);
   }
 
-  const { game, correct, roundScore, rawScore } = body;
+  const { game, correct, roundScore, rawScore, settings } = body;
 
   // ── 3. Validate game slug ─────────────────────────────────────
   if (typeof game !== 'string' || !VALID_GAMES.has(game)) {
@@ -114,8 +127,9 @@ Deno.serve(async (req) => {
     if (typeof roundScore !== 'number' || !isFinite(roundScore)) {
       return json({ error: '`roundScore` must be a finite number' }, 400);
     }
-    if (roundScore < ROUND_MIN || roundScore > ROUND_MAX) {
-      return json({ error: `roundScore out of range [${ROUND_MIN}, ${ROUND_MAX}]` }, 400);
+    const roundMax = ROUND_MAX_BY_GAME[game] ?? ROUND_MAX;
+    if (roundScore < ROUND_MIN || roundScore > roundMax) {
+      return json({ error: `roundScore out of range [${ROUND_MIN}, ${roundMax}]` }, 400);
     }
   }
 
@@ -126,6 +140,16 @@ Deno.serve(async (req) => {
     }
     if (rawScore < RAW_MIN || rawScore > RAW_MAX) {
       return json({ error: `rawScore out of range [${RAW_MIN}, ${RAW_MAX}]` }, 400);
+    }
+  }
+
+  // ── 6b. Validate settings ─────────────────────────────────────
+  if (settings !== null && settings !== undefined) {
+    if (typeof settings !== 'object' || Array.isArray(settings)) {
+      return json({ error: '`settings` must be an object' }, 400);
+    }
+    if (JSON.stringify(settings).length > SETTINGS_MAX_BYTES) {
+      return json({ error: '`settings` too large' }, 400);
     }
   }
 
@@ -162,7 +186,8 @@ Deno.serve(async (req) => {
     correct,
     round_score: roundScore ?? null,
   };
-  if (rawScore !== undefined && rawScore !== null) row.raw_score = rawScore;
+  if (rawScore !== undefined && rawScore !== null) row.raw_score = Math.round(rawScore as number);
+  if (settings !== undefined && settings !== null) row.settings = settings;
 
   const { error: insertError } = await serviceClient.from('scores').insert(row);
   if (insertError) {

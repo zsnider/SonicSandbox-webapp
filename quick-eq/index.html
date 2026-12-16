@@ -1668,7 +1668,7 @@ function submitAnswer(choice) {
   else { streak = 0; }
 
   if (window.SonicSandbox) {
-    SonicSandbox.saveScore({ game: 'quick-eq', correct: isCorrect, roundScore: isCorrect ? pts : 0 });
+    SonicSandbox.saveScore({ game: 'quick-eq', correct: isCorrect, rawScore: isCorrect ? 100 : 0, settings: { difficulty, numBands } });
   }
 
   // Battle mode: stop timer, submit answer, advance/end

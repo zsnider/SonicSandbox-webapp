@@ -579,7 +579,7 @@ function submitAnswer(){
   totalErr = totalErr===0?errPct:(totalErr*(totalRounds-1)+errPct)/totalRounds;
   if(pts>=70) streak++; else streak=0;
   $('scoreVal').textContent=totalScore; $('streakVal').textContent=streak; $('avgErrVal').textContent=Math.round(totalErr)+'%';
-  if(window.SonicSandbox) SonicSandbox.saveScore({game:'spatial-specialist',correct:pts>=70,roundScore:weightedPts});
+  if(window.SonicSandbox) SonicSandbox.saveScore({game:'spatial-specialist',correct:pts>=70,rawScore:pts,settings:{mode:gameMode}});
 
   if(gameMode==='width'){
     const l=50-targetPan*50, r=50+targetPan*50;

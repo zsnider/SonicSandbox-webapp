@@ -1772,7 +1772,7 @@ function checkAnswer() {
   if (score >= 75) streak++; else streak = 0;
   document.getElementById('totalScore').textContent = totalScore;
   document.getElementById('streakCount').textContent = streak;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'eq-match', correct: score >= 75, roundScore: weightedScore });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'eq-match', correct: score >= 75, rawScore: score, settings: { gainThreshold, difficulty } });
   if (_battleMode) { _myRoundScore = score; if (typeof _onEqAnswered === 'function') _onEqAnswered(score, weightedScore); }
 
   const msgs = [

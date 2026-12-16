@@ -546,6 +546,7 @@ const KEY_NAMES = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let enabledTypes    = ['Major'];  // which scale types are active
+function scoreSettings() { return { types: enabledTypes.slice() }; }
 let currentRoot     = null;       // 0–11 (pitch class of the root note)
 let currentType     = null;       // key in SCALE_TYPES
 let currentRootMidi = null;       // actual midi note of root (48–59)
@@ -790,7 +791,8 @@ function newRound() {
   currentChoices = buildKeyChoices(currentRoot);
   renderKeyGrid(currentChoices);
 
-  document.getElementById('multBadge').textContent = '';
+  { const m = ScoringEngine.rawMultiplier('scale-sight', scoreSettings());
+    document.getElementById('multBadge').textContent = m > 1 ? `×${m.toFixed(1)}` : ''; }
 }
 
 // ── Submit answer ─────────────────────────────────────────────────────────────
@@ -803,7 +805,7 @@ function submitAnswer(guessKeyIdx) {
   if (isCorrect) {
     totalCorrect++; streak++;
     if (streak > bestStreak) bestStreak = streak;
-    score += ScoringEngine.points('scale-sight', { difficulty: 'intermediate' });
+    score += ScoringEngine.points('scale-sight', scoreSettings());
   } else {
     streak = 0;
   }
@@ -862,7 +864,7 @@ function submitAnswer(guessKeyIdx) {
       SonicSandbox.saveScore({
         game: 'scale-sight',
         correct: isCorrect,
-        roundScore: isCorrect ? ScoringEngine.points('scale-sight', { difficulty: 'intermediate' }) : 0,
+        settings: scoreSettings(),
         rawScore: isCorrect ? 100 : 0,
       });
     }
@@ -870,7 +872,7 @@ function submitAnswer(guessKeyIdx) {
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
-    const pts = isCorrect ? ScoringEngine.points('scale-sight', { difficulty: 'intermediate' }) : 0;
+    const pts = isCorrect ? ScoringEngine.points('scale-sight', scoreSettings()) : 0;
     BattleRoom.submitAnswer(isCorrect, pts, guessKeyIdx);
     const isLast = totalRounds >= _battleTotal;
     const delay2 = isCorrect ? 2000 : 3000;

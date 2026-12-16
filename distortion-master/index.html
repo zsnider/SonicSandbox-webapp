@@ -1461,7 +1461,7 @@ function checkAnswer() {
   totalScore+=weightedScore; streak=score>=70?streak+1:0;
   document.getElementById('totalScore').textContent=totalScore;
   document.getElementById('streakCount').textContent=streak;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'distortion-master', correct: score >= 70, roundScore: weightedScore });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'distortion-master', correct: score >= 70, rawScore: score, settings: { difficulty, numParams: activeParams.length } });
 
   if (_battleMode && window.BattleRoom) {
     if (typeof _stopBattleTimer === 'function') _stopBattleTimer();
