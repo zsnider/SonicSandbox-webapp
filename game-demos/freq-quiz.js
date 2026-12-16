@@ -111,7 +111,7 @@
             const names = ['Pink noise: every frequency, evenly', 'One-shots: single drum and synth hits', 'Loops: short music loops, a new one each round'];
             label(g, names[i], x + w / 2, y + h / 2, 'rgba(236,230,211,0.75)', 12, 'center');
           } } },
-      { ms: 4200, cap: 'Ready? Close this, set <b>Boost Only</b> at <b>±12 dB</b> with a few bands on, and press <b>Play</b>.', audio: Patch.eq(bump(8000)),
+      { ms: 6800, cap: 'Ready? Close this, set <b>Boost Only</b> at <b>±12 dB</b> with a few bands on, and press <b>Play</b>. Or switch <b>Mode</b> to <b>Dynamic</b>: settings lock and get harder as you get more right.', audio: Patch.eq(bump(8000)),
         draw(g, W, H) { controls(g, W, { gain: 0, dir: 1 }); tag(g, 'ACTIVE BANDS: 125 · 1k · 8k', 22, 50, ACC2, true); analyzer(g, W, H, bump(8000), TGT); padRow(g, W, H, { active: EASY, hi: 7, ok: true }); } },
     ];
   }
