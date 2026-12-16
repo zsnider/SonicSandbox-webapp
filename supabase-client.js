@@ -207,7 +207,7 @@ window.SonicSandbox = {
       settings = { ...settings, v: ScoringEngine.VERSION };  // which scoring version produced round_score
     }
     // Let page features (e.g. share cards) count rounds, signed in or not.
-    try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore } })); } catch {}
+    try { document.dispatchEvent(new CustomEvent('ss:round', { detail: { game, correct, roundScore, rawScore } })); } catch {}
     if (!_currentUser) return; // not logged in — skip silently
 
     const { data: { session } } = await _sb.auth.getSession();

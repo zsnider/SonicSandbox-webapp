@@ -291,6 +291,10 @@
       Once comfortable, switch to <strong>Freq + Pan</strong>. Now you also place your guess left or
       right to identify which side of the stereo field the sound is panned to.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as your accuracy improves.
+    </p>
   </div>
   <hr class="help-divider">
   <div class="help-block">
@@ -683,7 +687,7 @@ function submitGuess(){
   document.getElementById('scoreVal').textContent=totalScore;
   document.getElementById('streakVal').textContent=streak;
   document.getElementById('accuracyVal').textContent=Math.round(totalError)+'%';
-  if(window.SonicSandbox) SonicSandbox.saveScore({game:'freq-hunter',correct:pts>=70,rawScore:pts,settings:{mode:gameMode}});
+  if(window.SonicSandbox) SonicSandbox.saveScore({game:'freq-hunter',correct:pts>=70,rawScore:pts,settings:{mode:gameMode,...(window.DynamicTraining ? DynamicTraining.tag('freq-hunter') : {})}});
 
   const tier=pts>=85?'perfect':pts>=60?'good':pts>=35?'ok':'bad';
   const tierLabel=pts>=85?'Perfect':pts>=60?'Good match':pts>=35?'Getting there':'Keep practicing';
@@ -1349,6 +1353,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/freq-hunter.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=4"></script>
 <script>
 // ── Daily Training mode (/freq-hunter/?daily=1) ──────────────────────────────
 DailyTraining.attach({
@@ -1367,6 +1372,29 @@ DailyTraining.attach({
   start() { startRound(); },
   stop() { clearTimeout(window._nextTimeout); stopAudio(); },
 });
+</script>
+<script>
+// ── Dynamic mode (/freq-hunter/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+(function () {
+  const loopsReady = () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); });
+  DynamicTraining.attach({
+    gameId: 'freq-hunter',
+    roundFn: 'startRound',
+    answerFns: ['submitGuess'],
+    getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      setSource('loop');
+      setMode(p.mode, document.getElementById({ freqpan: 'modeFreqPan', freq: 'modeFreq', pan: 'modePan' }[p.mode]));
+      document.getElementById('bpqSelect').value = String(p.q); setBPQ(p.q);
+    },
+    lockSelectors: ['#modeFreqPan', '#modeFreq', '#modePan', '#bpqSelect', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['button[onclick="startRound()"]'],
+    ready: loopsReady,
+    start() { startRound(); },
+    stop() { clearTimeout(window._nextTimeout); stopAudio(); },
+  });
+})();
 </script>
 </body>
 </html>

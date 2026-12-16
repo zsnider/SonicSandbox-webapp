@@ -381,6 +381,10 @@
       Use <strong>headphones</strong> if possible — stereo imaging is far more precise through
       headphones than speakers, especially for subtle positions near center.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as your accuracy improves.
+    </p>
   </div>
   <hr class="help-divider">
   <div class="help-block">
@@ -579,7 +583,7 @@ function submitAnswer(){
   totalErr = totalErr===0?errPct:(totalErr*(totalRounds-1)+errPct)/totalRounds;
   if(pts>=70) streak++; else streak=0;
   $('scoreVal').textContent=totalScore; $('streakVal').textContent=streak; $('avgErrVal').textContent=Math.round(totalErr)+'%';
-  if(window.SonicSandbox) SonicSandbox.saveScore({game:'spatial-specialist',correct:pts>=70,rawScore:pts,settings:{mode:gameMode}});
+  if(window.SonicSandbox) SonicSandbox.saveScore({game:'spatial-specialist',correct:pts>=70,rawScore:pts,settings:{mode:gameMode,...(window.DynamicTraining ? DynamicTraining.tag('spatial-specialist') : {})}});
 
   if(gameMode==='width'){
     const l=50-targetPan*50, r=50+targetPan*50;
@@ -1347,6 +1351,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/spatial-specialist.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=4"></script>
 <script>
 // ── Daily Training mode (/spatial-specialist/?daily=1) ───────────────────────
 DailyTraining.attach({
@@ -1361,6 +1366,25 @@ DailyTraining.attach({
   start() { startRound(); },
   stop() { clearTimeout(window._nextTimeout); stopAudio(); },
 });
+</script>
+<script>
+// ── Dynamic mode (/spatial-specialist/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+(function () {
+  const loopsReady = () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); });
+  DynamicTraining.attach({
+    gameId: 'spatial-specialist',
+    roundFn: 'startRound',
+    answerFns: ['submitAnswer'],
+    getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) { setSource('loop'); setGameMode(p.mode, document.getElementById(p.mode === 'width' ? 'modeWidth' : 'modePanning')); },
+    lockSelectors: ['#modePanning', '#modeWidth', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['button[onclick="startRound()"]'],
+    ready: loopsReady,
+    start() { startRound(); },
+    stop() { clearTimeout(window._nextTimeout); stopAudio(); },
+  });
+})();
 </script>
 </body>
 </html>

@@ -71,6 +71,50 @@
     unlock,
   });
 
+
+  // ── Accuracy games ──────────────────────────────────────────────────────
+  // Each answer scores 0–100 (the game's own error curve). A round passes on
+  // its AVERAGE. A level may raise the bar with `pass` (default 70 / 80).
+  const passChip = n => `Level up at ${n}+ average`;
+  const avgRules = (defPass, down, rounds) => ({
+    rounds, metric: 'avg',
+    up:   (r, lv) => r.avg >= (lv.pass || defPass),
+    down: r => r.avg < down,
+    rule:   lv => `Average ${lv.pass || defPass} or better over ${rounds} answers to level up. Under ${down} and you drop a level.`,
+    upHint: lv => `Average ${lv.pass || defPass} or better to level up.`,
+  });
+
+  // Freq Hunter — Q fixed at Medium (Q2)
+  const FH_MODE = { freq: 'Frequency only', pan: 'Pan only', freqpan: 'Frequency + pan' };
+  const fhLevel = (mode, pass, unlock) => ({ params: { mode, q: 2 }, pass, chips: [FH_MODE[mode], passChip(pass)], unlock });
+
+  // Spatial Specialist — only two modes, so levels mostly raise the bar
+  const SP_MODE = { panning: 'Panning', width: 'Stereo width' };
+  const spLevel = (mode, pass, unlock) => ({ params: { mode }, pass, chips: [SP_MODE[mode], passChip(pass)], unlock });
+
+  // EQ Match
+  const EQ_TIER = { 10: '10–12 dB', 8: '8–10 dB', 6: '6–8 dB', 4: '4–6 dB', 2: '2–4 dB', 0: '0–2 dB' };
+  const EQ_TYPES = { peak: ['peaking'], shelf: ['peaking', 'lowshelf', 'highshelf'],
+                     all: ['peaking', 'lowshelf', 'highshelf', 'lowpass', 'highpass', 'notch'] };
+  const EQ_TYPES_LBL = { peak: 'Peaks', shelf: 'Peaks + shelves', all: 'All filter types' };
+  const eqLevel = (o, unlock) => {
+    const p = Object.assign({ bands: 1, tier: 10, dir: 'boost', types: 'peak', range: 'mid', q: 'wide' }, o);
+    const gain = p.dir === 'boost' ? `Boost ${EQ_TIER[p.tier]}` : p.dir === 'cut' ? `Cut ${EQ_TIER[p.tier]}` : `Boost or cut ${EQ_TIER[p.tier]}`;
+    return {
+      params: { bands: p.bands, tier: p.tier, dir: p.dir, types: EQ_TYPES[p.types],
+                range: p.range === 'mid' ? [100, 10000] : [20, 20000], q: p.q },
+      chips: [p.bands === 1 ? '1 band' : `${p.bands} bands`, EQ_TYPES_LBL[p.types] + (p.q === 'wide' ? ' (wide)' : ''),
+              gain, p.range === 'mid' ? '100 Hz–10 kHz' : '20 Hz–20 kHz'],
+      unlock,
+    };
+  };
+
+  // Compressor — only threshold, ratio and knee change the scored curve
+  const coLevel = (active, ranges, chips, unlock) => ({ params: { active, ...ranges }, chips, unlock });
+
+  // Reverb / Distortion — parameter sets; Delay — parameters × range width
+  const pLevel = (difficulty, active, chips, unlock) => ({ params: { difficulty, active }, chips, unlock });
+
   // Two-choice games: a guesser gets 50%, so use longer rounds and a higher bar.
   // Up: 7+ of 8 (a pure guesser passes ~3.5% of rounds). Down: 4 or fewer (chance level).
   const TWO_CHOICE = {
@@ -148,6 +192,99 @@
         qcLevel('subtle', 2.5, 14, 'Subtle compression: 2.5:1.'),
       ],
     },
+
+    'freq-hunter': {
+      name: 'Freq Hunter', accent: '#5bab94', accent2: '#8acbb5',
+      ...avgRules(70, 40, 5),
+      levels: [
+        fhLevel('freq',    70, 'Find the frequency of the slice (up and down only).'),
+        fhLevel('pan',     70, 'Now find where it sits left to right.'),
+        fhLevel('freqpan', 70, 'Both at once: frequency and pan.'),
+        fhLevel('freqpan', 80, 'Same game, higher bar: average 80+.'),
+        fhLevel('freqpan', 88, 'Pinpoint: average 88+.'),
+      ],
+    },
+
+    'spatial-specialist': {
+      name: 'Spatial Specialist', accent: '#8f7fc0', accent2: '#b4a8dc',
+      ...avgRules(70, 40, 5),
+      levels: [
+        spLevel('panning', 70, 'Place the sound between left and right.'),
+        spLevel('panning', 80, 'Tighter panning: average 80+.'),
+        spLevel('width',   70, 'Now judge stereo width, from mono to wide.'),
+        spLevel('width',   80, 'Tighter width: average 80+.'),
+        spLevel('panning', 90, 'Precise panning: average 90+.'),
+        spLevel('width',   90, 'Precise width: average 90+.'),
+      ],
+    },
+
+    'eq-match': {
+      name: 'EQ Match', accent: '#5ea97d', accent2: '#8cc8a2',
+      ...avgRules(80, 50, 3),
+      levels: [
+        eqLevel({},                                              'One wide peak boost. Drag your EQ to match it.'),
+        eqLevel({ dir: 'cut' },                                  'Cuts instead of boosts.'),
+        eqLevel({ dir: 'both' },                                 'Boost or cut: you won’t know which.'),
+        eqLevel({ dir: 'both', types: 'shelf' },                 'Low and high shelves join the peaks.'),
+        eqLevel({ dir: 'both', types: 'shelf', tier: 8 },        'Smaller changes: 8–10 dB.'),
+        eqLevel({ dir: 'both', types: 'shelf', tier: 8, range: 'full' }, 'Full range: 20 Hz to 20 kHz.'),
+        eqLevel({ dir: 'both', types: 'shelf', tier: 8, range: 'full', bands: 2 }, 'Two bands to match.'),
+        eqLevel({ dir: 'both', types: 'shelf', tier: 6, range: 'full', bands: 2 }, 'Smaller changes: 6–8 dB.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 6, range: 'full', bands: 2 },   'High-pass, low-pass and notch filters join in.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 6, range: 'full', bands: 2, q: 'game' }, 'Narrower peaks.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 4, range: 'full', bands: 2, q: 'game' }, 'Subtle: 4–6 dB.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 4, range: 'full', bands: 3, q: 'game' }, 'Three bands to match.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 2, range: 'full', bands: 3, q: 'game' }, 'Very subtle: 2–4 dB.'),
+        eqLevel({ dir: 'both', types: 'all', tier: 0, range: 'full', bands: 3, q: 'game' }, 'Legend: 0–2 dB.'),
+      ],
+    },
+
+    'compressor': {
+      name: 'Compressor', accent: '#e0855a', accent2: '#eca784',
+      ...avgRules(80, 50, 3),
+      levels: [
+        coLevel(['threshold'],                  { threshold: [-40, -10], ratio: [4, 20] },  ['Match: threshold', 'Ratio 4:1 or higher'], 'Find the threshold. The ratio is strong, so it’s easy to hear.'),
+        coLevel(['ratio'],                      { threshold: [-40, -20], ratio: [1.5, 20] }, ['Match: ratio', 'Threshold −40 to −20 dB'], 'Find the ratio. Everything else already matches.'),
+        coLevel(['threshold', 'ratio'],         { threshold: [-40, -10], ratio: [2, 20] },  ['Match: threshold + ratio', 'Threshold −40 to −10 dB'], 'Threshold and ratio together.'),
+        coLevel(['threshold', 'ratio'],         { threshold: [-60, 0],   ratio: [1.5, 20] }, ['Match: threshold + ratio', 'Full ranges'], 'Full ranges: gentle ratios and extreme thresholds.'),
+        coLevel(['threshold', 'ratio', 'knee'], { threshold: [-60, 0],   ratio: [1.5, 20] }, ['Match: threshold + ratio + knee', 'Full ranges'], 'The knee joins in: hard or soft corners.'),
+      ],
+    },
+
+    'reverb-master': {
+      name: 'Reverb Master', accent: '#9a6fa8', accent2: '#bf9bcb',
+      ...avgRules(80, 50, 3),
+      levels: [
+        pLevel('easy',   null, ['Match: room size'], 'Match the room size.'),
+        pLevel('medium', null, ['Match: room size + decay'], 'Decay time joins in.'),
+        pLevel('hard',   null, ['Match: room size + decay + wet/dry'], 'Wet/dry mix joins in.'),
+        pLevel('pro',    null, ['Match: 4 settings (+ pre-delay)'], 'Pre-delay joins in.'),
+        pLevel('custom', ['roomSize', 'decay', 'wet', 'preDelay', 'damping'], ['Match: all 5 settings (+ damping)'], 'All five, including damping.'),
+      ],
+    },
+
+    'delay-master': {
+      name: 'Delay Master', accent: '#3f8f86', accent2: '#6fbab0',
+      ...avgRules(80, 50, 3),
+      levels: [
+        pLevel('easy',   ['delayTime'],                   ['Match: delay time', 'Easy ranges'], 'Match the delay time.'),
+        pLevel('easy',   ['delayTime', 'feedback'],       ['Match: time + feedback', 'Easy ranges'], 'Feedback joins in.'),
+        pLevel('medium', ['delayTime', 'feedback'],       ['Match: time + feedback', 'Medium ranges'], 'Wider ranges.'),
+        pLevel('medium', ['delayTime', 'feedback', 'wet'], ['Match: time + feedback + wet/dry', 'Medium ranges'], 'Wet/dry mix joins in.'),
+        pLevel('hard',   ['delayTime', 'feedback', 'wet'], ['Match: time + feedback + wet/dry', 'Full ranges'], 'Full ranges: from slapback to long, dense repeats.'),
+      ],
+    },
+
+    'distortion-master': {
+      name: 'Distortion Master', accent: '#cf5a3c', accent2: '#e8826a',
+      ...avgRules(80, 50, 3),
+      levels: [
+        pLevel('easy',   null, ['Match: drive'], 'Match the drive.'),
+        pLevel('medium', null, ['Match: drive + wet/dry'], 'Wet/dry mix joins in.'),
+        pLevel('hard',   null, ['Match: drive + wet/dry + type'], 'The distortion type joins in.'),
+        pLevel('pro',    null, ['Match: all 4 settings (+ tone)'], 'Tone joins in.'),
+      ],
+    },
   };
 
   // ── Storage (local; one entry per game) ─────────────────────────────────
@@ -221,6 +358,8 @@
     return progress(gameId);
   }
 
+  const textFor = (t, lv) => (typeof t === 'function' ? t(lv) : t);
+
   // ── URL helpers ─────────────────────────────────────────────────────────
   function params() { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } }
   function isDynamicMode() { return params().get('dynamic') === '1'; }
@@ -250,6 +389,7 @@
 
   function lockControls(cfg, on) {
     (cfg.lockSelectors || []).forEach(sel => document.querySelectorAll(sel).forEach(el => {
+      if (el.closest('.dyn-mode')) return;   // never lock the mode switch itself
       el.classList.toggle('dt-locked', on);
       if (on) { el.setAttribute('aria-disabled', 'true'); el.title = 'Set by your Dynamic level'; }
     }));
@@ -269,6 +409,9 @@
    *   hideSelectors: [...],      // controls to hide (e.g. "New Round", which would skip for free)
    *   modeSwitchRow: 'selector', // optional: where the Free play | Dynamic switch goes
    *   beforeRound(),             // optional, runs before every question
+   *   nextButton: 'selector',    // optional: a New Round button shown only after each answer, as "Next"
+   * Accuracy games: each answer's raw 0–100 score is read from the ss:round
+   * event that SonicSandbox.saveScore() dispatches.
    *   ready(),                   // optional promise awaited before start
    *   start(),                   // begin the first question (called from a click)
    *   stop(),                    // silence the game's audio
@@ -313,6 +456,16 @@
     }
     paintHud();
 
+    // Each answer's raw 0–100 score arrives on the ss:round event from saveScore()
+    let lastRaw = null;
+    document.addEventListener('ss:round', e => {
+      const d = e.detail || {};
+      if (d.game === cfg.gameId && typeof d.rawScore === 'number') lastRaw = d.rawScore;
+    });
+    // Games that don't auto-advance: their New Round button becomes "Next",
+    // hidden until the current answer is checked
+    const nextBtn = cfg.nextButton ? document.querySelector(cfg.nextButton) : null;
+
     // Wrap answer + skip functions to record each question
     const wrap = (name, isSkip) => {
       const orig = window[name];
@@ -321,14 +474,19 @@
         if (finished || results.length >= L.rounds) return;
         // Record only when this call resolves an open question (unanswered → answered)
         const s0 = cfg.getScore(), was = cfg.isAnswered();
+        lastRaw = null;
         const ret = orig.apply(this, arguments);
         if (!was && cfg.isAnswered()) {
           const points = Math.max(0, cfg.getScore() - s0);
           const correct = !isSkip && cfg.getStreak() > 0;
-          const raw = isSkip ? 0 : (cfg.getRaw ? cfg.getRaw() : (correct ? 100 : 0));
+          const raw = isSkip ? 0 : (lastRaw != null ? lastRaw : (correct ? 100 : 0));
           results.push({ correct, points, raw });
           questionOpen = false;
           paintHud();
+          if (nextBtn) {
+            nextBtn.textContent = results.length >= L.rounds ? 'See results →' : 'Next →';
+            nextBtn.classList.remove('dt-hidden');
+          }
         }
         return ret;
       };
@@ -350,6 +508,7 @@
       }
       if (results.length >= L.rounds) { finishRound(); return; }
       try { cfg.beforeRound && cfg.beforeRound(); } catch (e) {}
+      if (nextBtn) nextBtn.classList.add('dt-hidden');
       questionOpen = true;
       return origRound.apply(this, arguments);
     };
@@ -374,8 +533,9 @@
       const r = { correct, total, avg };
       const from = prog.level, max = L.levels.length;
       let outcome = 'stay';
-      if (L.up(r)) outcome = from < max ? 'up' : 'top';
-      else if (L.down(r) && from > 1) outcome = 'down';
+      const fromLv = L.levels[from - 1];
+      if (L.up(r, fromLv)) outcome = from < max ? 'up' : 'top';
+      else if (L.down(r, fromLv) && from > 1) outcome = 'down';
       const to = outcome === 'up' ? from + 1 : outcome === 'down' ? from - 1 : from;
       const user = SS() && SS().getUser();
       prog = {
@@ -405,8 +565,8 @@
         <p class="dt-sub">${first
           ? 'The difficulty adapts to you. You start on the easiest settings and they get harder as you improve. Your level is your skill rating for this game.'
           : `Welcome back. You're on Level ${prog.level}.`}</p>
-        <div class="dt-chips"><span class="dt-chip">${L.rounds} questions per round</span>${lv().chips.map(c => `<span class="dt-chip">${esc(c)}</span>`).join('')}</div>
-        <p class="dt-sub" style="margin-top:12px">${esc(L.rule)}</p>
+        <div class="dt-chips"><span class="dt-chip">${L.rounds} ${L.metric === 'avg' ? 'targets' : 'questions'} per round</span>${lv().chips.map(c => `<span class="dt-chip">${esc(c)}</span>`).join('')}</div>
+        <p class="dt-sub" style="margin-top:12px">${esc(textFor(L.rule, lv()))}</p>
         <div class="dt-actions">
           <button class="dt-btn primary" data-act="start">Start Level ${prog.level} &rarr;</button>
           <a class="dt-link" href="${freeUrl()}">Free play instead</a>
@@ -437,14 +597,16 @@
       const msg = {
         up:   `New at Level ${r.to}: ${esc(next.unlock)}`,
         top:  `This is as hard as it gets. Keep it up.`,
-        stay: esc(L.upHint),
+        stay: esc(textFor(L.upHint, L.levels[r.to - 1])),
         down: `Settle in here, then climb back.`,
       }[r.outcome];
       const dots = results.map(x => `<span class="dt-dot ${x.correct ? 'c' : 'w'}"></span>`).join('');
       ov.innerHTML = `<div class="dt-modal" role="dialog" aria-modal="true" aria-labelledby="dynResTitle">
         <div class="dt-eyebrow">Dynamic · ${esc(L.name)}</div>
         <h2 class="dt-title dyn-${r.outcome}" id="dynResTitle">${head}</h2>
-        <div class="dt-result-score"><span class="dt-big">${r.correct}/${r.total}</span><span class="dt-big-lbl">correct &middot; ${r.points} points</span></div>
+        ${L.metric === 'avg'
+          ? `<div class="dt-result-score"><span class="dt-big">${r.avg}</span><span class="dt-big-lbl">average accuracy &middot; ${r.points} points</span></div>`
+          : `<div class="dt-result-score"><span class="dt-big">${r.correct}/${r.total}</span><span class="dt-big-lbl">correct &middot; ${r.points} points</span></div>`}
         <div class="dt-rounds">${dots}</div>
         <p class="dt-sub">${msg}</p>
         <div class="dt-chips">${next.chips.map(c => `<span class="dt-chip">${esc(c)}</span>`).join('')}</div>

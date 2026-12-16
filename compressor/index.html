@@ -324,6 +324,10 @@
       Once you're comfortable with Threshold, move up to Medium (adds Ratio), then Hard and Pro to
       introduce Attack and Release. Each new parameter adds a layer of complexity.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as your accuracy improves.
+    </p>
   </div>
 
   <hr class="help-divider">
@@ -1460,7 +1464,7 @@ function checkAnswer() {
   streak = score >= 70 ? streak + 1 : 0;
   document.getElementById('totalScore').textContent  = totalScore;
   document.getElementById('streakCount').textContent = streak;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'compressor', correct: score >= 70, rawScore: score, settings: { difficulty, numParams: activeParams.length } });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'compressor', correct: score >= 70, rawScore: score, settings: { difficulty, numParams: activeParams.length, ...(window.DynamicTraining ? DynamicTraining.tag('compressor') : {}) } });
 
   const msgs = [
     [90, 'Perfect — professional level accuracy.'],
@@ -1978,6 +1982,7 @@ function _showBattleResult() {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/compressor.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=4"></script>
 <script>
 // ── Daily Training mode (/compressor/?daily=1) ───────────────────────────────
 (function () {
@@ -2003,6 +2008,37 @@ function _showBattleResult() {
     // Compressor doesn't auto-advance: show a Next button once each round is checked
     beforeRound() { nextBtn.classList.add('dt-hidden'); },
     afterAnswer(i) { nextBtn.textContent = i.last ? 'See results →' : 'Next round →'; nextBtn.classList.remove('dt-hidden'); },
+    start() { newRound(); },
+    stop() { stopAB(); stopAudio(); },
+  });
+})();
+</script>
+<script>
+// ── Dynamic mode (/compressor/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+(function () {
+  const loopsReady = () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); });
+  DynamicTraining.attach({
+    gameId: 'compressor',
+    roundFn: 'newRound',
+    answerFns: ['checkAnswer'],
+    getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      setSource('loop');
+      Object.values(paramRanges).forEach(r => { r.min = r.defaultMin; r.max = r.defaultMax; });
+      paramRanges.threshold.min = p.threshold[0]; paramRanges.threshold.max = p.threshold[1];
+      paramRanges.ratio.min = p.ratio[0]; paramRanges.ratio.max = p.ratio[1];
+      if (fixLockedParams) toggleFixLocked();   // locked params vary each round
+      const pill = d => document.querySelector(`#difficultyBar .pill[onclick*="'${d}'"]`);
+      const key = p.active.join(',');
+      const preset = Object.keys(DIFFICULTY).find(d => DIFFICULTY[d].params.join(',') === key);
+      if (preset) setDifficulty(preset, pill(preset));
+      else { activeParams = p.active.slice(); setDifficulty('custom', pill('custom')); }
+    },
+    lockSelectors: ['#difficultyBar .pill', '#paramPills', '#fixLockedBtn', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['#rangesToggleBtn', '#rangesPanel'],
+    nextButton: 'button[onclick="newRound()"]',
+    ready: loopsReady,
     start() { newRound(); },
     stop() { stopAB(); stopAudio(); },
   });

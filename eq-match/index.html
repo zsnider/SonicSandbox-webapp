@@ -514,6 +514,10 @@
       Work through the Tiers from top to bottom. Each tier narrows the gain window, making boosts
       progressively harder to hear.
     </p>
+    <p>
+      Prefer not to choose? Switch <strong>Mode</strong> to <strong>Dynamic</strong>. It locks the settings
+      and starts you on the easiest ones, then makes them harder as your accuracy improves.
+    </p>
   </div>
 
   <hr class="help-divider">
@@ -1772,7 +1776,7 @@ function checkAnswer() {
   if (score >= 75) streak++; else streak = 0;
   document.getElementById('totalScore').textContent = totalScore;
   document.getElementById('streakCount').textContent = streak;
-  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'eq-match', correct: score >= 75, rawScore: score, settings: { gainThreshold, difficulty } });
+  if (window.SonicSandbox) SonicSandbox.saveScore({ game: 'eq-match', correct: score >= 75, rawScore: score, settings: { gainThreshold, difficulty, ...(window.DynamicTraining ? DynamicTraining.tag('eq-match') : {}) } });
   if (_battleMode) { _myRoundScore = score; if (typeof _onEqAnswered === 'function') _onEqAnswered(score, weightedScore); }
 
   const msgs = [
@@ -2348,6 +2352,7 @@ function _showEqBattleResult(myName, oppName) {
 <script src="/demo-kit.js?v=2"></script>
 <script src="/game-demos/eq-match.js?v=1"></script>
 <script src="/daily.js?v=5"></script>
+<script src="/dynamic.js?v=4"></script>
 <script>
 // ── Daily Training mode (/eq-match/?daily=1) ─────────────────────────────────
 (function () {
@@ -2378,6 +2383,41 @@ function _showEqBattleResult(myName, oppName) {
     // EQ Match doesn't auto-advance: show a Next button once each round is checked
     beforeRound() { nextBtn.classList.add('dt-hidden'); },
     afterAnswer(i) { nextBtn.textContent = i.last ? 'See results →' : 'Next round →'; nextBtn.classList.remove('dt-hidden'); },
+    start() { newRound(); },
+    stop() { stopNoise(); },
+  });
+})();
+</script>
+<script>
+// ── Dynamic mode (/eq-match/?dynamic=1) ─────────────────────────────────────────
+// Ladder lives in /dynamic.js.
+(function () {
+  const loopsReady = () => new Promise(res => { const t0 = Date.now(); (function w() { if (loopManifestLoaded || Date.now() - t0 > 4000) res(); else setTimeout(w, 50); })(); });
+  DynamicTraining.attach({
+    gameId: 'eq-match',
+    roundFn: 'newRound',
+    answerFns: ['checkAnswer'],
+    getScore: () => totalScore, getStreak: () => streak, isAnswered: () => answered,
+    apply(p) {
+      setSource('loop');
+      difficulty = p.bands;
+      document.querySelectorAll('#bandsGroup .pill').forEach(b => b.classList.toggle('active', b.dataset.diff === String(p.bands)));
+      gainThreshold = p.tier; document.getElementById('gainThresholdSelect').value = String(p.tier);
+      gainDirection = p.dir;
+      const dirId = { both: 'dirBoth', boost: 'dirBoost', cut: 'dirCut' }[p.dir];
+      ['dirBoth', 'dirBoost', 'dirCut'].forEach(id => document.getElementById(id).classList.toggle('active', id === dirId));
+      enabledFilters = p.types.slice();
+      document.querySelectorAll('#filterSelection .pill').forEach(el => el.classList.toggle('active', enabledFilters.includes(el.dataset.type)));
+      freqMin = p.range[0]; freqMax = p.range[1];
+      document.getElementById('freqMinInput').value = freqMin; document.getElementById('freqMaxInput').value = freqMax; updateFreqHint();
+      // Early levels: a moderate random Q (1.4) instead of the game's narrow default peaks
+      if (p.q === 'wide') { fixedQ = false; qMin = qMax = 1.4; } else { fixedQ = true; }
+      updateMultBadge(); drawEQ();
+    },
+    lockSelectors: ['#bandsGroup .pill', '#gainThresholdSelect', '#dirBoth', '#dirBoost', '#dirCut', '#srcPink', '#srcOneShot', '#srcLoop', '#srcCustom'],
+    hideSelectors: ['#rackToggle', '#rackPanel'],
+    nextButton: 'button[onclick="newRound()"]',
+    ready: loopsReady,
     start() { newRound(); },
     stop() { stopNoise(); },
   });
