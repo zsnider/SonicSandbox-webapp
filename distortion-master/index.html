@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Match drive, type, mix, and tone of a hidden distortion effect entirely by ear. Free saturation and distortion ear training for producers.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/distortion-master/">
@@ -58,6 +58,7 @@
     .wave-legend { padding-left: 8px; }
   }
 </style>
+  <script src="/custom-tracks.js?v=1"></script>
   <script src="../scoring.js"></script>
   <script src="../daw-ui.js"></script>
 
@@ -974,7 +975,7 @@ function buildAudioGraph() {
     const buf = customBuffers[customIdx % customBuffers.length];
     if (buf) {
       if (customSrc) { try { customSrc.stop(); } catch(e){} customSrc = null; }
-      customSrc = audioCtx.createBufferSource();
+      customSrc = CustomTracks.source(audioCtx);
       customSrc.buffer = buf; customSrc.loop = true;
       customSrcOffset = customSrcOffset % buf.duration;
       currentSource = customSrc;
@@ -1200,6 +1201,7 @@ function togglePause() {
 
 // ── Restart ───────────────────────────────────────────────────────────────────
 function restartAudio() {
+  if (sourceType === 'custom' && window.CustomTracks) CustomTracks.restart();
   if (!roundActive) return;
   ensureAudio();
   if (sourceType === 'oneShot') {
@@ -1215,6 +1217,7 @@ function restartAudio() {
 
 // ── Seek and skip ─────────────────────────────────────────────────────────────
 function seekMusic(delta) {
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.seek(delta); if (typeof showToast === 'function') showToast(`${delta > 0 ? '+' : ''}${delta}s`); return; }
   if (!roundActive) return;
   if (sourceType === 'loop' && loopFileNames.length > 0 && loopAudioEl) {
     loopAudioEl.currentTime = Math.max(0, loopAudioEl.currentTime + delta);
@@ -1227,6 +1230,7 @@ function seekMusic(delta) {
 }
 
 function skipTrack(delta) {
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.skip(delta); if (typeof showToast === 'function') showToast(`Track ${CustomTracks.index + 1} / ${CustomTracks.count}: ${CustomTracks.name}`); return; }
   if (!roundActive || !audioCtx) return;
 
   if (sourceType === 'oneShot' && oneShotBuffers.length > 0) {
@@ -1294,12 +1298,11 @@ function handleFolderUpload(e) {
   const label = document.getElementById('uploadLabel') || document.getElementById('folderLabel');
   if (label) label.textContent = '⧗ Loading...';
   let loaded = 0;
-  Promise.all(files.map((f, i) =>
-    f.arrayBuffer()
-      .then(ab => audioCtx.decodeAudioData(ab))
-      .then(buf => { customBuffers[i] = buf; loaded++; if (label) label.textContent = '⧗ ' + loaded + '/' + files.length; })
-      .catch(err => { console.warn('Could not decode', f.name, err); customBuffers[i] = null; loaded++; })
-  )).then(() => {
+  // Uploaded tracks stream from disk (custom-tracks.js): no full decode, unplayable files skipped.
+  CustomTracks.load(files, (k, n) => { if (label) label.textContent = '⧗ ' + k + '/' + n; }).then(res => {
+    customFiles = CustomTracks.stubs(); customBuffers = CustomTracks.stubs(); customIdx = 0; loaded = res.count;
+    if (!res.count) { if (label) label.textContent = '📁 Upload Folder'; if (typeof showToast === 'function') showToast('None of those files can play in this browser'); return; }
+    if (res.skipped.length && typeof showToast === 'function') setTimeout(() => showToast(`Skipped ${res.skipped.length} file${res.skipped.length > 1 ? 's' : ''} this browser can't play`), 2200);
     const n = customBuffers.filter(Boolean).length;
     if (label) label.textContent = '📁 ' + n + ' tracks';
     setSource('custom');
@@ -1410,7 +1413,7 @@ function newRound() {
   });
   if (activeParams.includes('drive')) targetSettings.drive = Math.max(paramRanges.drive.min, targetSettings.drive);
 
-  if (customFiles.length>0)       customIdx    = (customIdx+1)    % customFiles.length;
+  if (customFiles.length>0)       void 0; /* uploaded songs keep playing across rounds */
   if (oneShotBuffers.length>0)   oneShotIndex = randNext(oneShotBuffers.length, oneShotIndex);
   if (loopFileNames.length>0)    loopIndex    = randNext(loopFileNames.length, loopIndex);
 

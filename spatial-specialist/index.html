@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Guess the stereo pan position or width of an audio source. Train your spatial hearing and stereo imaging skills in quick rounds. Free ear training.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/spatial-specialist/">
@@ -157,6 +157,7 @@
     .readout-val { font-size: 27px; }
   }
 </style>
+  <script src="/custom-tracks.js?v=1"></script>
   <script src="../scoring.js"></script>
 
   <meta property="og:type"        content="website">
@@ -566,7 +567,7 @@ function startRound(){
   $('btnCenter').classList.remove('center-active'); $('btnCenter').textContent= gameMode==='width'?'Mono Ref':'Center';
   $('promptText').innerHTML=promptTextForMode(gameMode);
 
-  if(sourceType==='custom'&&customBuffers.filter(Boolean).length>0){ customIdx=(customIdx+1)%customBuffers.length; }
+  if(sourceType==='custom'&&customBuffers.filter(Boolean).length>0){ void 0; /* uploaded songs keep playing across rounds */ }
   if(sourceType==='oneShot'&&oneShotBuffers.length>0) oneShotIdx=randNext(oneShotBuffers.length,oneShotIdx);
   if(sourceType==='loop'&&loopFileNames.length>0){ loopIdx=randNext(loopFileNames.length,loopIdx); if(loopAudioEl) loopAudioEl._currentFname=null; }
   startAudio();
@@ -784,7 +785,7 @@ function buildCustomStreamSource(destA,destB){
   if(!customBuffers.filter(Boolean).length) return;
   const buf=customBuffers[customIdx%customBuffers.length]; if(!buf) return;
   if(customSrc){try{customSrc.stop();}catch(e){} customSrc=null;}
-  customSrc=audioCtx.createBufferSource(); customSrc.buffer=buf; customSrc.loop=true;
+  customSrc=CustomTracks.source(audioCtx); customSrc.buffer=buf; customSrc.loop=true;
   customSrc.connect(destA); if(destB) customSrc.connect(destB);
   customSrc.start(0,customSrcOffset%buf.duration); customSrcStartTime=audioCtx.currentTime; noiseSource=customSrc;
 }
@@ -818,16 +819,19 @@ function togglePause(){
   else { if(shotLoopTimer){ clearInterval(shotLoopTimer); shotLoopTimer=null; } audioCtx.suspend().then(()=>{ isPaused=true; btn.querySelector('.bp-label').textContent='Play'; btn.classList.add('is-paused'); }); }
 }
 function restartAudio(){
+  if (sourceType === 'custom' && window.CustomTracks) CustomTracks.restart();
   if(!roundActive) return;
   if(isPaused&&audioCtx){ audioCtx.resume(); isPaused=false; const pp=$('btnPlayPause'); if(pp){ pp.querySelector('.bp-label').textContent='Pause'; pp.classList.remove('is-paused'); } }
   startAudio(); showToast('Restarted');
 }
 function seekMusic(d){
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.seek(d); if (typeof showToast === 'function') showToast(`${d > 0 ? '+' : ''}${d}s`); return; }
   if(!isPlaying||!audioCtx) return;
   if(sourceType==='loop'&&loopAudioEl){ const dur=loopAudioEl.duration||0; if(dur>0) loopAudioEl.currentTime=((loopAudioEl.currentTime+d)%dur+dur)%dur; showToast(`${d>0?'+':''}${d}s`); }
-  else if(sourceType==='custom'&&customSrc){ const sb=customBuffers[customIdx%customBuffers.length]; if(sb){const el=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+el+d))%sb.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=audioCtx.createBufferSource(); customSrc.buffer=sb; customSrc.loop=true; customSrc.connect(destA); if(typeof destB!=='undefined'&&destB) customSrc.connect(destB); customSrc.start(0,customSrcOffset); noiseSource=customSrc;} showToast(`${d>0?'+':''}${d}s`); }
+  else if(sourceType==='custom'&&customSrc){ const sb=customBuffers[customIdx%customBuffers.length]; if(sb){const el=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+el+d))%sb.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=CustomTracks.source(audioCtx); customSrc.buffer=sb; customSrc.loop=true; customSrc.connect(destA); if(typeof destB!=='undefined'&&destB) customSrc.connect(destB); customSrc.start(0,customSrcOffset); noiseSource=customSrc;} showToast(`${d>0?'+':''}${d}s`); }
 }
 function skipTrack(delta){
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.skip(delta); if (typeof showToast === 'function') showToast(`Track ${CustomTracks.index + 1} / ${CustomTracks.count}: ${CustomTracks.name}`); return; }
   if(!isPlaying||!audioCtx) return;
   if(sourceType==='oneShot'&&oneShotBuffers.length>0){ oneShotIdx=((oneShotIdx+delta)%oneShotBuffers.length+oneShotBuffers.length)%oneShotBuffers.length; if(shotLoopTimer){clearInterval(shotLoopTimer);shotLoopTimer=null;} if(currentShotSrc){try{currentShotSrc.stop();}catch(e){}currentShotSrc=null;} (gameMode==='width'&&!isCenter?startOneShotWidth:startOneShotPanning)(); showToast(`Shot ${oneShotIdx+1} / ${oneShotBuffers.length}`); return; }
   if(sourceType==='loop'&&loopFileNames.length>0){ loopIdx=((loopIdx+delta)%loopFileNames.length+loopFileNames.length)%loopFileNames.length; if(loopAudioEl) loopAudioEl._currentFname=null; startAudio(); showToast(`Loop ${loopIdx+1} / ${loopFileNames.length}`); return; }
@@ -850,12 +854,11 @@ async function handleFolderUpload(e) {
   const label = document.getElementById('uploadLabel') || document.getElementById('folderLabel');
   if (label) label.textContent = '⧗ Loading...';
   let loaded = 0;
-  Promise.all(files.map((f, i) =>
-    f.arrayBuffer()
-      .then(ab => audioCtx.decodeAudioData(ab))
-      .then(buf => { customBuffers[i] = buf; loaded++; if (label) label.textContent = '⧗ ' + loaded + '/' + files.length; })
-      .catch(err => { console.warn('Could not decode', f.name, err); customBuffers[i] = null; loaded++; })
-  )).then(() => {
+  // Uploaded tracks stream from disk (custom-tracks.js): no full decode, unplayable files skipped.
+  CustomTracks.load(files, (k, n) => { if (label) label.textContent = '⧗ ' + k + '/' + n; }).then(res => {
+    customFiles = CustomTracks.stubs(); customBuffers = CustomTracks.stubs(); customIdx = 0; loaded = res.count;
+    if (!res.count) { if (label) label.textContent = '📁 Upload Folder'; if (typeof showToast === 'function') showToast('None of those files can play in this browser'); return; }
+    if (res.skipped.length && typeof showToast === 'function') setTimeout(() => showToast(`Skipped ${res.skipped.length} file${res.skipped.length > 1 ? 's' : ''} this browser can't play`), 2200);
     const n = customBuffers.filter(Boolean).length;
     if (label) label.textContent = '📁 ' + n + ' tracks';
     setSource('custom');

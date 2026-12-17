@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Click a 2D grid to identify both the frequency and stereo position of a bandpass-filtered sound. Advanced EQ ear training for producers and engineers.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/freq-hunter/">
@@ -90,6 +90,7 @@
     .scope-canvas { height: 340px; }
   }
 </style>
+  <script src="/custom-tracks.js?v=1"></script>
   <script src="../scoring.js"></script>
 
   <meta property="og:type"        content="website">
@@ -628,7 +629,7 @@ function startRound(){
   document.getElementById('btnDry').disabled=false; document.getElementById('btnRestart').disabled=false;
   canvas.classList.add('live');
 
-  if(sourceType==='custom'  && customFiles.length>0)    customIdx=(customIdx+1)%customFiles.length;
+  if(sourceType==='custom'  && customFiles.length>0)    void 0; /* uploaded songs keep playing across rounds */
   if(sourceType==='oneshot' && oneShotBuffers.length>0) oneShotIdx=randNext(oneShotBuffers.length,oneShotIdx);
   if(sourceType==='loop'    && loopFileNames.length>0)  loopIdx=randNext(loopFileNames.length,loopIdx);
   musicOffset=0;
@@ -750,7 +751,7 @@ function startAudio(){
   if(sourceType==='oneshot' && oneShotBuffers.length>0){ buildOneShotSource(); }
   else if(sourceType==='loop' && loopFileNames.length>0){ buildLoopSource(); }
   else if(sourceType==='custom' && customFiles.length>0){
-    const buf=customBuffers[customIdx%customBuffers.length]; if(buf){ if(customSrc){try{customSrc.stop();}catch(e){} customSrc=null;} customSrc=audioCtx.createBufferSource(); customSrc.buffer=buf; customSrc.loop=true; customSrc.connect(bpFilter); customSrc.start(0,customSrcOffset%buf.duration); customSrcStartTime=audioCtx.currentTime; noiseSource=customSrc; }
+    const buf=customBuffers[customIdx%customBuffers.length]; if(buf){ if(customSrc){try{customSrc.stop();}catch(e){} customSrc=null;} customSrc=CustomTracks.source(audioCtx); customSrc.buffer=buf; customSrc.loop=true; customSrc.connect(bpFilter); customSrc.start(0,customSrcOffset%buf.duration); customSrcStartTime=audioCtx.currentTime; noiseSource=customSrc; }
   } else { const src=makePinkNoise(5); src.connect(bpFilter); src.start(0); noiseSource=src; }
 
   isPlaying=true; const pp=document.getElementById('btnPlayPause'); if(pp){ pp.querySelector('.bp-label').textContent='Pause'; pp.classList.add('playing'); pp.classList.remove('is-paused'); }
@@ -799,16 +800,19 @@ function togglePause(){
   else { if(shotLoopTimer){ clearInterval(shotLoopTimer); shotLoopTimer=null; } audioCtx.suspend().then(()=>{ isPaused=true; btn.querySelector('.bp-label').textContent='Play'; btn.classList.add('is-paused'); }); }
 }
 function restartAudio(){
+  if (sourceType === 'custom' && window.CustomTracks) CustomTracks.restart();
   if(!roundActive) return;
   if(isPaused && audioCtx){ audioCtx.resume(); isPaused=false; const pp=document.getElementById('btnPlayPause'); if(pp){ pp.querySelector('.bp-label').textContent='Pause'; pp.classList.remove('is-paused'); } }
   musicOffset=0; startAudio(); showToast('Restarted');
 }
 function seekMusic(delta){
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.seek(delta); if (typeof showToast === 'function') showToast(`${delta > 0 ? '+' : ''}${delta}s`); return; }
   if(!audioCtx || !roundActive) return;
-  if(sourceType==='custom' && customSrc){ const buf=customBuffers[customIdx%customBuffers.length]; if(buf){ const elapsed=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+elapsed+delta))%buf.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=audioCtx.createBufferSource(); customSrc.buffer=buf; customSrc.loop=true; customSrc.connect(bpFilter); customSrc.start(0,customSrcOffset); noiseSource=customSrc; } showToast(`${delta>0?'+':''}${delta}s`); }
+  if(sourceType==='custom' && customSrc){ const buf=customBuffers[customIdx%customBuffers.length]; if(buf){ const elapsed=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+elapsed+delta))%buf.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=CustomTracks.source(audioCtx); customSrc.buffer=buf; customSrc.loop=true; customSrc.connect(bpFilter); customSrc.start(0,customSrcOffset); noiseSource=customSrc; } showToast(`${delta>0?'+':''}${delta}s`); }
   else if(sourceType==='loop' && loopAudioEl){ const dur=loopAudioEl.duration||0; if(dur>0) loopAudioEl.currentTime=((loopAudioEl.currentTime+delta)%dur+dur)%dur; showToast(`${delta>0?'+':''}${delta}s`); }
 }
 function skipTrack(delta){
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.skip(delta); if (typeof showToast === 'function') showToast(`Track ${CustomTracks.index + 1} / ${CustomTracks.count}: ${CustomTracks.name}`); return; }
   if(sourceType==='custom'&&customBuffers.filter(Boolean).length>0){ customIdx=((customIdx+delta)%customBuffers.length+customBuffers.length)%customBuffers.length; customSrcOffset=0; if(roundActive&&isPlaying) startAudio(); showToast(`Track ${customIdx+1} / ${customBuffers.filter(Boolean).length}`); }
   else if(sourceType==='oneshot' && oneShotBuffers.length>0){ oneShotIdx=((oneShotIdx+delta)%oneShotBuffers.length+oneShotBuffers.length)%oneShotBuffers.length; if(roundActive&&isPlaying) startAudio(); showToast(`Sample ${oneShotIdx+1} / ${oneShotBuffers.length}`); }
   else if(sourceType==='loop' && loopFileNames.length>0){ loopIdx=((loopIdx+delta)%loopFileNames.length+loopFileNames.length)%loopFileNames.length; if(loopAudioEl) loopAudioEl._currentFname=null; if(roundActive&&isPlaying) startAudio(); showToast(`Loop ${loopIdx+1} / ${loopFileNames.length}`); }
@@ -839,12 +843,11 @@ async function handleFolderUpload(e) {
   const label = document.getElementById('uploadLabel') || document.getElementById('folderLabel');
   if (label) label.textContent = '⧗ Loading...';
   let loaded = 0;
-  Promise.all(files.map((f, i) =>
-    f.arrayBuffer()
-      .then(ab => audioCtx.decodeAudioData(ab))
-      .then(buf => { customBuffers[i] = buf; loaded++; if (label) label.textContent = '⧗ ' + loaded + '/' + files.length; })
-      .catch(err => { console.warn('Could not decode', f.name, err); customBuffers[i] = null; loaded++; })
-  )).then(() => {
+  // Uploaded tracks stream from disk (custom-tracks.js): no full decode, unplayable files skipped.
+  CustomTracks.load(files, (k, n) => { if (label) label.textContent = '⧗ ' + k + '/' + n; }).then(res => {
+    customFiles = CustomTracks.stubs(); customBuffers = CustomTracks.stubs(); customIdx = 0; loaded = res.count;
+    if (!res.count) { if (label) label.textContent = '📁 Upload Folder'; if (typeof showToast === 'function') showToast('None of those files can play in this browser'); return; }
+    if (res.skipped.length && typeof showToast === 'function') setTimeout(() => showToast(`Skipped ${res.skipped.length} file${res.skipped.length > 1 ? 's' : ''} this browser can't play`), 2200);
     const n = customBuffers.filter(Boolean).length;
     if (label) label.textContent = '📁 ' + n + ' tracks';
     setSource('custom');

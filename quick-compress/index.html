@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.json">
 <meta charset="UTF-8">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cloud.umami.is 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://aolaxmmrmvovbzumlybe.supabase.co wss://aolaxmmrmvovbzumlybe.supabase.co https://cloud.umami.is https://gateway.umami.is; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="description" content="Two signals play — one compressed, one dry. Identify the compressed audio by ear in quick A/B rounds. Free compression ear training game.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="canonical" href="https://sonicsandbox.app/quick-compress/">
@@ -390,6 +390,7 @@ button.ctrl {
 }
 
 </style>
+  <script src="/custom-tracks.js?v=1"></script>
   <script src="../scoring.js"></script>
 
   <!-- Open Graph / Social -->
@@ -825,7 +826,7 @@ function newRound() {
     `Which signal is <span>compressed</span>? Click <span>A</span> or <span>B</span>`;
 
   // Advance sample index each round (random for loops and one-shots)
-  if (sourceType==='custom'  && customFiles.length>0)    customIdx  = (customIdx+1) % customFiles.length;
+  if (sourceType==='custom'  && customFiles.length>0)    void 0; /* uploaded songs keep playing across rounds */
   if (sourceType==='oneshot' && oneShotBuffers.length>0) oneShotIdx = randNext(oneShotBuffers.length, oneShotIdx);
   if (sourceType==='loop'    && loopFileNames.length>0)  loopIdx    = randNext(loopFileNames.length,  loopIdx);
   listeningTo = 'A';
@@ -1136,7 +1137,7 @@ function buildCustomStreamSources() {
   const buf = customBuffers[customIdx % customBuffers.length];
   if (!buf) return;
   if (customSrc) { try { customSrc.stop(); } catch(e){} customSrc = null; }
-  customSrc = audioCtx.createBufferSource();
+  customSrc = CustomTracks.source(audioCtx);
   customSrc.buffer = buf; customSrc.loop = true;
   const pgA = audioCtx.createGain(); pgA.gain.value = 0.18;
   const pgB = audioCtx.createGain(); pgB.gain.value = 0.18;
@@ -1264,6 +1265,7 @@ function togglePause() {
 }
 
 function restartAudio() {
+  if (sourceType === 'custom' && window.CustomTracks) CustomTracks.restart();
   if (!roundActive) return;
   if (isPaused && audioCtx) {
     audioCtx.resume(); isPaused = false;
@@ -1279,12 +1281,14 @@ function restartAudio() {
 
 // ── Seek / Skip (custom music only) ──────────────────────────────────────────
 function seekMusic(delta) {
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.seek(delta); if (typeof showToast === 'function') showToast(`${delta > 0 ? '+' : ''}${delta}s`); return; }
   if (sourceType!=='custom' || !customSrc) return;
-  const qcb=customBuffers[customIdx%customBuffers.length]; if(qcb){const el=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+el+delta))%qcb.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=audioCtx.createBufferSource(); customSrc.buffer=qcb; customSrc.loop=true; const pgA2=audioCtx.createGain(); pgA2.gain.value=0.18; const pgB2=audioCtx.createGain(); pgB2.gain.value=0.18; customSrc.connect(pgA2); pgA2.connect(sourceBusA); customSrc.connect(pgB2); pgB2.connect(sourceBusB); customSrc.start(0,customSrcOffset); noiseSource=customSrc;}
+  const qcb=customBuffers[customIdx%customBuffers.length]; if(qcb){const el=audioCtx.currentTime-customSrcStartTime; customSrcOffset=Math.max(0,(customSrcOffset+el+delta))%qcb.duration; customSrcStartTime=audioCtx.currentTime; try{customSrc.stop();}catch(e){} customSrc=CustomTracks.source(audioCtx); customSrc.buffer=qcb; customSrc.loop=true; const pgA2=audioCtx.createGain(); pgA2.gain.value=0.18; const pgB2=audioCtx.createGain(); pgB2.gain.value=0.18; customSrc.connect(pgA2); pgA2.connect(sourceBusA); customSrc.connect(pgB2); pgB2.connect(sourceBusB); customSrc.start(0,customSrcOffset); noiseSource=customSrc;}
   showToast(`${delta>0?'+':''}${delta}s`);
 }
 
 function skipTrack(delta) {
+  if (sourceType === 'custom' && window.CustomTracks && CustomTracks.count) { CustomTracks.skip(delta); if (typeof showToast === 'function') showToast(`Track ${CustomTracks.index + 1} / ${CustomTracks.count}: ${CustomTracks.name}`); return; }
   if (sourceType!=='custom' || !customFiles.length) return;
   customIdx = ((customIdx + delta) % customFiles.length + customFiles.length) % customFiles.length;
   pathGainA = pathGainB = 0.55;
@@ -1336,12 +1340,11 @@ function handleFolderUpload(e) {
   const label = document.getElementById('uploadLabel') || document.getElementById('folderLabel');
   if (label) label.textContent = '⧗ Loading...';
   let loaded = 0;
-  Promise.all(files.map((f, i) =>
-    f.arrayBuffer()
-      .then(ab => audioCtx.decodeAudioData(ab))
-      .then(buf => { customBuffers[i] = buf; loaded++; if (label) label.textContent = '⧗ ' + loaded + '/' + files.length; })
-      .catch(err => { console.warn('Could not decode', f.name, err); customBuffers[i] = null; loaded++; })
-  )).then(() => {
+  // Uploaded tracks stream from disk (custom-tracks.js): no full decode, unplayable files skipped.
+  CustomTracks.load(files, (k, n) => { if (label) label.textContent = '⧗ ' + k + '/' + n; }).then(res => {
+    customFiles = CustomTracks.stubs(); customBuffers = CustomTracks.stubs(); customIdx = 0; loaded = res.count;
+    if (!res.count) { if (label) label.textContent = '📁 Upload Folder'; if (typeof showToast === 'function') showToast('None of those files can play in this browser'); return; }
+    if (res.skipped.length && typeof showToast === 'function') setTimeout(() => showToast(`Skipped ${res.skipped.length} file${res.skipped.length > 1 ? 's' : ''} this browser can't play`), 2200);
     const n = customBuffers.filter(Boolean).length;
     if (label) label.textContent = '📁 ' + n + ' tracks';
     setSource('custom');
